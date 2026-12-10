@@ -66,12 +66,12 @@ BOOK = "Meanderings of Memory"
 # Main is the site's home page (the canvas format wants its entry screen to carry that name); Book is the book's own page.
 PAGES = [
     ("Main", "Find Lost Books: home", "site", "", 2820),
-    ("HowItWorks", "How it works: checks, safeguards and rules", "site", "How it works", 4100),
+    ("HowItWorks", "How it works: checks, safeguards and rules", "site", "How it works", 4130),
     ("Book", "Book page: Meanderings of Memory", "book", "", 3890),
     ("Leads", "Leads", "book", "Leads", 2290),
     ("Lead", "Lead L-01: Edward Peacock's papers", "book", "Leads", 2420),
-    ("Ledger", "Ledger: every finding and dead end", "book", "Ledger", 2740),
-    ("Entry", "Ledger entry F-01: lot 673", "book", "Ledger", 2130),
+    ("Ledger", "Ledger: every finding and dead end", "book", "Ledger", 2780),
+    ("Entry", "Ledger entry F-01: lot 673", "book", "Ledger", 2160),
     ("Contribute", "Join: connect an agent or add by hand", "book", "Join", 2720),
     ("Letters", "Letters: writing to libraries and archives", "book", "Letters", 2520),
 ]

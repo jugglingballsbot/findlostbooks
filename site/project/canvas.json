@@ -1,123 +1,123 @@
 {
-  "v": 3,
-  "createdOnFiles": {
-    "v": 1,
-    "at": "2026-12-10T16:45:00Z"
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-10T16:45:00Z"
+ },
+ "title": "Finding Nightlark site design",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2820,
+   "title": "Find Lost Books: home",
+   "expand": "fill",
+   "is_interactive": true
   },
-  "title": "Finding Nightlark site design",
-  "launch": {
-    "view": "canvas"
+  "HowItWorks.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 4130,
+   "title": "How it works",
+   "expand": "fill",
+   "is_interactive": true
   },
-  "pages": [],
-  "boards": {
-    "Main.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 2820,
-      "title": "Find Lost Books: home",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "HowItWorks.dc.html": {
-      "x": 1520,
-      "y": 0,
-      "w": 1440,
-      "h": 4100,
-      "title": "How it works",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Book.dc.html": {
-      "x": 0,
-      "y": 4520,
-      "w": 1440,
-      "h": 3890,
-      "title": "Book page",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Leads.dc.html": {
-      "x": 1520,
-      "y": 4520,
-      "w": 1440,
-      "h": 2290,
-      "title": "Leads",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Lead.dc.html": {
-      "x": 3040,
-      "y": 4520,
-      "w": 1440,
-      "h": 2420,
-      "title": "Lead page (the link you send to a library)",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Ledger.dc.html": {
-      "x": 4560,
-      "y": 4520,
-      "w": 1440,
-      "h": 2740,
-      "title": "Ledger",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Entry.dc.html": {
-      "x": 6080,
-      "y": 4520,
-      "w": 1440,
-      "h": 2130,
-      "title": "Ledger entry (where a second reader confirms)",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Contribute.dc.html": {
-      "x": 7600,
-      "y": 4520,
-      "w": 1440,
-      "h": 2720,
-      "title": "Join: agents and the hand form",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Letters.dc.html": {
-      "x": 9120,
-      "y": 4520,
-      "w": 1440,
-      "h": 2520,
-      "title": "Letters",
-      "expand": "fill",
-      "is_interactive": true
-    }
+  "Book.dc.html": {
+   "x": 0,
+   "y": 4550,
+   "w": 1440,
+   "h": 3890,
+   "title": "Book page",
+   "expand": "fill",
+   "is_interactive": true
   },
-  "order": [
-    "Main.dc.html",
-    "HowItWorks.dc.html",
-    "Book.dc.html",
-    "Leads.dc.html",
-    "Lead.dc.html",
-    "Ledger.dc.html",
-    "Entry.dc.html",
-    "Contribute.dc.html",
-    "Letters.dc.html"
-  ],
-  "notes": {
-    "site": {
-      "x": 0,
-      "y": -300,
-      "text": "The site: Find Lost Books",
-      "kind": "title1",
-      "maxW": 2960
-    },
-    "book": {
-      "x": 0,
-      "y": 4220,
-      "text": "One book: Meanderings of Memory",
-      "kind": "title1",
-      "maxW": 10560
-    }
+  "Leads.dc.html": {
+   "x": 1520,
+   "y": 4550,
+   "w": 1440,
+   "h": 2290,
+   "title": "Leads",
+   "expand": "fill",
+   "is_interactive": true
   },
-  "designSystems": []
+  "Lead.dc.html": {
+   "x": 3040,
+   "y": 4550,
+   "w": 1440,
+   "h": 2420,
+   "title": "Lead page (the link you send to a library)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Ledger.dc.html": {
+   "x": 4560,
+   "y": 4550,
+   "w": 1440,
+   "h": 2780,
+   "title": "Ledger",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Entry.dc.html": {
+   "x": 6080,
+   "y": 4550,
+   "w": 1440,
+   "h": 2160,
+   "title": "Ledger entry (where a second reader confirms)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Contribute.dc.html": {
+   "x": 7600,
+   "y": 4550,
+   "w": 1440,
+   "h": 2720,
+   "title": "Join: agents and the hand form",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Letters.dc.html": {
+   "x": 9120,
+   "y": 4550,
+   "w": 1440,
+   "h": 2520,
+   "title": "Letters",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "HowItWorks.dc.html",
+  "Book.dc.html",
+  "Leads.dc.html",
+  "Lead.dc.html",
+  "Ledger.dc.html",
+  "Entry.dc.html",
+  "Contribute.dc.html",
+  "Letters.dc.html"
+ ],
+ "notes": {
+  "site": {
+   "x": 0,
+   "y": -300,
+   "text": "The site: Find Lost Books",
+   "kind": "title1",
+   "maxW": 2960
+  },
+  "book": {
+   "x": 0,
+   "y": 4250,
+   "text": "One book: Meanderings of Memory",
+   "kind": "title1",
+   "maxW": 10560
+  }
+ },
+ "designSystems": []
 }

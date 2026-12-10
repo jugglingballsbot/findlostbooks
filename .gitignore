@@ -2,3 +2,6 @@
 __pycache__/
 # A photograph not yet cleared for publication. The preview build leaves it out.
 site/assets/lot673.jpg
+# Renders made while checking the look of a screen.
+site/preview/
+site/cmp/
