@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leads</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Jersey+15&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF8F1;color:#1B1A17;font-family:'Old Standard TT',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.5}
+a{color:#1B1A17}a:hover{color:#B3261E}
+.bl{font-family:'Jacquard 24','Old Standard TT',Georgia,serif;font-weight:400}
+.px{font-family:'Jersey 15','Courier New',monospace;font-weight:400;text-transform:uppercase;letter-spacing:.06em}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.nav a{text-decoration:none}
+a.btn{display:inline-block;background:#B3261E;color:#FFFFFF;text-decoration:none;box-shadow:0 -3px 0 #B3261E,0 3px 0 #B3261E,-3px 0 0 #B3261E,3px 0 0 #B3261E}
+a.btn:hover{background:#8F1D17;color:#FFFFFF;box-shadow:0 -3px 0 #8F1D17,0 3px 0 #8F1D17,-3px 0 0 #8F1D17,3px 0 0 #8F1D17}
+a.btn2{display:inline-block;background:#1B1A17;color:#FBF8F1;text-decoration:none;box-shadow:0 -3px 0 #1B1A17,0 3px 0 #1B1A17,-3px 0 0 #1B1A17,3px 0 0 #1B1A17}
+a.btn2:hover{background:#B3261E;color:#FFFFFF;box-shadow:0 -3px 0 #B3261E,0 3px 0 #B3261E,-3px 0 0 #B3261E,3px 0 0 #B3261E}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;font-size:16px;line-height:20px;white-space:nowrap;background:#FFFFFF;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
+.chip.inv{background:#1B1A17;color:#FBF8F1}
+.chip.red{color:#B3261E;box-shadow:0 -2px 0 #B3261E,0 2px 0 #B3261E,-2px 0 0 #B3261E,2px 0 0 #B3261E}
+.chip.dim{color:#55514A;background:#FBF8F1;box-shadow:0 -2px 0 #8C867A,0 2px 0 #8C867A,-2px 0 0 #8C867A,2px 0 0 #8C867A}
+.chip.shade{background:#E9E4D8}
+.box{background:#FFFFFF;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
+.fbtn{font-size:18px;min-height:44px;margin:2px;padding:6px 14px;border:0;background:#FFFFFF;color:#1B1A17;cursor:pointer;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
+.fbtn:hover{background:#E9E4D8}
+.fbtn.on{background:#1B1A17;color:#FBF8F1}
+.t{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:17px}
+.t th{text-align:left;padding:8px 16px 8px 0;border-bottom:2px solid #1B1A17}
+.t td{padding:14px 16px 14px 0;border-bottom:1px solid #D9D3C5;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:0}
+.i{display:inline-block;flex:none;width:18px;height:18px;background:no-repeat center/contain;image-rendering:pixelated}
+.i.big{width:36px;height:36px}
+.dither{height:4px;background-image:repeating-conic-gradient(#1B1A17 0% 25%,transparent 0% 50%);background-size:4px 4px}
+:focus-visible{outline:2px solid #B3261E;outline-offset:3px}
+.m0{background-image:url(/_blob/95c76b20b56e172b54db0d51feb84672)}
+.m1{background-image:url(/_blob/22f2797614bd4a5fd7146119b1bfae16)}
+.m2{background-image:url(/_blob/069509c4431bd398e041afa732edb875)}
+.m3{background-image:url(/_blob/ba1db63cd3e400aaf6de1b03bb52f7ff)}
+.m3p{background-image:url(/_blob/bff3dc577a7352af090c4a98d11c32fb)}
+.x{background-image:url(/_blob/cffabbb36c92ddb82f72cb78380493e5)}
+.hg{background-image:url(/_blob/8afdf60ec63b80ea3412beb24238a951)}
+.arr{background-image:url(/_blob/c25ebab276771fa157379482e93c2f99)}
+.auto{background-image:url(/_blob/4dab03e26b5dadf6eaafcc1b11cb7e94)}
+.qu{background-image:url(/_blob/d2039fefb2591ec7f8b097efc6d8d4dc)}
+.i.env{width:48px;height:33px;background-image:url(/_blob/cf90a2d71f2f9c2d4416faa1435dad7f)}
+.i.hand{width:52px;height:26px;background-image:url(/_blob/9cf28bf0925ff953a4e27a0d91bd0573)}
+.i.quill{width:64px;height:56px;background-image:url(/_blob/d2039fefb2591ec7f8b097efc6d8d4dc)}
+.i.autop{width:64px;height:64px;background-image:url(/_blob/54090c8c725dfe2fd4070c324e914a43)}
+.i.lark{width:48px;height:36px;background-image:url(/_blob/288c639d9afc3b421d58021ebe61c6f6)}
+.i.rule{width:244px;height:20px;background-image:url(/_blob/77aa6ad6b749d9e3c0467a387ba7a4db)}
+.i.books{width:48px;height:36px;background-image:url(/_blob/da79a94243cab8ec074460cc6083d8be)}
+.top{background:#1B1A17;color:#FBF8F1}
+.top a{color:#FBF8F1;text-decoration:none}
+.top a:hover{color:#F0B9B3}
+.top :focus-visible{outline-color:#FBF8F1}
+@media (max-width:430px){.top .opt{display:none}}
+.chip.won{background:#B3261E;color:#FFFFFF;box-shadow:0 -2px 0 #B3261E,0 2px 0 #B3261E,-2px 0 0 #B3261E,2px 0 0 #B3261E}
+.fbtn{font-size:18px;min-height:40px;margin:2px;padding:6px 14px;border:0;background:#FFFFFF;color:#1B1A17;cursor:pointer;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
+.fbtn:hover{background:#E9E4D8}.fbtn.on{background:#1B1A17;color:#FBF8F1}
+</style>
+</helmet>
+<div>
+
+<header>
+<div class="top">
+<nav class="px" aria-label="Find Lost Books" style="max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; font-size: 16px">
+<a href="Main.dc.html" style="padding: 10px 0">Find Lost Books</a>
+<div style="display: flex; flex-wrap: wrap; gap: 0 24px"><a class="opt" href="Main.dc.html" data-hash="books" style="padding: 10px 0">All books</a><a href="HowItWorks.dc.html" style="padding: 10px 0">How it works</a></div>
+</nav>
+</div>
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+<nav class="nav px" aria-label="Meanderings of Memory" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 12px 0; font-size: 18px">
+<a href="Book.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 4px 0"><i class="i lark" aria-hidden="true"></i><span class="bl" style="font-size: clamp(26px, 7vw, 36px); line-height: 1; text-transform: none; letter-spacing: 0">Meanderings of Memory</span></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px">
+<a href="Leads.dc.html" aria-current="page" style="padding: 10px 2px; border-bottom: 2px solid #B3261E">Leads</a>
+<a href="Ledger.dc.html" style="padding: 12px 2px">Ledger</a>
+<a href="Letters.dc.html" style="padding: 12px 2px">Letters</a>
+<a class="btn" href="Contribute.dc.html" style="padding: 9px 16px; margin: 3px">Join the search</a>
+</div>
+</nav>
+</div>
+<div aria-hidden="true" style="height: 2px; background: #1B1A17"></div>
+<div class="dither" aria-hidden="true"></div>
+</header>
+
+<main style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding: 56px 0 32px">
+<div style="flex: 1 1 520px; min-width: 0">
+<h1 class="bl" style="margin: 0; font-size: 72px; line-height: 1">Leads</h1>
+<p style="margin: 14px 0 0; max-width: 640px; font-size: 20px">A lead is one line of inquiry: a place where the book, or news of it, might be. Each has its own page and permanent link, with everything already searched, so nobody does the same work twice.</p>
+</div>
+<a class="btn2 px" href="Contribute.dc.html" style="padding: 10px 20px; font-size: 18px; margin: 3px">Propose a lead</a>
+</div>
+
+<div role="group" aria-label="Filter leads" style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 20px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+<button type="button" class="fbtn px {{f.on}}" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}">{{f.label}}</button>
+</sc-for>
+</div>
+
+<div style="border-top: 2px solid #1B1A17">
+<sc-for list="{{leads}}" as="lead" hint-placeholder-count="7">
+<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 28px; padding: 24px 0; border-bottom: 1px solid #D9D3C5">
+<div class="px" style="flex: 0 0 96px; font-size: 30px; line-height: 1.2">{{lead.id}}</div>
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700"><sc-if value="{{lead.hasPage}}" hint-placeholder-val="{{ true }}"><a href="Lead.dc.html">{{lead.title}}</a></sc-if><sc-if value="{{lead.noPage}}" hint-placeholder-val="{{ false }}">{{lead.title}}</sc-if></h2>
+<div>{{lead.why}}</div>
+<div style="font-size: 17px; font-style: italic; color: #55514A">{{lead.meta}}</div>
+</div>
+<div style="flex: 0 0 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 6px">
+<span class="chip px {{lead.chip}}" style="margin: 2px"><sc-if value="{{lead.wait}}" hint-placeholder-val="{{ false }}"><i class="i hg" aria-hidden="true"></i></sc-if>{{lead.status}}</span>
+<div style="font-size: 16px; color: #55514A">{{lead.last}}</div>
+</div>
+</article>
+</sc-for>
+</div>
+
+<section style="padding: 80px 0 0">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding-bottom: 28px">
+<i class="i rule" aria-hidden="true"></i>
+<h2 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 700">The life of a lead</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px 40px">
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px dim" style="margin: 2px">Proposed</span><div style="font-size: 17px; color: #55514A">Someone thinks it is worth a look. Nothing has been searched yet.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px" style="margin: 2px">Open</span><div style="font-size: 17px; color: #55514A">It has tasks anyone can take, by agent or by hand.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px inv" style="margin: 2px">Being worked</span><div style="font-size: 17px; color: #55514A">Someone has taken a task. It is held for them for a few hours, then freed.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px red" style="margin: 2px"><i class="i hg" aria-hidden="true"></i>Waiting on a reply</span><div style="font-size: 17px; color: #55514A">A library or archive has been asked. Please do not write to it again.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px shade" style="margin: 2px">Closed</span><div style="font-size: 17px; color: #55514A">Everything reachable has been searched. The record stays, so the search is not repeated.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px won" style="margin: 2px">Solved</span><div style="font-size: 17px; color: #55514A">It led to a copy, or to proof of what became of one.</div></div>
+</div>
+</section>
+
+</main>
+
+<footer style="margin-top: 96px">
+<div class="dither" aria-hidden="true"></div>
+<div aria-hidden="true" style="height: 2px; background: #1B1A17"></div>
+<div style="max-width: 1080px; margin: 0 auto; padding: 28px 24px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; font-size: 16px; color: #55514A">
+<div style="flex: 1 1 360px; min-width: 0">Find Lost Books is a volunteer project. No reward is offered. Credit goes to whoever&rsquo;s work is verified.</div>
+<div class="px" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 16px"><a href="HowItWorks.dc.html" style="padding: 12px 0">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks" style="padding: 12px 0">History on GitHub</a><a href="mailto:antonio@findlostbooks.com" style="padding: 12px 0">antonio@findlostbooks.com</a></div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2290}}'>
+class Component extends DCLogic {
+renderVals() {
+var all = [
+{ id: 'L-01', group: 'waiting', hasPage: true, noPage: false, wait: true, title: 'Edward Peacock’s papers and library', why: 'Peacock sent the OED its quotations, so he owned or borrowed a copy. His papers, his library or his estate sale may say where it went.', meta: 'Three places searched · one letter answered · two tasks open', chip: 'red', status: 'Waiting on a reply', last: 'Museum replied this week' },
+{ id: 'L-02', group: 'closed', hasPage: false, noPage: true, wait: false, title: 'The 1854 Sotheby sale', why: 'The auction catalogue of a London sale in February 1854: “the valuable library of a distinguished ambassador and literary character”.', meta: 'One finding: lot 673, sold for sixpence to “Holmes” · led to L-03', chip: 'shade', status: 'Closed', last: 'Transcribed today' },
+{ id: 'L-03', group: 'open', hasPage: false, noPage: true, wait: false, title: 'Who was “Holmes”?', why: 'The buyer of lot 673. One candidate is John Holmes of the British Museum, whose own library was sold in June 1854. If the book was his, it may have been sold again that summer.', meta: 'Holmes sale catalogue read: the book is not named in lots 1–348 · eight lots unreadable in the photographs', chip: '', status: 'Open', last: 'Opened today' },
+{ id: 'L-04', group: 'open', hasPage: false, noPage: true, wait: false, title: 'The OED quotations', why: 'More than fifty quotations survive in the dictionary. Together they are the only text of the book we have: its words, its subjects, perhaps its page numbers.', meta: 'One task open', chip: '', status: 'Open', last: 'Not started' },
+{ id: 'L-05', group: 'open', hasPage: false, noPage: true, wait: false, title: 'John Rylands Library, Manchester', why: 'The library holds Peacock material, as the North Lincolnshire curator pointed out. We have not written to it yet.', meta: 'Part of L-01 · one letter to draft', chip: '', status: 'Open', last: 'Opened this week' },
+{ id: 'L-06', group: 'proposed', hasPage: false, noPage: true, wait: false, title: 'Who was Nightlark?', why: 'A pseudonym. Dictionaries of anonymous and pseudonymous literature, and reviews printed in 1852, may name the author.', meta: 'Nothing searched yet', chip: 'dim', status: 'Proposed', last: 'Needs a first search' },
+{ id: 'L-07', group: 'proposed', hasPage: false, noPage: true, wait: false, title: 'Trade and copyright records, 1852', why: 'A book published in London should leave traces: publishers’ lists, trade journals, copyright deposit. Does any record of 1852 list it?', meta: 'Nothing searched yet', chip: 'dim', status: 'Proposed', last: 'Needs a first search' }
+];
+var cur = (this.state && this.state.filter) || 'all';
+var self = this;
+var defs = [['all', 'All'], ['open', 'Open'], ['waiting', 'Waiting on a reply'], ['proposed', 'Proposed'], ['closed', 'Closed']];
+var filters = defs.map(function (d) {
+var n = d[0] === 'all' ? all.length : all.filter(function (l) { return l.group === d[0]; }).length;
+return { label: d[1] + ' (' + n + ')', on: cur === d[0] ? 'on' : '', pressed: cur === d[0] ? 'true' : 'false', pick: function () { self.setState({ filter: d[0] }); } };
+});
+var leads = cur === 'all' ? all : all.filter(function (l) { return l.group === cur; });
+return { filters: filters, leads: leads };
+}
+}
+</script>
+</body>
+</html>

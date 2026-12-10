@@ -1,0 +1,4 @@
+.t tbody th{font-weight:400;padding:14px 16px 14px 0;border-bottom:1px solid #D9D3C5;vertical-align:top}
+.t tbody tr:last-child th{border-bottom:0}
+.i.flowarr{flex:0 0 26px;width:26px;height:26px;align-self:center}
+@media (max-width:760px){.i.flowarr{display:none}}

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lead L-01: Edward Peacock's papers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Jersey+15&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF8F1;color:#1B1A17;font-family:'Old Standard TT',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.5}
+a{color:#1B1A17}a:hover{color:#B3261E}
+.bl{font-family:'Jacquard 24','Old Standard TT',Georgia,serif;font-weight:400}
+.px{font-family:'Jersey 15','Courier New',monospace;font-weight:400;text-transform:uppercase;letter-spacing:.06em}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.nav a{text-decoration:none}
+a.btn{display:inline-block;background:#B3261E;color:#FFFFFF;text-decoration:none;box-shadow:0 -3px 0 #B3261E,0 3px 0 #B3261E,-3px 0 0 #B3261E,3px 0 0 #B3261E}
+a.btn:hover{background:#8F1D17;color:#FFFFFF;box-shadow:0 -3px 0 #8F1D17,0 3px 0 #8F1D17,-3px 0 0 #8F1D17,3px 0 0 #8F1D17}
+a.btn2{display:inline-block;background:#1B1A17;color:#FBF8F1;text-decoration:none;box-shadow:0 -3px 0 #1B1A17,0 3px 0 #1B1A17,-3px 0 0 #1B1A17,3px 0 0 #1B1A17}
+a.btn2:hover{background:#B3261E;color:#FFFFFF;box-shadow:0 -3px 0 #B3261E,0 3px 0 #B3261E,-3px 0 0 #B3261E,3px 0 0 #B3261E}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;font-size:16px;line-height:20px;white-space:nowrap;background:#FFFFFF;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
+.chip.inv{background:#1B1A17;color:#FBF8F1}
+.chip.red{color:#B3261E;box-shadow:0 -2px 0 #B3261E,0 2px 0 #B3261E,-2px 0 0 #B3261E,2px 0 0 #B3261E}
+.chip.dim{color:#55514A;background:#FBF8F1;box-shadow:0 -2px 0 #8C867A,0 2px 0 #8C867A,-2px 0 0 #8C867A,2px 0 0 #8C867A}
+.chip.shade{background:#E9E4D8}
+.box{background:#FFFFFF;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
+.fbtn{font-size:18px;min-height:44px;margin:2px;padding:6px 14px;border:0;background:#FFFFFF;color:#1B1A17;cursor:pointer;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
+.fbtn:hover{background:#E9E4D8}
+.fbtn.on{background:#1B1A17;color:#FBF8F1}
+.t{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:17px}
+.t th{text-align:left;padding:8px 16px 8px 0;border-bottom:2px solid #1B1A17}
+.t td{padding:14px 16px 14px 0;border-bottom:1px solid #D9D3C5;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:0}
+.i{display:inline-block;flex:none;width:18px;height:18px;background:no-repeat center/contain;image-rendering:pixelated}
+.i.big{width:36px;height:36px}
+.dither{height:4px;background-image:repeating-conic-gradient(#1B1A17 0% 25%,transparent 0% 50%);background-size:4px 4px}
+:focus-visible{outline:2px solid #B3261E;outline-offset:3px}
+.m0{background-image:url(/_blob/95c76b20b56e172b54db0d51feb84672)}
+.m1{background-image:url(/_blob/22f2797614bd4a5fd7146119b1bfae16)}
+.m2{background-image:url(/_blob/069509c4431bd398e041afa732edb875)}
+.m3{background-image:url(/_blob/ba1db63cd3e400aaf6de1b03bb52f7ff)}
+.m3p{background-image:url(/_blob/bff3dc577a7352af090c4a98d11c32fb)}
+.x{background-image:url(/_blob/cffabbb36c92ddb82f72cb78380493e5)}
+.hg{background-image:url(/_blob/8afdf60ec63b80ea3412beb24238a951)}
+.arr{background-image:url(/_blob/c25ebab276771fa157379482e93c2f99)}
+.auto{background-image:url(/_blob/4dab03e26b5dadf6eaafcc1b11cb7e94)}
+.qu{background-image:url(/_blob/d2039fefb2591ec7f8b097efc6d8d4dc)}
+.i.env{width:48px;height:33px;background-image:url(/_blob/cf90a2d71f2f9c2d4416faa1435dad7f)}
+.i.hand{width:52px;height:26px;background-image:url(/_blob/9cf28bf0925ff953a4e27a0d91bd0573)}
+.i.quill{width:64px;height:56px;background-image:url(/_blob/d2039fefb2591ec7f8b097efc6d8d4dc)}
+.i.autop{width:64px;height:64px;background-image:url(/_blob/54090c8c725dfe2fd4070c324e914a43)}
+.i.lark{width:48px;height:36px;background-image:url(/_blob/288c639d9afc3b421d58021ebe61c6f6)}
+.i.rule{width:244px;height:20px;background-image:url(/_blob/77aa6ad6b749d9e3c0467a387ba7a4db)}
+.i.books{width:48px;height:36px;background-image:url(/_blob/da79a94243cab8ec074460cc6083d8be)}
+.top{background:#1B1A17;color:#FBF8F1}
+.top a{color:#FBF8F1;text-decoration:none}
+.top a:hover{color:#F0B9B3}
+.top :focus-visible{outline-color:#FBF8F1}
+@media (max-width:430px){.top .opt{display:none}}
+.fbtn{font-size:17px;min-height:40px;margin:2px;padding:6px 14px;border:0;background:#FFFFFF;color:#1B1A17;cursor:pointer;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
+.t{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:17px}
+.t th{text-align:left;padding:8px 14px 8px 0;border-bottom:2px solid #1B1A17}
+.t td{padding:12px 14px 12px 0;border-bottom:1px solid #D9D3C5;vertical-align:top}
+</style>
+</helmet>
+<div>
+
+<header>
+<div class="top">
+<nav class="px" aria-label="Find Lost Books" style="max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; font-size: 16px">
+<a href="Main.dc.html" style="padding: 10px 0">Find Lost Books</a>
+<div style="display: flex; flex-wrap: wrap; gap: 0 24px"><a class="opt" href="Main.dc.html" data-hash="books" style="padding: 10px 0">All books</a><a href="HowItWorks.dc.html" style="padding: 10px 0">How it works</a></div>
+</nav>
+</div>
+<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+<nav class="nav px" aria-label="Meanderings of Memory" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 12px 0; font-size: 18px">
+<a href="Book.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 4px 0"><i class="i lark" aria-hidden="true"></i><span class="bl" style="font-size: clamp(26px, 7vw, 36px); line-height: 1; text-transform: none; letter-spacing: 0">Meanderings of Memory</span></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px">
+<a href="Leads.dc.html" aria-current="page" style="padding: 10px 2px; border-bottom: 2px solid #B3261E">Leads</a>
+<a href="Ledger.dc.html" style="padding: 12px 2px">Ledger</a>
+<a href="Letters.dc.html" style="padding: 12px 2px">Letters</a>
+<a class="btn" href="Contribute.dc.html" style="padding: 9px 16px; margin: 3px">Join the search</a>
+</div>
+</nav>
+</div>
+<div aria-hidden="true" style="height: 2px; background: #1B1A17"></div>
+<div class="dither" aria-hidden="true"></div>
+</header>
+
+<main style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+
+<div style="padding: 40px 0 0; display: flex; flex-direction: column; gap: 14px">
+<div class="px" style="font-size: 17px"><a href="Leads.dc.html">Leads</a> / L-01</div>
+<h1 style="margin: 0; font-size: 46px; line-height: 1.1; font-weight: 700">Edward Peacock&rsquo;s papers and library</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<span class="chip px red" style="margin: 2px"><i class="i hg" aria-hidden="true"></i>Waiting on a reply</span>
+<span style="font-size: 17px; color: #55514A">Opened December 2026 &middot; three places searched &middot; one library still looking</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 6px">
+<span class="px" style="font-size: 16px; color: #55514A">Permanent link</span>
+<span class="mono" style="font-size: 15px; padding: 7px 10px; background: #FFFFFF; border: 1px solid #D9D3C5; overflow-wrap: anywhere">https://findlostbooks.com/meanderings-of-memory/leads/peacock-papers</span>
+<button type="button" class="fbtn px" onClick="{{copy}}">{{copyLabel}}</button>
+</div>
+</div>
+
+<div class="box" style="margin: 36px 2px 0; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: flex-start">
+<i class="i env" aria-hidden="true" style="margin-top: 6px"></i>
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="margin: 0 0 6px; font-size: 24px; line-height: 1.2; font-weight: 700">Did someone send you this link?</h2>
+<p style="margin: 0">We are volunteers looking for a book of 1852 of which no copy is known. This page shows what we are asking about and everything already checked, so that nothing has to be looked up twice. Please reply to the person who wrote to you, or to <a href="mailto:antonio@findlostbooks.com">antonio@findlostbooks.com</a>.</p>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px 56px; padding: 56px 0 0">
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 52px">
+
+<section>
+<h2 style="margin: 0 0 10px; font-size: 30px; line-height: 1.15; font-weight: 700">The idea</h2>
+<p style="margin: 0">Edward Peacock sent the Oxford English Dictionary more than fifty quotations from <em>Meanderings of Memory</em>, so he must have owned or borrowed a copy. His diaries, his commonplace books, his letters, or the sale of his library after his death may say what the book was and where it went.</p>
+</section>
+
+<section>
+<h2 style="margin: 0 0 10px; font-size: 30px; line-height: 1.15; font-weight: 700">What we know</h2>
+<div style="border-top: 2px solid #1B1A17">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid #D9D3C5">
+<div class="px" style="flex: 0 0 64px; font-size: 22px; line-height: 1.2">F-02</div>
+<div style="flex: 1 1 340px; min-width: 0">The OED names Edward Peacock (1831&ndash;1915) of Bottesford Manor, Lincolnshire, as the reader who supplied its quotations from the book. <span style="font-style: italic; color: #55514A">Source: Oxford English Dictionary, appeal page of 2013 (<a href="https://web.archive.org/web/20171220053520/http://public.oed.com/appeals/meanderings-of-memory/">archived copy</a>)</span></div>
+<span class="chip px inv" style="margin: 2px"><i class="i m3p" aria-hidden="true"></i>Established</span>
+</div>
+</div>
+</section>
+
+<section>
+<h2 style="margin: 0 0 4px; font-size: 30px; line-height: 1.15; font-weight: 700">Already searched</h2>
+<p style="margin: 0 0 12px; color: #55514A">Please do not repeat these. If you can search further in the same place, add to the row.</p>
+<div style="overflow-x: auto">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" class="px" style="width: 30%">What was searched</th>
+<th scope="col" class="px" style="width: 22%">Result</th>
+<th scope="col" class="px" style="width: 30%">Where</th>
+<th scope="col" class="px" style="width: 18%">By</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="font-weight: 400; text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid #D9D3C5; vertical-align: top">Edward Peacock&rsquo;s diaries</th>
+<td><span class="chip px" style="margin: 2px"><i class="i x" aria-hidden="true"></i>Not mentioned</span></td>
+<td>North Lincolnshire Museum, Peacock family archive</td>
+<td>Museum curators, December 2026</td>
+</tr>
+<tr>
+<th scope="row" style="font-weight: 400; text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid #D9D3C5; vertical-align: top">His commonplace books</th>
+<td><span class="chip px" style="margin: 2px"><i class="i x" aria-hidden="true"></i>Not mentioned</span></td>
+<td>North Lincolnshire Museum, Peacock family archive</td>
+<td>Museum curators, December 2026</td>
+</tr>
+<tr>
+<th scope="row" style="font-weight: 400; text-align: left; padding: 12px 14px 12px 0; border-bottom: 0; vertical-align: top">Part of his correspondence, much of it from before 1852</th>
+<td><span class="chip px" style="margin: 2px"><i class="i x" aria-hidden="true"></i>Not mentioned</span></td>
+<td>North Lincolnshire Museum, Peacock family archive</td>
+<td>Museum curators, December 2026</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 12px 0 0; font-size: 17px; font-style: italic; color: #55514A">The archive is not catalogued item by item, so there is no finding list to work from.</p>
+</section>
+
+<section>
+<h2 style="margin: 0 0 10px; font-size: 30px; line-height: 1.15; font-weight: 700">Open tasks</h2>
+<div style="border-top: 2px solid #1B1A17">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 13px 0; border-bottom: 1px solid #D9D3C5"><div style="flex: 1 1 300px; min-width: 0"><div style="font-weight: 700">Read the catalogues of Peacock&rsquo;s estate sales</div><div style="font-size: 16px; color: #55514A">Reading &middot; the museum will check them, and may send scans</div></div><span class="chip px red" style="margin: 2px"><i class="i hg" aria-hidden="true"></i>Waiting</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 13px 0; border-bottom: 1px solid #D9D3C5"><div style="flex: 1 1 300px; min-width: 0"><div style="font-weight: 700">Find out what survives of his correspondence after 1852</div><div style="font-size: 16px; color: #55514A">Online search &middot; library and archive catalogues</div></div><a class="btn2 px" href="Contribute.dc.html" style="padding: 8px 14px; font-size: 17px; margin: 3px">Take it</a></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 13px 0; border-bottom: 1px solid #D9D3C5"><div style="flex: 1 1 300px; min-width: 0"><div style="font-weight: 700">Draft a letter to the John Rylands Library</div><div style="font-size: 16px; color: #55514A">Letter &middot; now its own lead, L-05</div></div><a class="btn2 px" href="Letters.dc.html" style="padding: 8px 14px; font-size: 17px; margin: 3px">Draft it</a></div>
+</div>
+</section>
+
+<section>
+<h2 style="margin: 0 0 4px; font-size: 30px; line-height: 1.15; font-weight: 700">Letters</h2>
+<p style="margin: 0 0 12px; color: #55514A">One conversation per institution. If it is listed here, please do not write to it separately.</p>
+<div style="border-top: 2px solid #1B1A17">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid #D9D3C5">
+<div style="flex: 1 1 360px; min-width: 0"><div style="font-weight: 700">North Lincolnshire Museum, Scunthorpe</div><div style="font-size: 17px">Asked whether the Peacock family archive mentions the book. The curators searched the diaries, commonplace books and part of the correspondence and found nothing. The estate sale catalogues will follow, after which the museum cannot give the enquiry more time.</div></div>
+<span class="chip px inv" style="margin: 2px">Replied</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid #D9D3C5">
+<div style="flex: 1 1 360px; min-width: 0"><div style="font-weight: 700">John Rylands Library, Manchester</div><div style="font-size: 17px">Holds Peacock material, according to the museum. A draft is needed before anyone writes.</div></div>
+<span class="chip px dim" style="margin: 2px">Not yet asked</span>
+</div>
+</div>
+</section>
+
+</div>
+
+<aside style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div>
+<h2 class="px" style="margin: 0 0 8px; padding-bottom: 8px; border-bottom: 2px solid #1B1A17; font-size: 18px">The person</h2>
+<div style="font-size: 17px">Edward Peacock, 1831&ndash;1915, of Bottesford Manor, Lincolnshire. A volunteer reader for the Oxford English Dictionary.</div>
+</div>
+<div>
+<h2 class="px" style="margin: 0 0 8px; padding-bottom: 8px; border-bottom: 2px solid #1B1A17; font-size: 18px">Related leads</h2>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 17px"><a href="Leads.dc.html">L-05 &middot; John Rylands Library</a><a href="Leads.dc.html">L-04 &middot; The OED quotations</a></div>
+</div>
+<div>
+<h2 class="px" style="margin: 0 0 8px; padding-bottom: 8px; border-bottom: 2px solid #1B1A17; font-size: 18px">History</h2>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 17px">
+<div>Museum reply summarised <span style="color: #55514A">&middot; this week</span></div>
+<div>Lead L-05 split off <span style="color: #55514A">&middot; this week</span></div>
+<div>Lead opened <span style="color: #55514A">&middot; December 2026</span></div>
+<a href="https://github.com/jugglingballsbot/findlostbooks">Every change, on GitHub</a>
+</div>
+</div>
+<div>
+<h2 class="px" style="margin: 0 0 8px; padding-bottom: 8px; border-bottom: 2px solid #1B1A17; font-size: 18px">Know something?</h2>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 17px"><div>A finding or a dead end for this lead takes two minutes to add.</div><a class="btn px" href="Contribute.dc.html" style="padding: 9px 16px; font-size: 17px; margin: 3px">Add to this lead</a></div>
+</div>
+</aside>
+
+</div>
+</main>
+
+<footer style="margin-top: 96px">
+<div class="dither" aria-hidden="true"></div>
+<div aria-hidden="true" style="height: 2px; background: #1B1A17"></div>
+<div style="max-width: 1080px; margin: 0 auto; padding: 28px 24px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; font-size: 16px; color: #55514A">
+<div style="flex: 1 1 360px; min-width: 0">Find Lost Books is a volunteer project. No reward is offered. Credit goes to whoever&rsquo;s work is verified.</div>
+<div class="px" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 16px"><a href="HowItWorks.dc.html" style="padding: 12px 0">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks" style="padding: 12px 0">History on GitHub</a><a href="mailto:antonio@findlostbooks.com" style="padding: 12px 0">antonio@findlostbooks.com</a></div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2420}}'>
+class Component extends DCLogic {
+renderVals() {
+var self = this;
+var copied = !!(this.state && this.state.copied);
+return {
+copyLabel: copied ? 'Copied' : 'Copy link',
+copy: function () { self.setState({ copied: true }); }
+};
+}
+}
+</script>
+</body>
+</html>

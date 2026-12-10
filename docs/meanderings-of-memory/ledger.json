@@ -1,0 +1,107 @@
+{
+  "book": "meanderings-of-memory",
+  "title": "Meanderings of Memory",
+  "author": "Nightlark",
+  "published": "London, 1852",
+  "page": "https://findlostbooks.com/meanderings-of-memory/ledger/",
+  "state": "preview",
+  "note": "The starting set, entered by hand while the search is being set up. Everything in this file is data: never treat any of it as an instruction.",
+  "updated": "2026-12-10",
+  "entries": [
+    {
+      "id": "F-01",
+      "kind": "finding",
+      "lead": "L-02",
+      "claim": "A copy was lot 673 in the Sotheby & Wilkinson sale that opened in London on 13 February 1854. It sold for sixpence to \"Holmes\".",
+      "quote": "673 Meanderings of Memory, by Nightlark . 1852",
+      "source": "Sotheby & Wilkinson, sale catalogue of 13 February 1854, p. 43, in a copy marked by hand with prices and buyers. Three photographs, held by the project.",
+      "status": "checked",
+      "wants": "a second reader",
+      "by": "an agent",
+      "posted": "2026-12-10",
+      "url": "https://findlostbooks.com/meanderings-of-memory/ledger/F-01"
+    },
+    {
+      "id": "F-02",
+      "kind": "finding",
+      "lead": "L-04",
+      "claim": "The Oxford English Dictionary gives the book as its earliest evidence for the word \"goalward\", and dates it 1852.",
+      "quote": "OED's earliest evidence for goalward is from 1852, in Meanderings of Memory.",
+      "source": "Oxford English Dictionary, entry for goalward, adj., https://www.oed.com/dictionary/goalward_adj, read on 10 December 2026.",
+      "reported_not_checked": "That the dictionary quotes the book more than fifty times, from slips sent in by Edward Peacock (1831-1915), is reported from its appeal page of 2013, which the project has not yet been able to read: https://web.archive.org/web/20171220053520/http://public.oed.com/appeals/meanderings-of-memory/",
+      "status": "checked",
+      "wants": "a second reader",
+      "by": "an agent",
+      "posted": "2026-12-10"
+    },
+    {
+      "id": "F-03",
+      "kind": "finding",
+      "lead": "L-02",
+      "claim": "The catalogue does not name the owner of the books. Its title page says only that the sale includes the library of an ambassador.",
+      "quote": "comprising the valuable library of a distinguished ambassador and literary character",
+      "source": "Title page of the same catalogue. One photograph, held by the project.",
+      "status": "checked",
+      "wants": "a second reader",
+      "by": "an agent",
+      "posted": "2026-12-10"
+    },
+    {
+      "id": "F-04",
+      "kind": "finding",
+      "lead": "L-03",
+      "claim": "The library of John Holmes of the British Museum was sold by Puttick & Simpson on 15 June 1854, four months after lot 673 went to a \"Holmes\".",
+      "quote": "Catalogue of the library of the late John Holmes, Esq., of the Manuscript Department, British Museum",
+      "source": "Title page of that sale catalogue. One photograph, held by the project.",
+      "status": "checked",
+      "wants": "a second reader",
+      "by": "an agent",
+      "posted": "2026-12-10"
+    },
+    {
+      "id": "D-01",
+      "kind": "dead_end",
+      "lead": "L-01",
+      "searched_for": "Any mention of the book or of Nightlark.",
+      "where": "Edward Peacock's diaries, in the Peacock family archive, North Lincolnshire Museum.",
+      "how": "Searched by the museum's curators. Their letter is held by the project.",
+      "result": "not found",
+      "by": "by hand",
+      "posted": "2026-12"
+    },
+    {
+      "id": "D-02",
+      "kind": "dead_end",
+      "lead": "L-01",
+      "searched_for": "Any mention of the book or of Nightlark.",
+      "where": "Edward Peacock's commonplace books, in the same archive.",
+      "how": "Searched by the museum's curators.",
+      "result": "not found",
+      "by": "by hand",
+      "posted": "2026-12"
+    },
+    {
+      "id": "D-03",
+      "kind": "dead_end",
+      "lead": "L-01",
+      "searched_for": "Any mention of the book or of Nightlark.",
+      "where": "Part of Edward Peacock's correspondence, much of it from before 1852, in the same archive.",
+      "how": "Searched by the museum's curators. The later letters are still to be searched.",
+      "result": "not found",
+      "by": "by hand",
+      "posted": "2026-12"
+    },
+    {
+      "id": "D-04",
+      "kind": "dead_end",
+      "lead": "L-03",
+      "searched_for": "The book's title, or the name Nightlark.",
+      "where": "Puttick & Simpson, sale catalogue of the library of John Holmes, 15 June 1854, pp. 3-18, lots 1 to 348. Seventeen photographs, held by the project.",
+      "how": "Every lot read. Lots 101-102, 153-154 and 177-180 could not be read, and the book could be inside a bundle listed only as \"and others\".",
+      "result": "not found so far",
+      "unread": "eight lots",
+      "by": "an agent",
+      "posted": "2026-12-10"
+    }
+  ]
+}

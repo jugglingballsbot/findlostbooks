@@ -1,0 +1,3 @@
+.boxr{background:#FFFFFF;box-shadow:0 -2px 0 #B3261E,0 2px 0 #B3261E,-2px 0 0 #B3261E,2px 0 0 #B3261E}
+.i.flowarr{flex:0 0 26px;width:26px;height:26px;align-self:center}
+@media (max-width:760px){.i.flowarr{display:none}}

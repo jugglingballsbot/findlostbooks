@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>No such page · Find Lost Books</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/assets/img/books.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jacquard+24&amp;family=Jersey+15&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF8F1;color:#1B1A17;font-family:'Old Standard TT',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.5}
+a{color:#1B1A17}a:hover{color:#B3261E}
+.bl{font-family:'Jacquard 24','Old Standard TT',Georgia,serif;font-weight:400}
+.px{font-family:'Jersey 15','Courier New',monospace;font-weight:400;text-transform:uppercase;letter-spacing:.06em}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.nav a{text-decoration:none}
+a.btn{display:inline-block;background:#B3261E;color:#FFFFFF;text-decoration:none;box-shadow:0 -3px 0 #B3261E,0 3px 0 #B3261E,-3px 0 0 #B3261E,3px 0 0 #B3261E}
+a.btn:hover{background:#8F1D17;color:#FFFFFF;box-shadow:0 -3px 0 #8F1D17,0 3px 0 #8F1D17,-3px 0 0 #8F1D17,3px 0 0 #8F1D17}
+a.btn2{display:inline-block;background:#1B1A17;color:#FBF8F1;text-decoration:none;box-shadow:0 -3px 0 #1B1A17,0 3px 0 #1B1A17,-3px 0 0 #1B1A17,3px 0 0 #1B1A17}
+a.btn2:hover{background:#B3261E;color:#FFFFFF;box-shadow:0 -3px 0 #B3261E,0 3px 0 #B3261E,-3px 0 0 #B3261E,3px 0 0 #B3261E}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;font-size:16px;line-height:20px;white-space:nowrap;background:#FFFFFF;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
+.chip.inv{background:#1B1A17;color:#FBF8F1}
+.chip.red{color:#B3261E;box-shadow:0 -2px 0 #B3261E,0 2px 0 #B3261E,-2px 0 0 #B3261E,2px 0 0 #B3261E}
+.chip.dim{color:#55514A;background:#FBF8F1;box-shadow:0 -2px 0 #8C867A,0 2px 0 #8C867A,-2px 0 0 #8C867A,2px 0 0 #8C867A}
+.chip.shade{background:#E9E4D8}
+.box{background:#FFFFFF;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
+.fbtn{font-size:18px;min-height:44px;margin:2px;padding:6px 14px;border:0;background:#FFFFFF;color:#1B1A17;cursor:pointer;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
+.fbtn:hover{background:#E9E4D8}
+.fbtn.on{background:#1B1A17;color:#FBF8F1}
+.t{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:17px}
+.t th{text-align:left;padding:8px 16px 8px 0;border-bottom:2px solid #1B1A17}
+.t td{padding:14px 16px 14px 0;border-bottom:1px solid #D9D3C5;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:0}
+.i{display:inline-block;flex:none;width:18px;height:18px;background:no-repeat center/contain;image-rendering:pixelated}
+.i.big{width:36px;height:36px}
+.dither{height:4px;background-image:repeating-conic-gradient(#1B1A17 0% 25%,transparent 0% 50%);background-size:4px 4px}
+:focus-visible{outline:2px solid #B3261E;outline-offset:3px}
+.m0{background-image:url(/assets/img/moon0.svg)}
+.m1{background-image:url(/assets/img/moon1.svg)}
+.m2{background-image:url(/assets/img/moon2.svg)}
+.m3{background-image:url(/assets/img/moon3.svg)}
+.m3p{background-image:url(/assets/img/moon3-paper.svg)}
+.x{background-image:url(/assets/img/cross.svg)}
+.hg{background-image:url(/assets/img/hourglass-red.svg)}
+.arr{background-image:url(/assets/img/arrow.svg)}
+.auto{background-image:url(/assets/img/automaton.svg)}
+.qu{background-image:url(/assets/img/quill.svg)}
+.i.env{width:48px;height:33px;background-image:url(/assets/img/envelope.svg)}
+.i.hand{width:52px;height:26px;background-image:url(/assets/img/manicule.svg)}
+.i.quill{width:64px;height:56px;background-image:url(/assets/img/quill.svg)}
+.i.autop{width:64px;height:64px;background-image:url(/assets/img/automaton-paper.svg)}
+.i.lark{width:48px;height:36px;background-image:url(/assets/img/lark.svg)}
+.i.rule{width:244px;height:20px;background-image:url(/assets/img/rule.svg)}
+.i.books{width:48px;height:36px;background-image:url(/assets/img/books.svg)}
+.top{background:#1B1A17;color:#FBF8F1}
+.top a{color:#FBF8F1;text-decoration:none}
+.top a:hover{color:#F0B9B3}
+.top :focus-visible{outline-color:#FBF8F1}
+@media (max-width:430px){.top .opt{display:none}}
+.pv{background:#B3261E;color:#FBF8F1;padding:9px 16px;text-align:center;font-size:16px;line-height:1.4}
+.fbtn:disabled{opacity:.55;cursor:not-allowed}
+</style>
+</head>
+<body>
+<div class="pv" role="note"><strong>Preview.</strong> The search is not open yet. Nothing you type on this site is saved or sent, and the entries shown are the starting set, entered by hand.</div>
+<main style="max-width: 640px; margin: 0 auto; padding: 96px 24px; text-align: center">
+<h1 style="margin: 0 0 14px; font-size: 44px; line-height: 1.1; font-weight: 700">No such page</h1>
+<p style="margin: 0 0 26px; color: #55514A">Like the book, this page cannot be found. Unlike the book, it was never here.</p>
+<p style="margin: 0"><a href="/">Back to Find Lost Books</a></p>
+</main>
+</body>
+</html>
