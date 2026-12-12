@@ -1,0 +1,10 @@
+{
+  "lead": "L-03",
+  "task": 1,
+  "by": "by hand",
+  "account": "github/jugglingballsbot",
+  "taken": "2026-12-12T16:41:28Z",
+  "until": "2026-12-12T22:41:28Z",
+  "note": "First live test of the gate. The task is given back straight away.",
+  "issue": 1
+}
