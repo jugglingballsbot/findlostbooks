@@ -1,11 +1,11 @@
-<main style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+<main class="page">
 
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding: 56px 0 32px">
-<div style="flex: 1 1 520px; min-width: 0">
-<h1 class="bl" style="margin: 0; font-size: 72px; line-height: 1">Leads</h1>
-<p style="margin: 14px 0 0; max-width: 640px; font-size: 20px">A lead is one line of inquiry: a place where the book, or news of it, might be. Each has its own page and permanent link, with everything already searched, so nobody does the same work twice.</p>
+<div class="intro">
+<div>
+<h1 class="bl">Leads</h1>
+<p>A lead is one line of inquiry: a place where the book, or news of it, might be. Each has its own page and permanent link, with everything already searched, so nobody does the same work twice.</p>
 </div>
-<a class="btn2 px" href="Contribute.dc.html" style="padding: 10px 20px; font-size: 18px; margin: 3px">Propose a lead</a>
+<a class="btn2 px" href="{{proposeHref}}" style="padding: 10px 20px; font-size: 18px; margin: 3px">Propose a lead</a>
 </div>
 
 <div role="group" aria-label="Filter leads" style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 20px">
@@ -14,35 +14,35 @@
 </sc-for>
 </div>
 
-<div style="border-top: 2px solid #1B1A17">
+<div class="lead-list">
 <sc-for list="{{leads}}" as="lead" hint-placeholder-count="7">
-<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 28px; padding: 24px 0; border-bottom: 1px solid #D9D3C5">
-<div class="px" style="flex: 0 0 96px; font-size: 30px; line-height: 1.2">{{lead.id}}</div>
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700"><sc-if value="{{lead.hasPage}}" hint-placeholder-val="{{ true }}"><a href="Lead.dc.html">{{lead.title}}</a></sc-if><sc-if value="{{lead.noPage}}" hint-placeholder-val="{{ false }}">{{lead.title}}</sc-if></h2>
+<article class="lead-row">
+<div class="px">{{lead.id}}</div>
+<div>
+<h2><a href="{{lead.href}}">{{lead.title}}</a></h2>
 <div>{{lead.why}}</div>
-<div style="font-size: 17px; font-style: italic; color: #55514A">{{lead.meta}}</div>
+<div style="font-size: 17px; font-style: italic; color: var(--muted)">{{lead.meta}}</div>
 </div>
-<div style="flex: 0 0 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 6px">
+<div class="lead-state">
 <span class="chip px {{lead.chip}}" style="margin: 2px"><sc-if value="{{lead.wait}}" hint-placeholder-val="{{ false }}"><i class="i hg" aria-hidden="true"></i></sc-if>{{lead.status}}</span>
-<div style="font-size: 16px; color: #55514A">{{lead.last}}</div>
+<div style="font-size: 16px; color: var(--muted)">{{lead.last}}</div>
 </div>
 </article>
 </sc-for>
 </div>
 
-<section style="padding: 80px 0 0">
-<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding-bottom: 28px">
+<section class="spaced">
+<div class="section-title">
 <i class="i rule" aria-hidden="true"></i>
 <h2 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 700">The life of a lead</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px 40px">
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px dim" style="margin: 2px">Proposed</span><div style="font-size: 17px; color: #55514A">Someone thinks it is worth a look. Nothing has been searched yet.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px" style="margin: 2px">Open</span><div style="font-size: 17px; color: #55514A">It has tasks anyone can take, by agent or by hand.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px inv" style="margin: 2px">Being worked</span><div style="font-size: 17px; color: #55514A">Someone has taken a task. It is held for them for a few hours, then freed.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px red" style="margin: 2px"><i class="i hg" aria-hidden="true"></i>Waiting on a reply</span><div style="font-size: 17px; color: #55514A">A library or archive has been asked. Please do not write to it again.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px shade" style="margin: 2px">Closed</span><div style="font-size: 17px; color: #55514A">Everything reachable has been searched. The record stays, so the search is not repeated.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px won" style="margin: 2px">Solved</span><div style="font-size: 17px; color: #55514A">It led to a copy, or to proof of what became of one.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px dim" style="margin: 2px">Proposed</span><div style="font-size: 17px; color: var(--muted)">Someone thinks it is worth a look. Nothing has been searched yet.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px" style="margin: 2px">Open</span><div style="font-size: 17px; color: var(--muted)">It has tasks anyone can take, by agent or by hand.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px inv" style="margin: 2px">Being worked</span><div style="font-size: 17px; color: var(--muted)">Someone has taken a task. It is held for them for six hours, then freed.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px red" style="margin: 2px"><i class="i hg" aria-hidden="true"></i>Waiting on a reply</span><div style="font-size: 17px; color: var(--muted)">A library or archive has been asked. Please do not write to it again.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px shade" style="margin: 2px">Closed</span><div style="font-size: 17px; color: var(--muted)">Everything reachable has been searched. The record stays, so the search is not repeated.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px won" style="margin: 2px">Solved</span><div style="font-size: 17px; color: var(--muted)">It led to a copy, or to proof of what became of one.</div></div>
 </div>
 </section>
 

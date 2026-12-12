@@ -43,6 +43,7 @@ function holes(t, scope) {
 }
 let html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + helmet + '</head><body>' + render(body, vals) + '</body></html>';
 const root = path.resolve(__dirname, 'assets');
+html = html.replaceAll('/assets/img/notturna.webp', 'file://' + path.resolve(__dirname, 'static/assets/img/notturna.webp'));
 html = html.replace(/\/_blob\/([0-9a-f]{32})/g, (a, id) => 'file://' + root + '/' + (BLOBS[id] && BLOBS[id].includes('.') ? BLOBS[id] : BLOBS[id] + '.svg')).replace(/href="(\w+)\.dc\.html"/g, 'href="$1.html"');
 fs.mkdirSync(path.join(__dirname, 'preview'), { recursive: true });
 const out = path.join(__dirname, 'preview', path.basename(file).replace('.dc.html', (process.argv[4] || '') + '.html'));

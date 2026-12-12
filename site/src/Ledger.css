@@ -1,2 +1,7 @@
-.t tbody th{font-weight:400;padding:14px 16px 14px 0;border-bottom:1px solid #D9D3C5;vertical-align:top}
-.t tbody tr:last-child th{border-bottom:0}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:16px 0;border-block:1px solid var(--line);font-size:16px}
+.t td:first-of-type a{color:var(--ivory);font-weight:600}
+.t td:first-of-type a:hover{color:var(--gold)}
+@media(max-width:560px){
+  .key{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;font-size:15px}
+  .key>.px,.key>a{grid-column:1/-1}
+}

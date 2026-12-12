@@ -1,4 +1,5 @@
-.fbtn{font-size:17px;min-height:40px;margin:2px;padding:6px 14px;border:0;background:#FFFFFF;color:#1B1A17;cursor:pointer;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
-.t{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:17px}
-.t th{text-align:left;padding:8px 14px 8px 0;border-bottom:2px solid #1B1A17}
-.t td{padding:12px 14px 12px 0;border-bottom:1px solid #D9D3C5;vertical-align:top}
+.lead-detail{display:flex;flex-wrap:wrap;gap:48px 52px;padding-top:48px}
+.lead-detail section p{max-width:75ch}
+.lead-detail .t{font-size:15px}
+@media(min-width:941px){.lead-detail .t td:not(:last-child){padding-right:10px}}
+.lead-detail .t .chip{font-size:15px;letter-spacing:.02em}

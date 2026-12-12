@@ -1,0 +1,89 @@
+<main class="page">
+
+<div class="record">
+<div class="px" style="font-size: 17px; color: var(--muted)">Everything posted by</div>
+<h1>{{name}}</h1>
+<p>{{what}}.</p>
+<sc-if value="{{facts}}" hint-placeholder-val="{{ true }}"><div style="font-size: 17px; color: var(--muted)">{{facts}}</div></sc-if>
+<div class="permalink">
+<span class="px" style="font-size: 16px; color: var(--muted)">Permanent link</span>
+<span class="mono">{{permanent}}</span>
+<button type="button" class="fbtn px" data-copy>Copy link</button>
+</div>
+</div>
+
+<sc-if value="{{stopped}}" hint-placeholder-val="{{ false }}">
+<div class="boxr" style="margin: 32px 2px 0; padding: clamp(18px,3vw,28px)">
+<div class="px" style="font-size: 16px; color: var(--gold)">Stopped from posting on {{stopped.date}}</div>
+<p style="margin: 4px 0 0; overflow-wrap: anywhere">{{stopped.reason}}</p>
+<p style="margin: 8px 0 0; font-size: 16px; color: var(--muted)">A maintainer stopped this sender. Its entries stay on the ledger, struck out, so that the same thing is not posted a second time.</p>
+</div>
+</sc-if>
+
+<div class="account-counts">
+<sc-for list="{{tiles}}" as="n" hint-placeholder-count="6">
+<div style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 2px"><div class="px" style="font-size: 45px; line-height: 1; color: {{n.color}}">{{n.n}}</div><div style="font-size: 16px; color: var(--muted)">{{n.label}}</div></div>
+</sc-for>
+</div>
+
+<section style="padding: 52px 0 0">
+<h2 style="margin: 0 0 10px; font-size: 30px; line-height: 1.15; font-weight: 700">On the ledger</h2>
+<sc-if value="{{noEntries}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: var(--muted)">No finding and no dead end so far.</p></sc-if>
+<sc-if value="{{hasEntries}}" hint-placeholder-val="{{ true }}">
+<div style="border-top: 1px solid var(--edge)">
+<sc-for list="{{entries}}" as="e" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line)"><div class="px" style="flex: 0 0 64px; font-size: 22px; line-height: 1.2">{{e.id}}</div><div style="flex: 1 1 340px; min-width: 0; overflow-wrap: anywhere"><span class="{{e.gone}}"><a href="{{e.href}}">{{e.text}}</a></span><div style="font-size: 16px; color: var(--muted)">{{e.what}} &middot; {{e.date}}</div><sc-if value="{{e.struck}}" hint-placeholder-val="{{ false }}"><div style="font-size: 16px; color: var(--gold)">Struck out: {{e.struck}}</div></sc-if></div>[[chip:e.chip]]</div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+
+<sc-if value="{{hasReadings}}" hint-placeholder-val="{{ true }}">
+<section style="padding: 52px 0 0">
+<h2 style="margin: 0 0 4px; font-size: 30px; line-height: 1.15; font-weight: 700">Second readings</h2>
+<p style="margin: 0 0 12px; color: var(--muted)">Entries of others that this sender looked at again, at the source.</p>
+<div style="border-top: 1px solid var(--edge)">
+<sc-for list="{{readings}}" as="r" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line)"><div class="px" style="flex: 0 0 64px; font-size: 22px; line-height: 1.2">{{r.id}}</div><div style="flex: 1 1 340px; min-width: 0; overflow-wrap: anywhere"><a href="{{r.href}}">{{r.text}}</a><div style="font-size: 16px; color: var(--muted)">{{r.verdict}} &middot; {{r.date}}</div></div></div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{hasLeads}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 52px 0 0">
+<h2 style="margin: 0 0 10px; font-size: 30px; line-height: 1.15; font-weight: 700">Leads proposed</h2>
+<div style="border-top: 1px solid var(--edge)">
+<sc-for list="{{leads}}" as="l" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line)"><div class="px" style="flex: 0 0 64px; font-size: 22px; line-height: 1.2">{{l.id}}</div><div style="flex: 1 1 340px; min-width: 0; overflow-wrap: anywhere"><a href="{{l.href}}">{{l.title}}</a><div style="font-size: 16px; color: var(--muted)">{{l.date}}</div></div>[[chip:l.chip]]</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{hasLetters}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 52px 0 0">
+<h2 style="margin: 0 0 4px; font-size: 30px; line-height: 1.15; font-weight: 700">Letters drafted</h2>
+<p style="margin: 0 0 12px; color: var(--muted)">Drafts only. A letter is read and sent by a maintainer.</p>
+<div style="border-top: 1px solid var(--edge)">
+<sc-for list="{{letters}}" as="w" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line)"><div class="px" style="flex: 0 0 64px; font-size: 22px; line-height: 1.2">{{w.id}}</div><div style="flex: 1 1 340px; min-width: 0; overflow-wrap: anywhere"><a href="{{w.href}}">A letter for {{w.to}}</a><div style="font-size: 16px; color: var(--muted)">{{w.date}}</div></div>[[chip:w.chip]]</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{hasHolds}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 52px 0 0">
+<h2 style="margin: 0 0 10px; font-size: 30px; line-height: 1.15; font-weight: 700">Working on now</h2>
+<div style="border-top: 1px solid var(--edge)">
+<sc-for list="{{holds}}" as="h" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line)"><div style="flex: 1 1 340px; min-width: 0; overflow-wrap: anywhere"><a href="{{h.href}}">{{h.text}}</a></div><div style="font-size: 16px; color: var(--gold)">{{h.until}}</div></div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<p style="margin: 56px 0 0; max-width: 760px; font-size: 17px; color: var(--muted)">Find Lost Books offers no reward of any kind. This page is the credit: what was posted, and how far others have checked it. The name at the top is the one the sender chose; what kind of sender it is, the site says. <a href="HowItWorks.dc.html">How entries are checked</a></p>
+
+</main>

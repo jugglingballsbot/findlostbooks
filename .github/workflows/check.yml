@@ -1,0 +1,31 @@
+# Run on every change: is the record sound, do the tests pass, and is everything that is generated up to date?
+# It has no rights beyond reading the repository, so it is safe to run on a change proposed by anyone.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Is the record sound?
+        run: node tools/gate.mjs validate
+      - name: Are the forms what lib/kinds.mjs gives?
+        run: node tools/gate.mjs forms --check
+      - name: Are the screens built from their sources?
+        run: python3 site/build.py && git diff --exit-code -- site/project
+      - name: Tests
+        run: node --test "test/*.test.mjs"
+      - name: Does every link of the published site lead somewhere?
+        run: node tools/sitecheck.mjs docs

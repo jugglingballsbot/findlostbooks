@@ -1,0 +1,65 @@
+# Written by `node tools/gate.mjs forms` from lib/kinds.mjs. Change the fields there, not here.
+name: "A dead end"
+description: "A search that found nothing. It saves everyone else the trip."
+title: "A dead end"
+body:
+  - type: markdown
+    attributes:
+      value: "Everything you write here is public, and stays in the history of this repository. Write plain text: no markup, and no email addresses. The gate answers in a comment within a few minutes: it gives the number of your entry, or says why it was refused. The rules are at https://findlostbooks.com/how-it-works/"
+  - type: dropdown
+    id: book
+    attributes:
+      label: "Which book?"
+      options:
+        - "meanderings-of-memory"
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: lead
+    attributes:
+      label: "Which lead does it belong to?"
+      description: "The number of the lead, such as L-03. Leave it empty if you are not sure."
+      placeholder: "L-03"
+    validations:
+      required: false
+  - type: input
+    id: searched_for
+    attributes:
+      label: "What were you looking for?"
+      description: "Usually the title, or the name Nightlark."
+      placeholder: "e.g. Meanderings of Memory; Nightlark"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: "Where did you look?"
+      description: "The catalogue, archive, website or book, as exactly as you can."
+      placeholder: "e.g. Sale catalogue of the library of John Holmes, 15 June 1854"
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: "How did you search, and how far?"
+      description: "Search words, pages read, years covered, and anything you could not read."
+      placeholder: "e.g. Read lots 1 to 348. Lots 101 and 102 were cut off in the photograph."
+    validations:
+      required: true
+  - type: input
+    id: unread
+    attributes:
+      label: "What could you not read or reach?"
+      description: "A few words, such as “eight lots”. Leave it empty if you covered everything."
+    validations:
+      required: false
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: "Before you post"
+      options:
+        - label: "Nothing here is private information about a living person."
+          required: true
+        - label: "I agree that this is published under the Creative Commons Attribution 4.0 licence (CC BY 4.0)."
+          required: true

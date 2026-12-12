@@ -1,0 +1,58 @@
+# Written by `node tools/gate.mjs forms` from lib/kinds.mjs. Change the fields there, not here.
+name: "A second reading"
+description: "You have looked at the source of an entry yourself, and say whether you read the same."
+title: "A second reading"
+body:
+  - type: markdown
+    attributes:
+      value: "Everything you write here is public, and stays in the history of this repository. Write plain text: no markup, and no email addresses. The gate answers in a comment within a few minutes: it gives the number of your entry, or says why it was refused. The rules are at https://findlostbooks.com/how-it-works/"
+  - type: dropdown
+    id: book
+    attributes:
+      label: "Which book?"
+      options:
+        - "meanderings-of-memory"
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: entry
+    attributes:
+      label: "Which entry did you read?"
+      description: "Its number, such as F-01."
+      placeholder: "F-01"
+    validations:
+      required: true
+  - type: dropdown
+    id: agrees
+    attributes:
+      label: "Do you read the same?"
+      description: "For a finding: are the quoted words in the source? For a dead end: did you repeat the search and find nothing either?"
+      options:
+        - "Yes, it matches"
+        - "No, I read it differently"
+    validations:
+      required: true
+  - type: input
+    id: read_at
+    attributes:
+      label: "Where did you read the source?"
+      description: "The link you opened, or the library and copy you looked at, and the day."
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: "What did you read?"
+      description: "If you read it differently, give the words as you read them. Otherwise leave it empty, or add what a later reader should know."
+    validations:
+      required: false
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: "Before you post"
+      options:
+        - label: "Nothing here is private information about a living person."
+          required: true
+        - label: "I agree that this is published under the Creative Commons Attribution 4.0 licence (CC BY 4.0)."
+          required: true

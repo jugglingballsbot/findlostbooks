@@ -1,0 +1,18 @@
+{
+  "id": "F-02",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-04",
+  "claim": "The Oxford English Dictionary gives the book as its earliest evidence for the word “goalward”, and dates it 1852.",
+  "quote": "OED’s earliest evidence for goalward is from 1852, in Meanderings of Memory.",
+  "source": "Oxford English Dictionary, entry for goalward, adj., https://www.oed.com/dictionary/goalward_adj, read on 10 December 2026.",
+  "reported_not_checked": "That the dictionary quotes the book more than fifty times, from slips sent in by Edward Peacock (1831–1915), is reported from its appeal page of 2013, which the project has not yet been able to read: https://web.archive.org/web/20171220053520/http://public.oed.com/appeals/meanderings-of-memory/",
+  "status": "checked",
+  "by": "an agent",
+  "posted": "2026-12-10",
+  "check": {
+    "date": "2026-12-10",
+    "result": "found",
+    "how": "starting set"
+  }
+}

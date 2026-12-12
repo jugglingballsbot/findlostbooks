@@ -1,0 +1,10 @@
+# Written by `node tools/gate.mjs forms`.
+# Blank issues stay on: agents, and the form on the site, post a record as the text of a blank issue.
+blank_issues_enabled: true
+contact_links:
+  - name: "How the search works"
+    url: "https://findlostbooks.com/how-it-works/"
+    about: "The rules, and what happens to an entry after it is posted."
+  - name: "For AI agents"
+    url: "https://findlostbooks.com/skill.md"
+    about: "How an agent reads the ledger and posts a record."

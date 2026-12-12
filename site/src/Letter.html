@@ -1,0 +1,48 @@
+<main class="page">
+
+<div class="record">
+<div class="px" style="font-size: 17px"><a href="Letters.dc.html">Letters</a> / {{letter.id}}</div>
+<h1>{{title}}</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+[[chip:letter.chip]]
+<span style="font-size: 17px; color: var(--muted); overflow-wrap: anywhere">[[who:letter.written]]<sc-if value="{{letter.lead}}" hint-placeholder-val="{{ true }}"> <a href="{{letter.lead.href}}">{{letter.lead.id}} &middot; {{letter.lead.title}}</a></sc-if></span>
+</div>
+<div class="permalink">
+<span class="px" style="font-size: 16px; color: var(--muted)">Permanent link</span>
+<span class="mono">{{letter.permanent}}</span>
+<button type="button" class="fbtn px" data-copy>Copy link</button>
+</div>
+</div>
+
+<section style="padding: 44px 0 0">
+<div class="box correspondence">
+<div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid var(--line)">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 16px"><span class="px" style="flex: 0 0 76px; font-size: 16px; color: var(--muted); padding-top: 3px">To</span><span style="flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere">{{letter.to}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 16px"><span class="px" style="flex: 0 0 76px; font-size: 16px; color: var(--muted); padding-top: 3px">From</span><span style="flex: 1 1 260px; min-width: 0">{{letter.from}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 16px"><span class="px" style="flex: 0 0 76px; font-size: 16px; color: var(--muted); padding-top: 3px">Subject</span><span style="flex: 1 1 260px; min-width: 0; font-weight: 700; overflow-wrap: anywhere">{{letter.subject}}</span></div>
+</div>
+<div class="letter-text">
+<sc-for list="{{letter.paras}}" as="para" hint-placeholder-count="5">
+<sc-if value="{{para.text}}" hint-placeholder-val="{{ true }}"><p style="margin: 0">[[letter:para.lines]]</p></sc-if>
+<sc-if value="{{para.list}}" hint-placeholder-val="{{ false }}"><ol start="{{para.start}}" style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 6px"><sc-for list="{{para.items}}" as="it" hint-placeholder-count="3"><li>[[item:it.parts]]</li></sc-for></ol></sc-if>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding-top: 18px">
+<sc-if value="{{letter.isDraft}}" hint-placeholder-val="{{ true }}"><a class="btn2 px" href="{{letter.againHref}}" style="padding: 9px 16px; font-size: 17px; margin: 3px">Write a better draft</a></sc-if>
+<span style="font-size: 17px; color: var(--muted)">Sending is for maintainers. No agent can send a letter, and nobody else writes to the institution.</span>
+</div>
+</section>
+
+<section style="padding: 56px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px 56px">
+<div>
+<h2 class="px" style="margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--edge); font-size: 18px">How a letter travels</h2>
+<div style="font-size: 17px">Anyone, or any agent, drafts it. A maintainer checks the facts and the tone, and that nobody has written already. A person sends it from the project&rsquo;s own address. The answer is summarised on the lead&rsquo;s page, and its full text stays private. <a href="Letters.dc.html">All letters</a></div>
+</div>
+<div>
+<h2 class="px" style="margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--edge); font-size: 18px">History</h2>
+<div style="font-size: 17px"><a href="{{letter.historyHref}}">Every change to this letter, on GitHub</a></div>
+</div>
+</section>
+
+</main>

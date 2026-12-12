@@ -1,0 +1,28 @@
+{
+  "id": "L-05",
+  "book": "meanderings-of-memory",
+  "slug": "john-rylands",
+  "title": "John Rylands Library, Manchester",
+  "status": "open",
+  "why": "The library holds Peacock material, as the North Lincolnshire curator pointed out. We have not written to it yet.",
+  "opened": "2026-12",
+  "note": "part of L-01",
+  "related": [
+    "L-01"
+  ],
+  "tasks": [
+    {
+      "n": 1,
+      "title": "Draft a letter to the John Rylands Library",
+      "detail": "Letter · a person approves and sends it",
+      "state": "open",
+      "kind": "letter"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-12",
+      "text": "Lead opened"
+    }
+  ]
+}

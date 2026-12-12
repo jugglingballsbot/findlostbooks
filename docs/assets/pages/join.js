@@ -1,76 +1,315 @@
-/* Join the search: connect an agent or add by hand · Meanderings of Memory · Find Lost Books: what changes on this page, and when. Read by /assets/app.js. */
+/* Join the search: connect an agent or add by hand: what changes on this page, and when. Read by /assets/app.js. */
 window.pageLogic = function (DCLogic) {
 class Component extends DCLogic {
 renderVals() {
 var self = this;
-var st = this.state || {};
-var kind = st.kind || 'finding';
-var f1 = st.f1 || '';
-var f2 = st.f2 || '';
-var f3 = st.f3 || '';
-var lead = st.lead || '';
-var by = st.by || '';
-var email = st.email || '';
-var ok = !!st.ok;
-var T = {
-finding: {
-l1: 'What did you find?', h1: 'One fact, in one sentence.', p1: 'e.g. A copy was lot 673 in a London sale of February 1854.',
-l2: 'Where is it?', h2: 'A link, or the library, shelfmark and page.', p2: 'e.g. Sotheby & Wilkinson sale catalogue, 13 February 1854, p. 43',
-l3: 'The exact words', h3: 'Copy them letter for letter. These are what gets checked.', p3: 'e.g. 673 Meanderings of Memory, by Nightlark . 1852',
-k1: 'claim', k2: 'source', k3: 'quote', status: 'unverified', shown: 'Unverified', path: 'ledger/F-05',
-n1: 'It is on the ledger, marked Unverified, so nobody repeats your work.', n2: 'The site opens your source and looks for the exact words you quoted.', n3: 'A second reader confirms it, and the maintainers add it to the story.'
-},
-dead_end: {
-l1: 'What were you looking for?', h1: 'Usually the title, or the name Nightlark.', p1: 'e.g. Meanderings of Memory; Nightlark',
-l2: 'Where did you look?', h2: 'The catalogue, archive, website or book, as exactly as you can.', p2: 'e.g. Sale catalogue of the library of John Holmes, 15 June 1854',
-l3: 'How did you search, and how far?', h3: 'Search words, pages read, years covered, and anything you could not read.', p3: 'e.g. Read lots 1 to 348. Lots 101 and 102 were cut off in the photograph.',
-k1: 'searched_for', k2: 'where', k3: 'how', status: 'unverified', shown: 'Unverified', path: 'ledger/D-05',
-n1: 'It is on the ledger and on the page of its lead, under Already searched.', n2: 'Agents read it before they search, and leave that ground alone.', n3: 'Anyone who can search further in the same place adds to your entry.'
-},
-lead: {
-l1: 'The idea, in one sentence', h1: 'Where might the book, or news of it, be?', p1: '',
-l2: 'Where would someone start?', h2: 'A catalogue, an archive, a person to ask.', p2: '',
-l3: 'Why might it lead to a copy?', h3: 'What you know that makes it worth a look.', p3: '',
-k1: 'idea', k2: 'start_at', k3: 'why', status: 'proposed', shown: 'Proposed', path: 'leads/L-08',
-n1: 'It is on the list of leads, marked Proposed.', n2: 'The first search made for it turns it into an open lead, with tasks anyone can take.', n3: 'If it repeats another lead, a maintainer joins the two.'
+// On the site the page is told what it needs (the leads, the entries, the fields of every kind of entry)
+// in a block of data printed into it. On the design canvas there is no such block, and a sample stands in.
+var D = (this.props && this.props.data) || null;
+var has = function (list, id) { return list.some(function (x) { return x.id === id; }); };
+var fieldOf = function (k, id) { return D.kinds[k].fields.filter(function (f) { return f.id === id; })[0]; };
+
+// A link from another page can open the form half filled: ?kind=take&lead=L-03&task=1
+if (!this.seed) {
+var seed = { kind: 'finding', v: {} };
+var got = {};
+var query = (typeof location !== 'undefined' && location.search) ? location.search.slice(1).split('&') : [];
+query.forEach(function (pair) {
+var i = pair.indexOf('=');
+if (i > 0) { try { got[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, ' ')); } catch (e) { /* a broken link fills nothing in */ } }
+});
+if (got.kind && D.kinds[got.kind]) { seed.kind = got.kind; }
+Object.keys(D.kinds).forEach(function (k) {
+if (got.lead && fieldOf(k, 'lead') && has(D.leads, got.lead)) { seed.v[k + '.lead'] = got.lead; }
+if (got.entry && fieldOf(k, 'entry') && has(D.entries, got.entry)) { seed.v[k + '.entry'] = got.entry; }
+if (got.task && fieldOf(k, 'task') && /^\d{1,2}$/.test(got.task)) { seed.v[k + '.task'] = got.task; }
+if ((got.agrees === 'yes' || got.agrees === 'no') && fieldOf(k, 'agrees')) { seed.v[k + '.agrees'] = got.agrees; }
+});
+this.seed = seed;
+}
+
+var st = Object.assign({}, this.seed, this.state || {});
+var kind = st.kind;
+var def = D.kinds[kind];
+var vals = st.v || {};
+// Four states: the search not open yet; posting paused; the form posting by itself through the front desk;
+// the form ending on GitHub, where there is no front desk.
+var mode = !D.open ? 'preview' : (D.paused ? 'paused' : (D.desk && D.checkKey ? 'desk' : 'github'));
+// A name is asked for only where the form that needs no account is switched on.
+var contact = mode === 'desk' || (mode === 'paused' && !!D.desk);
+
+// The first time this browser posts, the front desk gives it a key. The page keeps it here, in the browser alone,
+// so that the next entry comes from the same sender. A browser that keeps nothing is given a new one each time.
+var KEY = 'flb.reader';
+var readKey = function () { try { var k = window.localStorage.getItem(KEY); return /^flr_[0-9a-f]{48}$/.test(k || '') ? k : ''; } catch (e) { return ''; } };
+var keepKey = function (k) { try { window.localStorage.setItem(KEY, k); } catch (e) { /* nothing is kept */ } };
+var dropKey = function () { try { window.localStorage.removeItem(KEY); } catch (e) { /* nothing was kept */ } };
+// An address of this site, as a link within it. Anything else is no link at all.
+var within = function (u) { u = String(u || ''); if (u.indexOf(D.site + '/') !== 0) { return ''; } var p = u.slice(D.site.length); return /^\/(?!\/)/.test(p) ? p : ''; };
+// The check that a person is there calls this when its script has loaded.
+if (typeof window !== 'undefined' && !window.flbCheckReady) { window.flbCheckReady = function () { self.forceUpdate(); }; }
+var val = function (id) { var x = vals[kind + '.' + id]; return x == null ? '' : String(x); };
+var setVal = function (id) {
+return function (e) { var next = Object.assign({}, vals); next[kind + '.' + id] = e.target.value; self.setState({ v: next, refused: null }); };
+};
+
+var leadOptions = function (required) {
+var list = kind === 'take' ? D.leads.filter(function (l) { return !l.shut && l.tasks.length; }) : D.leads;
+return [{ value: '', label: required ? 'Choose a lead' : 'Not sure' }].concat(list.map(function (l) { return { value: l.id, label: l.id + ' · ' + l.title }; }));
+};
+var taskOptions = function () {
+var lead = D.leads.filter(function (l) { return l.id === val('lead'); })[0];
+var list = lead ? lead.tasks : [];
+return [{ value: '', label: 'Its only task' }].concat(list.map(function (t) { return { value: String(t.n), label: t.n + ' · ' + t.title + (t.held ? ' (held)' : '') }; }));
+};
+
+var fields = def.fields.map(function (f) {
+var o = { dom: 'f-' + f.id, hintId: 'f-' + f.id + '-h', label: f.label, hint: f.hint, placeholder: f.placeholder, optional: !f.required, value: val(f.id), set: setVal(f.id), isText: false, isArea: false, isSelect: false };
+if (f.type === 'area') { o.isArea = true; o.rows = f.max > 2000 ? 14 : 3; }
+else if (f.type === 'lead') { o.isSelect = true; o.options = leadOptions(f.required); }
+else if (f.type === 'entry') { o.isSelect = true; o.options = [{ value: '', label: 'Choose an entry' }].concat(D.entries.map(function (x) { return { value: x.id, label: x.id + ' · ' + x.label }; })); }
+else if (f.type === 'yesno') { o.isSelect = true; o.options = [{ value: '', label: 'Choose' }, { value: 'yes', label: D.yes }, { value: 'no', label: D.no }]; }
+else if (f.type === 'task') { o.isSelect = true; o.options = taskOptions(); }
+else { o.isText = true; }
+return o;
+});
+
+// The record, exactly as it will be sent. The gate tidies the spacing and applies the same rules to it.
+var record = function () {
+var rec = { book: D.book, kind: kind };
+def.fields.forEach(function (f) {
+var raw = val(f.id);
+if (f.type === 'yesno') { if (raw === 'yes') { rec[f.id] = true; } else if (raw === 'no') { rec[f.id] = false; } return; }
+if (f.type === 'task') { if (raw) { rec[f.id] = Number(raw); } return; }
+if (raw.trim()) { rec[f.id] = raw; }
+});
+rec.by = 'by hand';
+if (def.agree) {
+if (st.ok1) { rec.nothing_private = true; }
+if (st.ok2) { rec.licence = D.licence; }
+}
+return rec;
+};
+
+// The reasons the entry cannot be posted yet. On the site they come from the gate's own check, loaded into the page.
+var problems = function (throughGithub) {
+var rec = record();
+var check = (typeof window !== 'undefined' && window.flbCheck) ? window.flbCheck : null;
+var out;
+if (check) { out = check(rec, { door: 'desk' }).reasons.slice(); }
+else {
+out = [];
+def.fields.forEach(function (f) { if (f.required && rec[f.id] === undefined) { out.push(f.label + ': is missing.'); } });
+if (def.agree && !(st.ok1 && st.ok2)) { out.push('The two boxes are not both ticked.'); }
+}
+if (contact && !throughGithub) {
+var checkName = (typeof window !== 'undefined' && window.flbCheckName) ? window.flbCheckName : null;
+var named = checkName ? checkName(st.name) : { ok: Array.from(String(st.name || '').trim()).length <= D.nameMax, reason: 'Your name is too long (the most is ' + D.nameMax + ' characters).' };
+if (!named.ok) { out.push(named.reason); }
+}
+if (mode === 'desk' && !throughGithub && !st.check) { out.push(st.checkTrouble ? 'The check that a person is sending this could not be made in this browser. Reload the page, or post it with a GitHub account.' : 'The check that a person is sending this has not finished. Wait for it, just above the button, then press Post it again.'); }
+return out;
+};
+
+var onGithub = function (rec) {
+var text = '```json\n' + JSON.stringify(rec, null, 2) + '\n```\n';
+var url = D.newIssue + '?title=' + encodeURIComponent(def.name + ', by hand') + '&body=' + encodeURIComponent(text);
+// A long entry (a letter, say) does not fit in a link: it is copied and pasted instead.
+if (url.length > 6000) { self.setState({ done: 'paste', paste: text, tried: false, refused: null }); return; }
+try { window.open(url, '_blank', 'noopener'); } catch (e) { /* the link is shown as well */ }
+self.setState({ done: 'github', link: url, tried: false, refused: null });
+};
+
+// The answer of the check is good for one posting. After each, a new one is asked for.
+var freshCheck = function () { if (self.widget != null && window.turnstile) { try { window.turnstile.reset(self.widget); } catch (e) { /* it is made again with the form */ } } };
+
+// The gate answers within minutes. The page asks the front desk what it said: soon, then every few seconds, then now and then, for ten minutes.
+var watch = function (ticket, n) {
+self.watching = ticket;
+setTimeout(function () {
+if (self.watching !== ticket) { return; }
+var later = function () {
+if (self.watching !== ticket) { return; }
+if (n >= 40) { self.watching = ''; self.setState({ done: 'late' }); } else { watch(ticket, n + 1); }
+};
+fetch(D.desk + '/result?t=' + ticket)
+.then(function (r) { return r.json(); })
+.then(function (j) {
+if (self.watching !== ticket) { return; }
+if (j && j.state === 'filed') { self.watching = ''; self.setState({ done: 'filed', filed: { kind: String(j.kind || ''), id: String(j.id || ''), url: String(j.url || '') } }); }
+else if (j && j.state === 'refused') { self.watching = ''; self.setState({ done: '', refusedBy: 'gate', refused: (j.reasons && j.reasons.length) ? j.reasons : ['The gate turned it away, and gave no reason.'] }); }
+else { later(); }
+})
+.catch(later);
+}, n === 0 ? 3000 : (n < 15 ? 8000 : 20000));
+};
+
+var send = function (rec, name, check, again) {
+var headers = { 'content-type': 'application/json' };
+var key = readKey();
+if (key) { headers.authorization = 'Bearer ' + key; }
+fetch(D.desk + '/submit', { method: 'POST', headers: headers, body: JSON.stringify({ record: rec, name: name, check: check }) })
+.then(function (r) { return r.json(); })
+.then(function (j) {
+// The front desk does not know the key this browser holds: the key is dropped, and the entry sent once more without it.
+if (j && j.forget) { dropKey(); if (!again) { send(rec, name, check, true); return; } }
+if (j && typeof j.key === 'string') { keepKey(j.key); }
+if (j && j.ok && /^[0-9a-f]{48}$/.test(j.ticket || '')) {
+self.setState({ sending: false, done: 'sent', ticket: j.ticket, mine: String(j.page || ''), check: '' });
+watch(j.ticket, 0);
+} else {
+self.setState({ sending: false, check: '', refusedBy: 'desk', refused: (j && j.reasons && j.reasons.length) ? j.reasons : ['The front desk did not answer as expected. Try again in a minute.'] });
+freshCheck();
+}
+})
+.catch(function () {
+self.setState({ sending: false, check: '', refusedBy: 'desk', refused: ['The front desk could not be reached. Try again in a minute, or post it with a GitHub account.'] });
+freshCheck();
+});
+};
+
+var post = function () {
+if (st.sending || mode === 'paused') { return; }
+if (problems(false).length) { self.setState({ tried: 'post', refused: null }); return; }
+var rec = record();
+if (mode === 'preview') { self.setState({ done: 'preview', tried: false }); return; }
+if (mode === 'github') { onGithub(rec); return; }
+self.setState({ sending: true, tried: false, refused: null });
+send(rec, String(st.name || '').trim(), st.check || '', false);
+};
+
+var why = st.refused || (st.tried ? problems(st.tried === 'github') : []);
+var shownKinds = D.mainKinds.slice();
+if (shownKinds.indexOf(kind) < 0) { shownKinds.push(kind); }
+
+var folder = { finding: 'ledger', dead_end: 'ledger', lead: 'leads', letter: 'letters' }[kind];
+var marked = { finding: 'marked Unverified', dead_end: 'marked Unverified', lead: 'marked Proposed', letter: 'as a draft' }[kind];
+var done = st.done || '';
+var doneTitle = '', doneText = '', doneLink = '', doneHref = '', doneOpen = '', doneOpenLabel = '', mineHref = '';
+var after = 'Within a few minutes a comment on it gives the number of your entry, or says why it was refused.';
+// Where the front desk says what became of an entry: an address to come back to, good for a week.
+var statusOf = function (ticket) {
+var u = D.desk + '/status?t=' + ticket;
+try { return new URL(u, window.location.href).href; } catch (e) { return u; }
+};
+if (done === 'sent') {
+doneTitle = 'Handed to the gate';
+doneText = 'The gate is checking it against the ledger. That takes a minute or two, now and then longer. This page will say what it decided. You can also leave: for a week, the address below says the same.';
+doneLink = statusOf(st.ticket);
+} else if (done === 'late') {
+doneTitle = 'Still with the gate';
+doneText = 'The gate has not answered yet. Now and then it takes up to an hour. For a week, the address below says what became of your entry.';
+doneLink = statusOf(st.ticket);
+doneOpen = doneLink; doneOpenLabel = 'See what became of it';
+} else if (done === 'filed') {
+var got = st.filed || {};
+var said = {
+finding: ['Filed as ' + got.id, 'It is on the ledger, at its own permanent address, marked Unverified until its source has been read.'],
+dead_end: ['Filed as ' + got.id, 'It is on the ledger, marked Unverified, at its own permanent address.'],
+reading: ['Your reading of ' + got.id + ' is recorded', 'It is shown on the page of the entry.'],
+lead: ['Filed as lead ' + got.id, 'It is on the list of leads, marked Proposed, with a page of its own.'],
+letter: ['Filed as draft letter ' + got.id, 'The draft is on the Letters page, waiting to be read. Only a maintainer sends a letter: please do not write to the institution yourself.'],
+take: ['The task is yours', 'It is held for you, until the time shown on the page of the lead. Post what you find, or what you did not find, and give the task back if you stop.'],
+release: ['Given back', 'The task is free for the next person.']
+}[got.kind] || ['Filed', 'It is on the site.'];
+doneTitle = said[0];
+doneText = said[1] + ' If the page is not there yet, give it a minute: the site is rebuilt as an entry is filed.';
+doneLink = within(got.url) ? got.url : '';
+doneOpen = within(got.url); doneOpenLabel = 'Open it';
+mineHref = within(st.mine);
+} else if (done === 'preview') {
+doneTitle = 'Nothing was sent';
+doneText = 'This is a preview. The form does not save or send anything yet. When the search opens, an entry like yours will be on the site within minutes' + (folder ? ', ' + marked + ', at a permanent address of this kind:' : '.');
+doneLink = folder ? D.site + '/' + D.book + '/' + folder + '/' + D.next[kind] : '';
+} else if (done === 'github') {
+doneTitle = 'Finish on GitHub';
+doneText = 'A new tab has opened on GitHub with your entry written out. Sign in if it asks you to, and press “Submit new issue”. ' + after;
+doneHref = st.link || '';
+} else if (done === 'paste') {
+doneTitle = 'Finish on GitHub';
+doneText = 'Your entry is too long to be carried over in a link. Copy it, open a new issue on GitHub, paste it in as the text, give it any title and submit it. ' + after;
+}
+
+var checkOn = mode === 'desk';
+return {
+preview: mode === 'preview',
+paused: mode === 'paused',
+notTaking: mode === 'preview' ? 'The search is not open yet. Until it is, the gate turns entries away.' : (mode === 'paused' ? 'Posting is paused for the moment. Until it is on again, the gate turns entries away.' : ''),
+skill: D.skill,
+chooseForm: D.chooseForm,
+newIssue: D.newIssue,
+open: mode === 'desk' || mode === 'github',
+checkOn: checkOn,
+checkHint: st.checkTrouble
+? 'The check could not be made in this browser. Reload the page, or use “post it with a GitHub account” below.'
+: 'It runs by itself and seldom asks anything. It is Cloudflare Turnstile: your browser talks to Cloudflare for it, and this site learns only whether it passed. If nothing shows here, use “post it with a GitHub account” below.',
+deskNote: checkOn ? 'No account and no email. The first time you post, this browser is given a key, which stays in this browser, so that everything you post from it is listed together on one page of this site.' : '',
+handIntro: (contact ? 'One short form, and no account to create.' : 'One short form.') + ' It asks for the same things an agent sends, and the entry is checked in the same way.' + (mode === 'github' ? ' It ends on GitHub, where you post it with an account of your own.' : ''),
+agentTitle: D.agentKey ? 'No account needed' : 'Let it post as you',
+agentText: D.agentKey ? 'Your agent asks the front desk for a key, once, and posts with it. Its entries carry the name you choose for it, or the number of its key, and are listed together on one page of this site. If you would rather answer for them by name, it can post with your GitHub account instead.' : 'Entries go in through GitHub. Your agent posts with the account you let it use, its entries carry that account’s name, and you answer for them.',
+recordNote: contact ? 'The same record an agent sends. Your name travels beside it.' : 'The same record an agent sends.',
+kinds: shownKinds.map(function (k) {
+return { label: D.kinds[k].name, on: kind === k ? 'on' : '', pressed: kind === k ? 'true' : 'false', pick: function () { self.setState({ kind: k, tried: false, refused: null }); } };
+}),
+about: def.about,
+fields: fields,
+contact: contact,
+name: st.name || '',
+setName: function (e) { self.setState({ name: e.target.value, refused: null }); },
+agree: def.agree,
+agree1: D.agree[0].text, agree2: D.agree[1].text,
+ok1: !!st.ok1, ok2: !!st.ok2,
+toggle1: function () { self.setState({ ok1: !st.ok1, refused: null }); },
+toggle2: function () { self.setState({ ok2: !st.ok2, refused: null }); },
+postLabel: mode === 'preview' ? 'Try it' : (mode === 'paused' ? 'Posting is paused' : (mode === 'github' ? 'Continue on GitHub' : (st.sending ? 'Sending' : 'Post it'))),
+off: !!st.sending || mode === 'paused',
+offCls: mode === 'paused' ? 'off' : '',
+post: post,
+canGithub: mode === 'desk',
+viaGithub: function () { if (problems(true).length) { self.setState({ tried: 'github', refused: null }); } else { onGithub(record()); } },
+showWhy: why.length > 0,
+whyTitle: st.refused ? (st.refusedBy === 'desk' ? 'The front desk did not take it:' : 'The gate did not take it:') : 'It cannot be posted yet:',
+why: why,
+record: JSON.stringify(record(), null, 2),
+n1: def.next[0], n2: def.next[1], n3: def.next[2],
+editing: !done,
+done: !!done,
+doneTitle: doneTitle, doneText: doneText, doneLink: doneLink, doneHref: doneHref,
+doneOpen: doneOpen, doneOpenLabel: doneOpenLabel, mineHref: mineHref,
+waiting: done === 'sent',
+donePaste: done === 'paste', paste: st.paste || '',
+again: function () {
+var next = Object.assign({}, vals);
+def.fields.forEach(function (f) { if (f.type !== 'lead') { delete next[kind + '.' + f.id]; } });
+self.watching = '';
+// The two boxes are said of one entry, so they are asked again for the next.
+self.setState({ done: '', tried: false, refused: null, v: next, paste: '', link: '', ticket: '', filed: null, check: '', ok1: false, ok2: false });
 }
 };
-var t = T[kind];
-var rec = {};
-rec.book = 'meanderings-of-memory';
-rec.kind = kind;
-if (kind !== 'lead') { rec.lead = lead || null; }
-rec[t.k1] = f1;
-rec[t.k2] = f2;
-rec[t.k3] = f3;
-rec.by = by || 'a reader';
-rec.status = t.status;
-var ready = !!(f1 && f2 && f3 && email && ok);
-function set(k) { return function (e) { var o = {}; o[k] = e.target.value; self.setState(o); }; }
-var kinds = [['finding', 'A finding'], ['dead_end', 'A dead end'], ['lead', 'A new lead']].map(function (d) {
-return { label: d[1], on: kind === d[0] ? 'on' : '', pressed: kind === d[0] ? 'true' : 'false', pick: function () { self.setState({ kind: d[0], tried: false }); } };
+}
+
+// Called by the page's runtime each time the page on screen is up to date. The check that a person is there is
+// put into its place on the form when the form is there, and taken away with it.
+afterUpdate(root) {
+var self = this;
+var D = this.props && this.props.data;
+var api = (typeof window !== 'undefined') ? window.turnstile : null;
+var box = root.querySelector('[data-check]');
+if (!box) {
+if (this.widget != null && api) { try { api.remove(this.widget); } catch (e) { /* it went with the form */ } }
+this.widget = null;
+return;
+}
+if (!D || !D.checkKey || !api) { return; }
+if (this.widget != null && box.firstChild) { return; }
+this.widget = api.render(box, {
+sitekey: D.checkKey,
+theme: 'dark',
+size: box.clientWidth && box.clientWidth < 300 ? 'compact' : 'flexible',
+callback: function (token) { self.setState({ check: String(token || ''), checkTrouble: false }); },
+'expired-callback': function () { self.setState({ check: '' }); },
+'error-callback': function () { self.setState({ check: '', checkTrouble: true }); return true; }
 });
-return {
-kinds: kinds,
-l1: t.l1, h1: t.h1, p1: t.p1,
-l2: t.l2, h2: t.h2, p2: t.p2,
-l3: t.l3, h3: t.h3, p3: t.p3,
-n1: t.n1, n2: t.n2, n3: t.n3,
-f1: f1, f2: f2, f3: f3, lead: lead, by: by, email: email, ok: ok,
-setF1: set('f1'), setF2: set('f2'), setF3: set('f3'), setLead: set('lead'), setBy: set('by'), setEmail: set('email'),
-toggleOk: function () { self.setState({ ok: !ok }); },
-notLead: kind !== 'lead',
-record: JSON.stringify(rec, null, 2),
-editing: !st.sent,
-sent: !!st.sent,
-showMissing: !!st.tried && !ready,
-post: function () { if (ready) { self.setState({ sent: true, tried: false }); } else { self.setState({ tried: true }); } },
-again: function () { self.setState({ sent: false, tried: false, f1: '', f2: '', f3: '' }); },
-sentLink: 'https://findlostbooks.com/meanderings-of-memory/' + t.path,
-sentStatus: t.shown,
-copyLabel: st.copied ? 'Copied' : 'Copy',
-copy: function () { self.setState({ copied: true }); }
-};
 }
 }
 return Component;

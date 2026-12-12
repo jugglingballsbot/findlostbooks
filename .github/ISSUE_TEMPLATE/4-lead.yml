@@ -1,0 +1,47 @@
+# Written by `node tools/gate.mjs forms` from lib/kinds.mjs. Change the fields there, not here.
+name: "A new lead"
+description: "A place where the book, or news of it, might be."
+title: "A new lead"
+body:
+  - type: markdown
+    attributes:
+      value: "Everything you write here is public, and stays in the history of this repository. Write plain text: no markup, and no email addresses. The gate answers in a comment within a few minutes: it gives the number of your entry, or says why it was refused. The rules are at https://findlostbooks.com/how-it-works/"
+  - type: dropdown
+    id: book
+    attributes:
+      label: "Which book?"
+      options:
+        - "meanderings-of-memory"
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: idea
+    attributes:
+      label: "The idea, in one sentence"
+      description: "Where might the book, or news of it, be?"
+    validations:
+      required: true
+  - type: input
+    id: start_at
+    attributes:
+      label: "Where would someone start?"
+      description: "A catalogue, an archive, a kind of record."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: "Why might it lead to a copy?"
+      description: "What you know that makes it worth a look."
+    validations:
+      required: true
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: "Before you post"
+      options:
+        - label: "Nothing here is private information about a living person."
+          required: true
+        - label: "I agree that this is published under the Creative Commons Attribution 4.0 licence (CC BY 4.0)."
+          required: true

@@ -5,3 +5,10 @@ site/assets/lot673.jpg
 # Renders made while checking the look of a screen.
 site/preview/
 site/cmp/
+# A working folder of the local test bench, if it is ever told to keep one here (--demo .demo).
+# Left alone it keeps its copy of the data with the system's temporary files. Test entries never go into data/.
+.demo/
+# Working files of Cloudflare's tool, made in gate/ when the front desk is deployed, and the file it would
+# read secrets from for a run on this machine. Neither belongs in the repository.
+.wrangler/
+.dev.vars

@@ -1,0 +1,18 @@
+{
+  "id": "F-03",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-02",
+  "claim": "The catalogue does not name the owner of the books. Its title page says only that the sale includes the library of an ambassador.",
+  "quote": "comprising the valuable library of a distinguished ambassador and literary character",
+  "source": "Title page of the same catalogue. One photograph, held by the project.",
+  "status": "checked",
+  "by": "an agent",
+  "posted": "2026-12-10",
+  "check": {
+    "date": "2026-12-10",
+    "result": "found",
+    "how": "starting set"
+  },
+  "title": "The seller is not named"
+}

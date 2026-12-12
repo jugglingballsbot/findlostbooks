@@ -1,0 +1,18 @@
+{
+  "id": "F-04",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-03",
+  "claim": "The library of John Holmes of the British Museum was sold by Puttick & Simpson on 15 June 1854, four months after lot 673 went to a “Holmes”.",
+  "quote": "Catalogue of the library of the late John Holmes, Esq., of the Manuscript Department, British Museum",
+  "source": "Title page of that sale catalogue. One photograph, held by the project.",
+  "status": "checked",
+  "by": "an agent",
+  "posted": "2026-12-10",
+  "check": {
+    "date": "2026-12-10",
+    "result": "found",
+    "how": "starting set"
+  },
+  "title": "John Holmes’s own library was sold in June 1854"
+}

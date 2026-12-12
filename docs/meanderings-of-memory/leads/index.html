@@ -3,42 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://findlostbooks-desk.findlostbooks.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Leads · Meanderings of Memory · Find Lost Books</title>
 <meta name="description" content="Every line of enquiry in the search for Meanderings of Memory, and where each one stands.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="/assets/img/books.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jacquard+24&amp;family=Jersey+15&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Jacquard+24&amp;family=Jersey+15&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FBF8F1;color:#1B1A17;font-family:'Old Standard TT',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.5}
-a{color:#1B1A17}a:hover{color:#B3261E}
-.bl{font-family:'Jacquard 24','Old Standard TT',Georgia,serif;font-weight:400}
-.px{font-family:'Jersey 15','Courier New',monospace;font-weight:400;text-transform:uppercase;letter-spacing:.06em}
+/* Notturna. Shared by the static pages and the interactive templates. */
+:root{
+  color-scheme:dark;
+  --night:#08091b;
+  --panel:#11132c;
+  --raised:#1d1d3e;
+  --line:#413953;
+  --edge:#665e7e;
+  --gold:#ffcf79;
+  --ivory:#fff2d3;
+  --text:#e5e0ed;
+  --muted:#bdb9d1;
+  --ink:#21172a;
+  --title:'Jacquard 24',Georgia,serif;
+  --pixel:'Jersey 15','Courier New',monospace;
+  --seal:grayscale(1) contrast(1.17) invert(1) brightness(.74) sepia(1) saturate(2.4) hue-rotate(-9deg);
+  --gild:brightness(0) saturate(100%) invert(89%) sepia(63%) saturate(820%) hue-rotate(310deg) brightness(104%);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--text);font:17px/1.55 'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--ivory)}
+:focus-visible{outline:3px solid #b9adff;outline-offset:4px}
+:target{scroll-margin-block:20px}
+::selection{color:var(--ink);background:var(--gold)}
+h1,h2,h3,h4{color:var(--ivory);letter-spacing:-.026em;text-wrap:balance}
+h1,h2,h3,h4,main{overflow-wrap:anywhere}
+h1{margin:0;font-size:clamp(32px,5.4vw,46px);line-height:1.1}
+h1.bl{font-size:clamp(48px,8vw,76px);line-height:1}
+h2 a,h3 a{color:var(--ivory);text-decoration:none}
+h2 a:hover,h3 a:hover{color:var(--gold);text-decoration:underline}
+.bl{font-family:var(--title);font-weight:400;letter-spacing:normal}
+.px{font-family:var(--pixel);font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.24}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
-.nav a{text-decoration:none}
-a.btn{display:inline-block;background:#B3261E;color:#FFFFFF;text-decoration:none;box-shadow:0 -3px 0 #B3261E,0 3px 0 #B3261E,-3px 0 0 #B3261E,3px 0 0 #B3261E}
-a.btn:hover{background:#8F1D17;color:#FFFFFF;box-shadow:0 -3px 0 #8F1D17,0 3px 0 #8F1D17,-3px 0 0 #8F1D17,3px 0 0 #8F1D17}
-a.btn2{display:inline-block;background:#1B1A17;color:#FBF8F1;text-decoration:none;box-shadow:0 -3px 0 #1B1A17,0 3px 0 #1B1A17,-3px 0 0 #1B1A17,3px 0 0 #1B1A17}
-a.btn2:hover{background:#B3261E;color:#FFFFFF;box-shadow:0 -3px 0 #B3261E,0 3px 0 #B3261E,-3px 0 0 #B3261E,3px 0 0 #B3261E}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;font-size:16px;line-height:20px;white-space:nowrap;background:#FFFFFF;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
-.chip.inv{background:#1B1A17;color:#FBF8F1}
-.chip.red{color:#B3261E;box-shadow:0 -2px 0 #B3261E,0 2px 0 #B3261E,-2px 0 0 #B3261E,2px 0 0 #B3261E}
-.chip.dim{color:#55514A;background:#FBF8F1;box-shadow:0 -2px 0 #8C867A,0 2px 0 #8C867A,-2px 0 0 #8C867A,2px 0 0 #8C867A}
-.chip.shade{background:#E9E4D8}
-.box{background:#FFFFFF;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
-.fbtn{font-size:18px;min-height:44px;margin:2px;padding:6px 14px;border:0;background:#FFFFFF;color:#1B1A17;cursor:pointer;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
-.fbtn:hover{background:#E9E4D8}
-.fbtn.on{background:#1B1A17;color:#FBF8F1}
-.t{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:17px}
-.t th{text-align:left;padding:8px 16px 8px 0;border-bottom:2px solid #1B1A17}
-.t td{padding:14px 16px 14px 0;border-bottom:1px solid #D9D3C5;vertical-align:top}
-.t tbody tr:last-child td{border-bottom:0}
-.i{display:inline-block;flex:none;width:18px;height:18px;background:no-repeat center/contain;image-rendering:pixelated}
+.wrap,.page{width:min(86%,1280px);margin-inline:auto}
+.page{max-width:1100px}
+.intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding:clamp(32px,5vw,56px) 0 36px}
+.intro>div{flex:1 1 520px;min-width:0}
+.intro p,.record>p{margin:14px 0 0;max-width:680px;font-size:clamp(17px,2vw,20px)}
+.record{padding-top:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px}
+.record>p{margin:0;max-width:760px}
+.record>.px:first-child{color:var(--muted);font-size:18px}
+.permalink{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}
+.permalink .mono{font-size:14px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);overflow-wrap:anywhere}
+.section-title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-bottom:28px}
+.section-title h2{margin:0;font-size:clamp(30px,4vw,40px);line-height:1.1}
+.section-title p{margin:0;max-width:640px;color:var(--muted)}
+.spaced{padding-top:clamp(52px,7vw,88px)}
+/* Shared navigation */
+header{background:#090a1c;border-bottom:1px solid var(--line)}
+nav,.brand,.links,.foot,.foot .px{display:flex;align-items:center}
+nav a{padding:11px 0;color:var(--ivory);text-decoration:none}
+nav a:hover,nav [aria-current]{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+.nav{min-height:82px;justify-content:space-between;gap:20px}
+.brand{font-size:40px;line-height:.96;gap:14px}
+.brand:hover{text-decoration:none}
+.brand .lark{width:41px;height:34px}
+.links{gap:clamp(20px,2.6vw,38px);font-size:20px;line-height:1}
+.links .guide{padding:11px 17px;color:var(--gold);border:1px solid #a48659}
+.links .guide:hover,.links .guide[aria-current]{color:var(--ink);background:var(--gold);text-decoration:none}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top nav{gap:24px;font-size:16px}
+.top a{color:var(--muted)}
+.top a:first-child{margin-right:auto}
+footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:var(--muted)}
+.foot{flex-wrap:wrap;justify-content:space-between;gap:18px 40px;padding:30px 0 42px;font-size:14px}
+.foot>div:first-child{flex:1 1 360px;max-width:660px}
+.foot .px{flex-wrap:wrap;gap:4px 24px;font-size:17px}
+.foot .px a{color:var(--ivory);padding:10px 0}
+.foot a:hover{color:var(--gold)}
+/* Buttons, filters, status labels and panels */
+.btn,.btn2,.sbtn{
+  --fill:var(--gold);--base:#c37a34;
+  display:inline-block;margin:4px;border:0;background:var(--fill);color:var(--ink);text-decoration:none;cursor:pointer;
+  box-shadow:0 4px var(--base),0 -4px var(--fill),4px 0 var(--fill),-4px 0 var(--fill);
+}
+.btn:hover,.btn2:hover,.sbtn:hover:not(:disabled){--fill:#ffe6ab;color:var(--ink)}
+.btn2{--fill:var(--ivory);--base:#ac8f78}
+.fbtn,.cbtn{display:inline-flex;align-items:center;justify-content:center;font-size:18px;min-height:44px;margin:2px;padding:6px 14px;border:1px solid var(--edge);background:var(--panel);color:var(--ivory);cursor:pointer;text-decoration:none}
+.fbtn:hover,.cbtn:hover{border-color:var(--gold);color:var(--gold);background:var(--raised)}
+.fbtn.on,.fbtn[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.fbtn:disabled,.cbtn:disabled{cursor:not-allowed;opacity:.65}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;font-size:16px;line-height:20px;max-width:100%;background:var(--panel);border:1px solid var(--edge);color:var(--ivory)}
+.chip.inv{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.chip.red{color:var(--gold);border-color:#b48d52;background:#271e2c}
+.chip.dim{color:var(--muted);background:var(--night)}
+.chip.shade{background:var(--raised)}
+.chip.won{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.box,.boxr{background:var(--panel);border:1px solid var(--line)}
+.boxr{border-color:#a48659}
+.gone,.gone a{color:var(--muted);text-decoration:line-through}
+.i{display:inline-block;flex:none;width:18px;height:18px;background:no-repeat center/contain;image-rendering:pixelated;filter:var(--gild)}
 .i.big{width:36px;height:36px}
-.dither{height:4px;background-image:repeating-conic-gradient(#1B1A17 0% 25%,transparent 0% 50%);background-size:4px 4px}
-:focus-visible{outline:2px solid #B3261E;outline-offset:3px}
+.i.flowarr{flex:0 0 26px;width:26px;height:26px;align-self:center}
+.inv .i,.won .i,.btn .i,.btn2 .i,.fbtn.on .i{filter:brightness(0)}
 .m0{background-image:url(/assets/img/moon0.svg)}
 .m1{background-image:url(/assets/img/moon1.svg)}
 .m2{background-image:url(/assets/img/moon2.svg)}
@@ -56,15 +124,82 @@ a.btn2:hover{background:#B3261E;color:#FFFFFF;box-shadow:0 -3px 0 #B3261E,0 3px 
 .i.lark{width:48px;height:36px;background-image:url(/assets/img/lark.svg)}
 .i.rule{width:244px;height:20px;background-image:url(/assets/img/rule.svg)}
 .i.books{width:48px;height:36px;background-image:url(/assets/img/books.svg)}
-.top{background:#1B1A17;color:#FBF8F1}
-.top a{color:#FBF8F1;text-decoration:none}
-.top a:hover{color:#F0B9B3}
-.top :focus-visible{outline-color:#FBF8F1}
-@media (max-width:430px){.top .opt{display:none}}
-.chip.won{background:#B3261E;color:#FFFFFF;box-shadow:0 -2px 0 #B3261E,0 2px 0 #B3261E,-2px 0 0 #B3261E,2px 0 0 #B3261E}
-.fbtn{font-size:18px;min-height:40px;margin:2px;padding:6px 14px;border:0;background:#FFFFFF;color:#1B1A17;cursor:pointer;box-shadow:0 -2px 0 #1B1A17,0 2px 0 #1B1A17,-2px 0 0 #1B1A17,2px 0 0 #1B1A17}
-.fbtn:hover{background:#E9E4D8}.fbtn.on{background:#1B1A17;color:#FBF8F1}
-.pv{background:#B3261E;color:#FBF8F1;padding:9px 16px;text-align:center;font-size:16px;line-height:1.4}
+/* Keep the table headers in the accessibility tree on small displays. */
+.t{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.t th{text-align:left}
+.t thead th{font-size:18px;color:var(--muted);padding:12px 14px 12px 0;border-bottom:1px solid var(--edge)}
+.t tbody :is(td,th){font-weight:400;padding:20px 16px 20px 0;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.t tr>:last-child{padding-right:0}
+.t tr:last-child :is(td,th[scope=row]){border-bottom:0}
+.t tbody tr:hover,.t tbody tr:focus-within{background:var(--panel)}
+.t tbody th{color:var(--ivory)}
+@media(max-width:1110px){
+  .wrap,.page{width:90%}
+  .brand{font-size:34px;gap:10px}
+  .links{gap:20px;font-size:18px}
+}
+@media(max-width:940px){
+  .nav{flex-direction:column;gap:0;align-items:stretch;padding-bottom:4px}
+  .brand{align-self:center;padding:16px 0}
+  .links{justify-content:space-between;gap:4px;flex-wrap:wrap;border-top:1px solid var(--line)}
+  .links .guide{padding:9px 0;border:none}
+  .links .guide:hover,.links .guide[aria-current]{color:var(--gold);background:none;text-decoration:underline}
+  .t,.t tbody,.t tr,.t tbody :is(td,th){display:block;width:100%}
+  .t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .t tbody tr{padding:20px 0;border-bottom:1px solid var(--line)}
+  .t tbody :is(th,td){border:none;padding:0}
+  .t tbody td{margin-top:10px}
+  .t tbody td:empty{display:none}
+  .t td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font:16px/1.3 var(--pixel);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+  .t tbody th{font-size:20px}
+}
+@media(max-width:700px){
+  .wrap,.page{width:calc(100% - 42px)}
+  body{font-size:16px}
+  .brand{font-size:29px;gap:8px}
+  .brand .lark{width:29px;height:25px}
+  .top nav{gap:12px;font-size:15px;letter-spacing:.025em}
+  .site-nav{position:relative}
+  .site-nav .brand{align-self:flex-start;max-width:calc(100% - 104px);padding:18px 0;overflow-wrap:anywhere}
+  .site-nav .guide{position:absolute;right:0;top:13px;max-width:98px;padding:10px 0;text-align:right}
+  .links{font-size:17px;letter-spacing:.025em}
+  .links a{padding:13px 0}
+  .intro{padding-bottom:26px}
+  .foot{font-size:14px;gap:12px}
+  .foot .px{gap:2px 20px}
+  .fbtn,.cbtn{font-size:17px;padding-inline:10px}
+}
+@media(max-width:380px){
+  .wrap,.page{width:calc(100% - 32px)}
+  .brand{font-size:25px}
+  .site-nav .brand{max-width:calc(100% - 88px)}
+  .site-nav .guide{max-width:84px}
+  .book-nav .brand{font-size:26px}
+  .top nav,.links{font-size:15px}
+  .top nav{gap:8px}
+}
+.flow{display:flex;align-items:stretch;gap:12px}
+.correspondence{padding:clamp(18px,3vw,32px);border-top:2px solid var(--gold)}
+.letter-text{display:flex;flex-direction:column;gap:14px;max-width:72ch;margin-top:22px;line-height:1.7}
+@media(max-width:980px){
+  .flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow .flowarr{display:none}
+}
+@media(max-width:550px){
+  .flow{grid-template-columns:1fr}
+}
+.lead-list{border-top:1px solid var(--edge)}
+.lead-row{display:grid;grid-template-columns:72px minmax(0,1fr) 210px;gap:10px 28px;align-items:start;padding:26px 0;border-bottom:1px solid var(--line)}
+.lead-row>.px{font-size:30px;color:var(--gold)}
+.lead-row>div:not(.px){display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.lead-row h2{margin:0;font-size:clamp(23px,3vw,27px);line-height:1.2}
+.lead-row .lead-state{padding-top:4px}
+@media(max-width:800px){
+  .lead-row{grid-template-columns:1fr}
+  .lead-row>.px{font-size:24px}
+  .lead-row .lead-state{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px}
+}
+.pv{background:var(--raised);color:var(--ivory);padding:7px 16px;text-align:center;font-size:14px;line-height:1.45}
 .fbtn:disabled{opacity:.55;cursor:not-allowed}
 </style>
 </head>
@@ -74,34 +209,31 @@ a.btn2:hover{background:#B3261E;color:#FFFFFF;box-shadow:0 -3px 0 #B3261E,0 3px 
 
 <header>
 <div class="top">
-<nav class="px" aria-label="Find Lost Books" style="max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; font-size: 16px">
-<a href="/" style="padding: 10px 0">Find Lost Books</a>
-<div style="display: flex; flex-wrap: wrap; gap: 0 24px"><a class="opt" href="/#books" style="padding: 10px 0">All books</a><a href="/how-it-works/" style="padding: 10px 0">How it works</a></div>
+<nav class="wrap px" aria-label="Find Lost Books">
+<a href="/">Find Lost Books</a>
+<a href="/#books">All books</a>
+<a href="/how-it-works/">How it works</a>
 </nav>
 </div>
-<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
-<nav class="nav px" aria-label="Meanderings of Memory" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 12px 0; font-size: 18px">
-<a href="/meanderings-of-memory/" style="display: flex; align-items: center; gap: 12px; padding: 4px 0"><i class="i lark" aria-hidden="true"></i><span class="bl" style="font-size: clamp(26px, 7vw, 36px); line-height: 1; text-transform: none; letter-spacing: 0">Meanderings of Memory</span></a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px">
-<a href="/meanderings-of-memory/leads/" aria-current="page" style="padding: 10px 2px; border-bottom: 2px solid #B3261E">Leads</a>
-<a href="/meanderings-of-memory/ledger/" style="padding: 12px 2px">Ledger</a>
-<a href="/meanderings-of-memory/letters/" style="padding: 12px 2px">Letters</a>
-<a class="btn" href="/meanderings-of-memory/join/" style="padding: 9px 16px; margin: 3px">Join the search</a>
+<nav class="wrap nav book-nav" aria-label="Meanderings of Memory">
+<a href="/meanderings-of-memory/" class="brand bl"><i class="i lark" aria-hidden="true"></i>Meanderings of Memory</a>
+<div class="links px">
+<a href="/meanderings-of-memory/leads/" aria-current="page">Leads</a>
+<a href="/meanderings-of-memory/ledger/">Ledger</a>
+<a href="/meanderings-of-memory/letters/">Letters</a>
+<a href="/meanderings-of-memory/join/" class="guide">Join the search</a>
 </div>
 </nav>
-</div>
-<div aria-hidden="true" style="height: 2px; background: #1B1A17"></div>
-<div class="dither" aria-hidden="true"></div>
 </header>
 
-<main style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+<main class="page">
 
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding: 56px 0 32px">
-<div style="flex: 1 1 520px; min-width: 0">
-<h1 class="bl" style="margin: 0; font-size: 72px; line-height: 1">Leads</h1>
-<p style="margin: 14px 0 0; max-width: 640px; font-size: 20px">A lead is one line of inquiry: a place where the book, or news of it, might be. Each has its own page and permanent link, with everything already searched, so nobody does the same work twice.</p>
+<div class="intro">
+<div>
+<h1 class="bl">Leads</h1>
+<p>A lead is one line of inquiry: a place where the book, or news of it, might be. Each has its own page and permanent link, with everything already searched, so nobody does the same work twice.</p>
 </div>
-<a class="btn2 px" href="/meanderings-of-memory/join/" style="padding: 10px 20px; font-size: 18px; margin: 3px">Propose a lead</a>
+<a class="btn2 px" href="/meanderings-of-memory/join/?kind=lead#form" style="padding: 10px 20px; font-size: 18px; margin: 3px">Propose a lead</a>
 </div>
 
 <div role="group" aria-label="Filter leads" style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 20px">
@@ -118,124 +250,122 @@ a.btn2:hover{background:#B3261E;color:#FFFFFF;box-shadow:0 -3px 0 #B3261E,0 3px 
 
 </div>
 
-<div style="border-top: 2px solid #1B1A17">
+<div class="lead-list">
 
-<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 28px; padding: 24px 0; border-bottom: 1px solid #D9D3C5">
-<div class="px" style="flex: 0 0 96px; font-size: 30px; line-height: 1.2">L-01</div>
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700"><a href="/meanderings-of-memory/leads/peacock-papers/">Edward Peacock’s papers and library</a></h2>
+<article class="lead-row">
+<div class="px">L-01</div>
+<div>
+<h2><a href="/meanderings-of-memory/leads/peacock-papers/">Edward Peacock’s papers and library</a></h2>
 <div>Peacock sent the OED its quotations, so he owned or borrowed a copy. His papers, his library or his estate sale may say where it went.</div>
-<div style="font-size: 17px; font-style: italic; color: #55514A">Three places searched · one letter answered · two tasks open</div>
+<div style="font-size: 17px; font-style: italic; color: var(--muted)">Three places searched · one letter answered · two tasks open</div>
 </div>
-<div style="flex: 0 0 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 6px">
+<div class="lead-state">
 <span class="chip px red" style="margin: 2px"><i class="i hg" aria-hidden="true"></i>Waiting on a reply</span>
-<div style="font-size: 16px; color: #55514A">Museum replied this week</div>
+<div style="font-size: 16px; color: var(--muted)">Museum reply summarised · Dec 2026</div>
 </div>
 </article>
 
-<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 28px; padding: 24px 0; border-bottom: 1px solid #D9D3C5">
-<div class="px" style="flex: 0 0 96px; font-size: 30px; line-height: 1.2">L-02</div>
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">The 1854 Sotheby sale</h2>
+<article class="lead-row">
+<div class="px">L-02</div>
+<div>
+<h2><a href="/meanderings-of-memory/leads/sotheby-sale-1854/">The 1854 Sotheby sale</a></h2>
 <div>The auction catalogue of a London sale in February 1854: “the valuable library of a distinguished ambassador and literary character”.</div>
-<div style="font-size: 17px; font-style: italic; color: #55514A">One finding: lot 673, sold for sixpence to “Holmes” · led to L-03</div>
+<div style="font-size: 17px; font-style: italic; color: var(--muted)">Two findings · led to L-03</div>
 </div>
-<div style="flex: 0 0 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 6px">
+<div class="lead-state">
 <span class="chip px shade" style="margin: 2px">Closed</span>
-<div style="font-size: 16px; color: #55514A">Transcribed today</div>
+<div style="font-size: 16px; color: var(--muted)">Catalogue transcribed · 10 Dec 2026</div>
 </div>
 </article>
 
-<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 28px; padding: 24px 0; border-bottom: 1px solid #D9D3C5">
-<div class="px" style="flex: 0 0 96px; font-size: 30px; line-height: 1.2">L-03</div>
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">Who was “Holmes”?</h2>
+<article class="lead-row">
+<div class="px">L-03</div>
+<div>
+<h2><a href="/meanderings-of-memory/leads/holmes/">Who was “Holmes”?</a></h2>
 <div>The buyer of lot 673. One candidate is John Holmes of the British Museum, whose own library was sold in June 1854. If the book was his, it may have been sold again that summer.</div>
-<div style="font-size: 17px; font-style: italic; color: #55514A">Holmes sale catalogue read: the book is not named in lots 1–348 · eight lots unreadable in the photographs</div>
+<div style="font-size: 17px; font-style: italic; color: var(--muted)">One finding · one place searched · one task open</div>
 </div>
-<div style="flex: 0 0 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 6px">
+<div class="lead-state">
 <span class="chip px " style="margin: 2px">Open</span>
-<div style="font-size: 16px; color: #55514A">Opened today</div>
+<div style="font-size: 16px; color: var(--muted)">Lead opened · 10 Dec 2026</div>
 </div>
 </article>
 
-<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 28px; padding: 24px 0; border-bottom: 1px solid #D9D3C5">
-<div class="px" style="flex: 0 0 96px; font-size: 30px; line-height: 1.2">L-04</div>
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">The OED quotations</h2>
+<article class="lead-row">
+<div class="px">L-04</div>
+<div>
+<h2><a href="/meanderings-of-memory/leads/oed-quotations/">The OED quotations</a></h2>
 <div>More than fifty quotations survive in the dictionary. Together they are the only text of the book we have: its words, its subjects, perhaps its page numbers.</div>
-<div style="font-size: 17px; font-style: italic; color: #55514A">One task open</div>
+<div style="font-size: 17px; font-style: italic; color: var(--muted)">One finding · one task open</div>
 </div>
-<div style="flex: 0 0 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 6px">
+<div class="lead-state">
 <span class="chip px " style="margin: 2px">Open</span>
-<div style="font-size: 16px; color: #55514A">Not started</div>
+<div style="font-size: 16px; color: var(--muted)">Opened Dec 2026</div>
 </div>
 </article>
 
-<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 28px; padding: 24px 0; border-bottom: 1px solid #D9D3C5">
-<div class="px" style="flex: 0 0 96px; font-size: 30px; line-height: 1.2">L-05</div>
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">John Rylands Library, Manchester</h2>
+<article class="lead-row">
+<div class="px">L-05</div>
+<div>
+<h2><a href="/meanderings-of-memory/leads/john-rylands/">John Rylands Library, Manchester</a></h2>
 <div>The library holds Peacock material, as the North Lincolnshire curator pointed out. We have not written to it yet.</div>
-<div style="font-size: 17px; font-style: italic; color: #55514A">Part of L-01 · one letter to draft</div>
+<div style="font-size: 17px; font-style: italic; color: var(--muted)">One draft letter waiting · one task open · part of L-01</div>
 </div>
-<div style="flex: 0 0 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 6px">
+<div class="lead-state">
 <span class="chip px " style="margin: 2px">Open</span>
-<div style="font-size: 16px; color: #55514A">Opened this week</div>
+<div style="font-size: 16px; color: var(--muted)">Lead opened · Dec 2026</div>
 </div>
 </article>
 
-<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 28px; padding: 24px 0; border-bottom: 1px solid #D9D3C5">
-<div class="px" style="flex: 0 0 96px; font-size: 30px; line-height: 1.2">L-06</div>
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">Who was Nightlark?</h2>
+<article class="lead-row">
+<div class="px">L-06</div>
+<div>
+<h2><a href="/meanderings-of-memory/leads/nightlark/">Who was Nightlark?</a></h2>
 <div>A pseudonym. Dictionaries of anonymous and pseudonymous literature, and reviews printed in 1852, may name the author.</div>
-<div style="font-size: 17px; font-style: italic; color: #55514A">Nothing searched yet</div>
+<div style="font-size: 17px; font-style: italic; color: var(--muted)">Nothing searched yet</div>
 </div>
-<div style="flex: 0 0 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 6px">
+<div class="lead-state">
 <span class="chip px dim" style="margin: 2px">Proposed</span>
-<div style="font-size: 16px; color: #55514A">Needs a first search</div>
+<div style="font-size: 16px; color: var(--muted)">Needs a first search</div>
 </div>
 </article>
 
-<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 28px; padding: 24px 0; border-bottom: 1px solid #D9D3C5">
-<div class="px" style="flex: 0 0 96px; font-size: 30px; line-height: 1.2">L-07</div>
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">Trade and copyright records, 1852</h2>
+<article class="lead-row">
+<div class="px">L-07</div>
+<div>
+<h2><a href="/meanderings-of-memory/leads/trade-records-1852/">Trade and copyright records, 1852</a></h2>
 <div>A book published in London should leave traces: publishers’ lists, trade journals, copyright deposit. Does any record of 1852 list it?</div>
-<div style="font-size: 17px; font-style: italic; color: #55514A">Nothing searched yet</div>
+<div style="font-size: 17px; font-style: italic; color: var(--muted)">Nothing searched yet</div>
 </div>
-<div style="flex: 0 0 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 6px">
+<div class="lead-state">
 <span class="chip px dim" style="margin: 2px">Proposed</span>
-<div style="font-size: 16px; color: #55514A">Needs a first search</div>
+<div style="font-size: 16px; color: var(--muted)">Needs a first search</div>
 </div>
 </article>
 
 </div>
 
-<section style="padding: 80px 0 0">
-<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding-bottom: 28px">
+<section class="spaced">
+<div class="section-title">
 <i class="i rule" aria-hidden="true"></i>
 <h2 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 700">The life of a lead</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px 40px">
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px dim" style="margin: 2px">Proposed</span><div style="font-size: 17px; color: #55514A">Someone thinks it is worth a look. Nothing has been searched yet.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px" style="margin: 2px">Open</span><div style="font-size: 17px; color: #55514A">It has tasks anyone can take, by agent or by hand.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px inv" style="margin: 2px">Being worked</span><div style="font-size: 17px; color: #55514A">Someone has taken a task. It is held for them for a few hours, then freed.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px red" style="margin: 2px"><i class="i hg" aria-hidden="true"></i>Waiting on a reply</span><div style="font-size: 17px; color: #55514A">A library or archive has been asked. Please do not write to it again.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px shade" style="margin: 2px">Closed</span><div style="font-size: 17px; color: #55514A">Everything reachable has been searched. The record stays, so the search is not repeated.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px won" style="margin: 2px">Solved</span><div style="font-size: 17px; color: #55514A">It led to a copy, or to proof of what became of one.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px dim" style="margin: 2px">Proposed</span><div style="font-size: 17px; color: var(--muted)">Someone thinks it is worth a look. Nothing has been searched yet.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px" style="margin: 2px">Open</span><div style="font-size: 17px; color: var(--muted)">It has tasks anyone can take, by agent or by hand.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px inv" style="margin: 2px">Being worked</span><div style="font-size: 17px; color: var(--muted)">Someone has taken a task. It is held for them for six hours, then freed.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px red" style="margin: 2px"><i class="i hg" aria-hidden="true"></i>Waiting on a reply</span><div style="font-size: 17px; color: var(--muted)">A library or archive has been asked. Please do not write to it again.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px shade" style="margin: 2px">Closed</span><div style="font-size: 17px; color: var(--muted)">Everything reachable has been searched. The record stays, so the search is not repeated.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px won" style="margin: 2px">Solved</span><div style="font-size: 17px; color: var(--muted)">It led to a copy, or to proof of what became of one.</div></div>
 </div>
 </section>
 
 </main>
 
-<footer style="margin-top: 96px">
-<div class="dither" aria-hidden="true"></div>
-<div aria-hidden="true" style="height: 2px; background: #1B1A17"></div>
-<div style="max-width: 1080px; margin: 0 auto; padding: 28px 24px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; font-size: 16px; color: #55514A">
-<div style="flex: 1 1 360px; min-width: 0">Find Lost Books is a volunteer project. No reward is offered. Credit goes to whoever&rsquo;s work is verified.</div>
-<div class="px" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 16px"><a href="/how-it-works/" style="padding: 12px 0">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks" style="padding: 12px 0">History on GitHub</a><a href="mailto:antonio@findlostbooks.com" style="padding: 12px 0">antonio@findlostbooks.com</a></div>
+<footer>
+<div class="wrap foot">
+<div>Find Lost Books is a volunteer project. No reward is offered. Credit goes to whoever&rsquo;s work is verified. Texts, data and drawings may be reused under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and the code under the MIT licence.</div>
+<div class="px"><a href="/how-it-works/">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks">History on GitHub</a><a href="mailto:antonio@findlostbooks.com">antonio@findlostbooks.com</a></div>
 </div>
 </footer>
 
@@ -244,34 +374,31 @@ a.btn2:hover{background:#B3261E;color:#FFFFFF;box-shadow:0 -3px 0 #B3261E,0 3px 
 
 <header>
 <div class="top">
-<nav class="px" aria-label="Find Lost Books" style="max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; font-size: 16px">
-<a href="/" style="padding: 10px 0">Find Lost Books</a>
-<div style="display: flex; flex-wrap: wrap; gap: 0 24px"><a class="opt" href="/#books" style="padding: 10px 0">All books</a><a href="/how-it-works/" style="padding: 10px 0">How it works</a></div>
+<nav class="wrap px" aria-label="Find Lost Books">
+<a href="/">Find Lost Books</a>
+<a href="/#books">All books</a>
+<a href="/how-it-works/">How it works</a>
 </nav>
 </div>
-<div style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
-<nav class="nav px" aria-label="Meanderings of Memory" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 12px 0; font-size: 18px">
-<a href="/meanderings-of-memory/" style="display: flex; align-items: center; gap: 12px; padding: 4px 0"><i class="i lark" aria-hidden="true"></i><span class="bl" style="font-size: clamp(26px, 7vw, 36px); line-height: 1; text-transform: none; letter-spacing: 0">Meanderings of Memory</span></a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px">
-<a href="/meanderings-of-memory/leads/" aria-current="page" style="padding: 10px 2px; border-bottom: 2px solid #B3261E">Leads</a>
-<a href="/meanderings-of-memory/ledger/" style="padding: 12px 2px">Ledger</a>
-<a href="/meanderings-of-memory/letters/" style="padding: 12px 2px">Letters</a>
-<a class="btn" href="/meanderings-of-memory/join/" style="padding: 9px 16px; margin: 3px">Join the search</a>
+<nav class="wrap nav book-nav" aria-label="Meanderings of Memory">
+<a href="/meanderings-of-memory/" class="brand bl"><i class="i lark" aria-hidden="true"></i>Meanderings of Memory</a>
+<div class="links px">
+<a href="/meanderings-of-memory/leads/" aria-current="page">Leads</a>
+<a href="/meanderings-of-memory/ledger/">Ledger</a>
+<a href="/meanderings-of-memory/letters/">Letters</a>
+<a href="/meanderings-of-memory/join/" class="guide">Join the search</a>
 </div>
 </nav>
-</div>
-<div aria-hidden="true" style="height: 2px; background: #1B1A17"></div>
-<div class="dither" aria-hidden="true"></div>
 </header>
 
-<main style="max-width: 1080px; margin: 0 auto; padding: 0 24px">
+<main class="page">
 
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding: 56px 0 32px">
-<div style="flex: 1 1 520px; min-width: 0">
-<h1 class="bl" style="margin: 0; font-size: 72px; line-height: 1">Leads</h1>
-<p style="margin: 14px 0 0; max-width: 640px; font-size: 20px">A lead is one line of inquiry: a place where the book, or news of it, might be. Each has its own page and permanent link, with everything already searched, so nobody does the same work twice.</p>
+<div class="intro">
+<div>
+<h1 class="bl">Leads</h1>
+<p>A lead is one line of inquiry: a place where the book, or news of it, might be. Each has its own page and permanent link, with everything already searched, so nobody does the same work twice.</p>
 </div>
-<a class="btn2 px" href="/meanderings-of-memory/join/" style="padding: 10px 20px; font-size: 18px; margin: 3px">Propose a lead</a>
+<a class="btn2 px" href="{{proposeHref}}" style="padding: 10px 20px; font-size: 18px; margin: 3px">Propose a lead</a>
 </div>
 
 <div role="group" aria-label="Filter leads" style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 20px">
@@ -280,50 +407,49 @@ a.btn2:hover{background:#B3261E;color:#FFFFFF;box-shadow:0 -3px 0 #B3261E,0 3px 
 </sc-for>
 </div>
 
-<div style="border-top: 2px solid #1B1A17">
+<div class="lead-list">
 <sc-for list="{{leads}}" as="lead">
-<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 28px; padding: 24px 0; border-bottom: 1px solid #D9D3C5">
-<div class="px" style="flex: 0 0 96px; font-size: 30px; line-height: 1.2">{{lead.id}}</div>
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700"><sc-if value="{{lead.hasPage}}"><a href="/meanderings-of-memory/leads/peacock-papers/">{{lead.title}}</a></sc-if><sc-if value="{{lead.noPage}}">{{lead.title}}</sc-if></h2>
+<article class="lead-row">
+<div class="px">{{lead.id}}</div>
+<div>
+<h2><a href="{{lead.href}}">{{lead.title}}</a></h2>
 <div>{{lead.why}}</div>
-<div style="font-size: 17px; font-style: italic; color: #55514A">{{lead.meta}}</div>
+<div style="font-size: 17px; font-style: italic; color: var(--muted)">{{lead.meta}}</div>
 </div>
-<div style="flex: 0 0 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 6px">
+<div class="lead-state">
 <span class="chip px {{lead.chip}}" style="margin: 2px"><sc-if value="{{lead.wait}}"><i class="i hg" aria-hidden="true"></i></sc-if>{{lead.status}}</span>
-<div style="font-size: 16px; color: #55514A">{{lead.last}}</div>
+<div style="font-size: 16px; color: var(--muted)">{{lead.last}}</div>
 </div>
 </article>
 </sc-for>
 </div>
 
-<section style="padding: 80px 0 0">
-<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding-bottom: 28px">
+<section class="spaced">
+<div class="section-title">
 <i class="i rule" aria-hidden="true"></i>
 <h2 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 700">The life of a lead</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px 40px">
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px dim" style="margin: 2px">Proposed</span><div style="font-size: 17px; color: #55514A">Someone thinks it is worth a look. Nothing has been searched yet.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px" style="margin: 2px">Open</span><div style="font-size: 17px; color: #55514A">It has tasks anyone can take, by agent or by hand.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px inv" style="margin: 2px">Being worked</span><div style="font-size: 17px; color: #55514A">Someone has taken a task. It is held for them for a few hours, then freed.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px red" style="margin: 2px"><i class="i hg" aria-hidden="true"></i>Waiting on a reply</span><div style="font-size: 17px; color: #55514A">A library or archive has been asked. Please do not write to it again.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px shade" style="margin: 2px">Closed</span><div style="font-size: 17px; color: #55514A">Everything reachable has been searched. The record stays, so the search is not repeated.</div></div>
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px won" style="margin: 2px">Solved</span><div style="font-size: 17px; color: #55514A">It led to a copy, or to proof of what became of one.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px dim" style="margin: 2px">Proposed</span><div style="font-size: 17px; color: var(--muted)">Someone thinks it is worth a look. Nothing has been searched yet.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px" style="margin: 2px">Open</span><div style="font-size: 17px; color: var(--muted)">It has tasks anyone can take, by agent or by hand.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px inv" style="margin: 2px">Being worked</span><div style="font-size: 17px; color: var(--muted)">Someone has taken a task. It is held for them for six hours, then freed.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px red" style="margin: 2px"><i class="i hg" aria-hidden="true"></i>Waiting on a reply</span><div style="font-size: 17px; color: var(--muted)">A library or archive has been asked. Please do not write to it again.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px shade" style="margin: 2px">Closed</span><div style="font-size: 17px; color: var(--muted)">Everything reachable has been searched. The record stays, so the search is not repeated.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><span class="chip px won" style="margin: 2px">Solved</span><div style="font-size: 17px; color: var(--muted)">It led to a copy, or to proof of what became of one.</div></div>
 </div>
 </section>
 
 </main>
 
-<footer style="margin-top: 96px">
-<div class="dither" aria-hidden="true"></div>
-<div aria-hidden="true" style="height: 2px; background: #1B1A17"></div>
-<div style="max-width: 1080px; margin: 0 auto; padding: 28px 24px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; font-size: 16px; color: #55514A">
-<div style="flex: 1 1 360px; min-width: 0">Find Lost Books is a volunteer project. No reward is offered. Credit goes to whoever&rsquo;s work is verified.</div>
-<div class="px" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 16px"><a href="/how-it-works/" style="padding: 12px 0">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks" style="padding: 12px 0">History on GitHub</a><a href="mailto:antonio@findlostbooks.com" style="padding: 12px 0">antonio@findlostbooks.com</a></div>
+<footer>
+<div class="wrap foot">
+<div>Find Lost Books is a volunteer project. No reward is offered. Credit goes to whoever&rsquo;s work is verified. Texts, data and drawings may be reused under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and the code under the MIT licence.</div>
+<div class="px"><a href="/how-it-works/">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks">History on GitHub</a><a href="mailto:antonio@findlostbooks.com">antonio@findlostbooks.com</a></div>
 </div>
 </footer>
 
 </div></script>
+<script type="application/json" id="page-data">{"leads":[{"id":"L-01","group":"waiting","href":"/meanderings-of-memory/leads/peacock-papers/","title":"Edward Peacock’s papers and library","why":"Peacock sent the OED its quotations, so he owned or borrowed a copy. His papers, his library or his estate sale may say where it went.","meta":"Three places searched · one letter answered · two tasks open","chip":"red","wait":true,"status":"Waiting on a reply","last":"Museum reply summarised · Dec 2026"},{"id":"L-02","group":"closed","href":"/meanderings-of-memory/leads/sotheby-sale-1854/","title":"The 1854 Sotheby sale","why":"The auction catalogue of a London sale in February 1854: “the valuable library of a distinguished ambassador and literary character”.","meta":"Two findings · led to L-03","chip":"shade","wait":false,"status":"Closed","last":"Catalogue transcribed · 10 Dec 2026"},{"id":"L-03","group":"open","href":"/meanderings-of-memory/leads/holmes/","title":"Who was “Holmes”?","why":"The buyer of lot 673. One candidate is John Holmes of the British Museum, whose own library was sold in June 1854. If the book was his, it may have been sold again that summer.","meta":"One finding · one place searched · one task open","chip":"","wait":false,"status":"Open","last":"Lead opened · 10 Dec 2026"},{"id":"L-04","group":"open","href":"/meanderings-of-memory/leads/oed-quotations/","title":"The OED quotations","why":"More than fifty quotations survive in the dictionary. Together they are the only text of the book we have: its words, its subjects, perhaps its page numbers.","meta":"One finding · one task open","chip":"","wait":false,"status":"Open","last":"Opened Dec 2026"},{"id":"L-05","group":"open","href":"/meanderings-of-memory/leads/john-rylands/","title":"John Rylands Library, Manchester","why":"The library holds Peacock material, as the North Lincolnshire curator pointed out. We have not written to it yet.","meta":"One draft letter waiting · one task open · part of L-01","chip":"","wait":false,"status":"Open","last":"Lead opened · Dec 2026"},{"id":"L-06","group":"proposed","href":"/meanderings-of-memory/leads/nightlark/","title":"Who was Nightlark?","why":"A pseudonym. Dictionaries of anonymous and pseudonymous literature, and reviews printed in 1852, may name the author.","meta":"Nothing searched yet","chip":"dim","wait":false,"status":"Proposed","last":"Needs a first search"},{"id":"L-07","group":"proposed","href":"/meanderings-of-memory/leads/trade-records-1852/","title":"Trade and copyright records, 1852","why":"A book published in London should leave traces: publishers’ lists, trade journals, copyright deposit. Does any record of 1852 list it?","meta":"Nothing searched yet","chip":"dim","wait":false,"status":"Proposed","last":"Needs a first search"}],"proposeHref":"/meanderings-of-memory/join/?kind=lead#form"}</script>
 <script src="/assets/pages/leads.js" defer></script>
 <script src="/assets/app.js" defer></script>
 </body>

@@ -1,0 +1,46 @@
+// The front desk on Cloudflare Workers, on the free plan. Nothing in this file is secret.
+//
+// Once, from the project's folder, in this order. `node tools/desk.mjs` runs Cloudflare's own tool (wrangler, which
+// it downloads) on a copy of gate/ and lib/ outside the project; the top of tools/desk.mjs says why.
+//   node tools/desk.mjs deploy --dry-run                builds the Worker and says how big it is; nothing leaves this machine
+//   node tools/desk.mjs login                           signs in through the browser, within two minutes;
+//                                                       `node tools/desk.mjs whoami` then says which account it is
+//   node tools/desk.mjs d1 create findlostbooks-desk    answer No when it offers to add the database to a settings file for you,
+//                                                       and put the database_id it prints below, in place of PUT-THE-DATABASE-ID-HERE
+//   node tools/desk.mjs d1 execute findlostbooks-desk --remote --file=schema.sql      the two tables
+//   node tools/desk.mjs deploy                          prints the address the desk is served at; until its secrets are there it answers 503
+//   node tools/desk.mjs secret put GITHUB_TOKEN         a fine-grained token of the desk's account: this repository only, Issues read and write
+//   node tools/desk.mjs secret put TURNSTILE_SECRET     the secret key of the Turnstile widget made for findlostbooks.com
+//   openssl rand -hex 32 | node tools/desk.mjs secret put SENDER_SECRET               a long random string, which nobody has to see
+//   curl -s <the address the desk is served at>/ready   asks the desk whether its database, its token and its secret key are
+//                                                       good ones; it says what is wrong with each, and writes nothing anywhere
+//
+// Left to itself the sign-in asks for far more than the desk needs, billing and email among the rest. This asks for
+// less, and was enough for every step above:
+//   node tools/desk.mjs login --scopes account:read user:read workers:write workers_scripts:write workers_routes:write workers_tail:read d1:write
+// Wrangler asks its questions (the settings file, the workers.dev subdomain) only at a keyboard: with `< /dev/null`
+// after a command it asks nothing and takes each question's fallback.
+//
+// The address has the account's workers.dev subdomain in it, and it is public: look at "Your subdomain" under
+// Workers & Pages before the first deploy, and change it if it says more than it should (a name, part of an email address).
+//
+// Then, in data/rules.json: the address the desk is served at goes in "desk_url", and the widget's site key
+// (the public one) in "desk_check_key". Until both are there the site and skill.md speak of GitHub only.
+{
+  "name": "findlostbooks-desk",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "findlostbooks-desk", "database_id": "f8e07855-72ac-49f9-a064-6a3af7d30555" }
+  ],
+  // Once a day the desk takes away what has run out.
+  "triggers": { "crons": ["41 3 * * *"] },
+  "vars": {
+    "REPO": "jugglingballsbot/findlostbooks",
+    "SITE_ORIGIN": "https://findlostbooks.com",
+    // The login the desk speaks as on GitHub: "desk_account" in data/rules.json. GET /ready says if the token is another account's.
+    "DESK_ACCOUNT": "jugglingballsbot"
+    // "CHECK_HOST": "*"    only while trying the desk with Turnstile's test keys, which name no site of ours
+  }
+}

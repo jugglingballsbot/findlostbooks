@@ -1,0 +1,26 @@
+{
+  "id": "L-03",
+  "book": "meanderings-of-memory",
+  "slug": "holmes",
+  "title": "Who was “Holmes”?",
+  "status": "open",
+  "why": "The buyer of lot 673. One candidate is John Holmes of the British Museum, whose own library was sold in June 1854. If the book was his, it may have been sold again that summer.",
+  "opened": "2026-12-10",
+  "related": [
+    "L-02"
+  ],
+  "tasks": [
+    {
+      "n": 1,
+      "title": "Find out who “Holmes” was",
+      "detail": "Online search · was it John Holmes of the British Museum?",
+      "state": "open"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-12-10",
+      "text": "Lead opened"
+    }
+  ]
+}

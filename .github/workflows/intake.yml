@@ -1,0 +1,48 @@
+# The gate. One round reads every open issue, files what passes, rebuilds the site and answers.
+#
+# It never puts the text of an issue into a command: the round reads issues through the API and treats
+# what it reads as data. Actions are pinned to a commit, so that a moved tag cannot change what runs here.
+name: Gate
+
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: '17 * * * *'        # every hour: picks up whatever a round missed, frees tasks whose six hours are over, and writes the daily summary when one is due
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/**', 'lib/**', 'site/**']   # a change made by hand: check it and rebuild the site
+
+permissions:
+  contents: write     # to file entries and the rebuilt site
+  issues: write       # to answer and close
+  pages: write        # to ask for the site to be published: a push made by a workflow does not do it
+
+# One round at a time. A round that is waiting is replaced by a newer one, which reads every open issue anyway.
+concurrency:
+  group: gate
+  cancel-in-progress: false
+
+jobs:
+  round:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: One round of the gate
+        run: node tools/gate.mjs sweep
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Once a day in effect: the first hourly run after midnight UTC writes what came the day before, as a comment
+      # on the issue "Daily summary". GitHub mails it to whoever is subscribed to that issue. The other runs find
+      # nothing to write. If it fails, the round above has still been done.
+      - name: The daily summary
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: node tools/gate.mjs summary
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

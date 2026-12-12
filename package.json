@@ -1,0 +1,18 @@
+{
+  "name": "findlostbooks",
+  "private": true,
+  "description": "Find Lost Books: the site, the record of the search, and the gate that takes contributions in.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "bench": "node tools/dev.mjs",
+    "build": "python3 site/build.py && node site/sitegen/build_site.js docs",
+    "validate": "node tools/gate.mjs validate",
+    "forms": "node tools/gate.mjs forms",
+    "links": "node tools/sitecheck.mjs docs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "check": "node tools/gate.mjs validate && node tools/gate.mjs forms --check && node --test \"test/*.test.mjs\" && node tools/sitecheck.mjs docs"
+  }
+}

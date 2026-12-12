@@ -1,0 +1,15 @@
+{
+  "note": "The switches and the pace of the gate. The check reads them, the site is built from them, and skill.md is filled in with the same numbers.",
+  "open": false,
+  "paused": false,
+  "desk_url": "https://findlostbooks-desk.findlostbooks.workers.dev",
+  "desk_check_key": "0x4AAAAAAGsB_Mzo26qjBtHc",
+  "per_day_new": 3,
+  "per_day_proven": 20,
+  "per_day_readings": 10,
+  "per_day_everyone": 150,
+  "holds_at_once": 1,
+  "hold_hours": 6,
+  "sign_off_days": 7,
+  "desk_account": "jugglingballsbot"
+}

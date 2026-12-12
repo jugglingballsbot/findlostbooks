@@ -1,8 +1,9 @@
 /* Find Lost Books: all the script this site needs.
 
-   Most pages are plain HTML and load no script at all. A page that changes on screen
-   (the lead filters, the hand form, the second-reader buttons) carries its own template in
-   <script type="text/x-template" id="page-template"> and its logic in /assets/pages/<name>.js.
+   Most pages are plain HTML. A page with a "Copy" button loads this file for that button alone.
+   A page that changes on screen (the lead filters, the form) carries its own template in
+   <script type="text/x-template" id="page-template">, what it needs to know in
+   <script type="application/json" id="page-data">, and its logic in /assets/pages/<name>.js.
    When its state changes, the template is filled in again and the page is patched in place.
 
    Every value written into the page is escaped as text. Nothing found in a value is ever run. */
@@ -78,14 +79,36 @@ function expandTemplate(tpl, vals) {
 
 (function () {
   if (typeof document === 'undefined') return;      // at build time only expandTemplate is used
+
+  // "Copy" buttons copy the address or command printed beside them. If the browser refuses,
+  // the text is selected instead, so it can be copied by hand.
+  document.addEventListener('click', function (e) {
+    var button = e.target.closest ? e.target.closest('[data-copy]') : null;
+    var src = button && button.parentElement && button.parentElement.querySelector('.mono');
+    if (!src) return;
+    if (!button.hasAttribute('data-label')) button.setAttribute('data-label', button.textContent);
+    function ok() {
+      button.textContent = 'Copied';
+      setTimeout(function () { button.textContent = button.getAttribute('data-label') || 'Copy'; }, 2000);
+    }
+    function byHand() {
+      var range = document.createRange(), sel = window.getSelection();
+      range.selectNodeContents(src); sel.removeAllRanges(); sel.addRange(range);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(src.textContent.trim()).then(ok, byHand);
+    else byHand();
+  });
+
   var root = document.getElementById('app');
   var source = document.getElementById('page-template');
   if (!root || !source || typeof window.pageLogic !== 'function') return;
 
   var template = source.textContent, handlers = [];
+  var told = document.getElementById('page-data');
+  var data = told ? JSON.parse(told.textContent) : null;
 
   class Logic {
-    constructor() { this.props = {}; this.state = undefined; }
+    constructor() { this.props = { data: data }; this.state = undefined; }
     setState(change) { this.state = Object.assign({}, this.state, change); update(); }
     forceUpdate() { update(); }
   }
@@ -100,6 +123,10 @@ function expandTemplate(tpl, vals) {
     list.forEach(function (el) { el.value = el.getAttribute('value'); });
   }
 
+  // A block marked data-keep holds something this script did not write (the check that a person is there).
+  // It is never emptied, never moved and never turned into another block: its neighbours change around it.
+  function kept(node) { return !!node && node.nodeType === 1 && node.hasAttribute('data-keep'); }
+
   // Make the page on screen match a freshly filled copy, touching only what differs,
   // so the field being typed in keeps its cursor.
   function patch(from, to) {
@@ -107,6 +134,7 @@ function expandTemplate(tpl, vals) {
       if (from.nodeValue !== to.nodeValue) from.nodeValue = to.nodeValue;
       return;
     }
+    if (kept(from)) return;
     var i, a, name;
     for (i = from.attributes.length - 1; i >= 0; i--) {
       name = from.attributes[i].name;
@@ -123,10 +151,17 @@ function expandTemplate(tpl, vals) {
       var v = to.getAttribute('value');
       if (v != null && from.value !== v) from.value = v;
     }
-    var f = from.firstChild, t = to.firstChild, next;
+    var f = from.firstChild, t = to.firstChild, next, old, gone;
     while (t) {
       next = t.nextSibling;
-      if (f && f.nodeType === t.nodeType && f.nodeName === t.nodeName) {
+      old = null;
+      if (kept(t)) for (old = f; old && !(kept(old) && old.getAttribute('data-keep') === t.getAttribute('data-keep')); old = old.nextSibling) { /* look for the block as it stands on the page */ }
+      if (old) {
+        // What stood before it and is no longer wanted goes; the block itself stays where it is.
+        while (f !== old) { gone = f; f = f.nextSibling; from.removeChild(gone); }
+        patch(f, t);
+        f = f.nextSibling;
+      } else if (f && !kept(f) && !kept(t) && f.nodeType === t.nodeType && f.nodeName === t.nodeName) {
         patch(f, t);
         f = f.nextSibling;
       } else {
@@ -155,20 +190,8 @@ function expandTemplate(tpl, vals) {
     patch(root, doc.getElementById('app'));
     var now = root.querySelector('[data-arrive]');
     if (now && !had) arrive(now);
-  }
-
-  // "Copy" buttons copy the address or command printed beside them. If the browser refuses,
-  // the text is selected instead, so it can be copied by hand.
-  function copyThen(button, done, e) {
-    var src = button.parentElement && button.parentElement.querySelector('.mono');
-    if (!src) return;
-    function ok() { done(e); setTimeout(function () { page.setState({ copied: false }); }, 2000); }
-    function byHand() {
-      var range = document.createRange(), sel = window.getSelection();
-      range.selectNodeContents(src); sel.removeAllRanges(); sel.addRange(range);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(src.textContent.trim()).then(ok, byHand);
-    else byHand();
+    // A page may have something of its own to do once the page on screen is up to date.
+    if (typeof page.afterUpdate === 'function') page.afterUpdate(root);
   }
 
   function fire(kind, e) {
@@ -176,7 +199,7 @@ function expandTemplate(tpl, vals) {
     if (!el || !root.contains(el)) return;
     var fn = handlers[+el.getAttribute('data-on-' + kind)];
     if (!fn) return;
-    if (el.hasAttribute('data-copy')) copyThen(el, fn, e); else fn(e);
+    fn(e);
   }
   root.addEventListener('click', function (e) { fire('click', e); });
   root.addEventListener('input', function (e) { fire('input', e); });

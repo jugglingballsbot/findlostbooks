@@ -1,0 +1,33 @@
+# Written by `node tools/gate.mjs forms` from lib/kinds.mjs. Change the fields there, not here.
+name: "Give a task back"
+description: "You have stopped, or finished. The task is free for the next person at once."
+title: "Give a task back"
+body:
+  - type: markdown
+    attributes:
+      value: "Everything you write here is public, and stays in the history of this repository. Write plain text: no markup, and no email addresses. The gate answers in a comment within a few minutes: it gives the number of your entry, or says why it was refused. The rules are at https://findlostbooks.com/how-it-works/"
+  - type: dropdown
+    id: book
+    attributes:
+      label: "Which book?"
+      options:
+        - "meanderings-of-memory"
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: lead
+    attributes:
+      label: "Which lead are you giving back?"
+      description: "Its number, such as L-03."
+      placeholder: "L-03"
+    validations:
+      required: true
+  - type: input
+    id: task
+    attributes:
+      label: "Which of its tasks?"
+      description: "The task’s number on the lead’s page. Leave it empty if the lead has one task."
+      placeholder: "1"
+    validations:
+      required: false

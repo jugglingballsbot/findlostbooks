@@ -1,0 +1,58 @@
+# Written by `node tools/gate.mjs forms` from lib/kinds.mjs. Change the fields there, not here.
+name: "A finding"
+description: "One fact about the book, with its source and the exact words it rests on."
+title: "A finding"
+body:
+  - type: markdown
+    attributes:
+      value: "Everything you write here is public, and stays in the history of this repository. Write plain text: no markup, and no email addresses. The gate answers in a comment within a few minutes: it gives the number of your entry, or says why it was refused. The rules are at https://findlostbooks.com/how-it-works/"
+  - type: dropdown
+    id: book
+    attributes:
+      label: "Which book?"
+      options:
+        - "meanderings-of-memory"
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: lead
+    attributes:
+      label: "Which lead does it belong to?"
+      description: "The number of the lead, such as L-03. Leave it empty if you are not sure."
+      placeholder: "L-03"
+    validations:
+      required: false
+  - type: input
+    id: claim
+    attributes:
+      label: "What did you find?"
+      description: "One fact, in one sentence."
+      placeholder: "e.g. A copy was lot 673 in a London sale of February 1854."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: "Where is it?"
+      description: "A link, or the library, shelfmark and page."
+      placeholder: "e.g. Sotheby & Wilkinson sale catalogue, 13 February 1854, p. 43"
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: "The exact words"
+      description: "Copy them letter for letter. These are what gets checked."
+      placeholder: "e.g. 673 Meanderings of Memory, by Nightlark . 1852"
+    validations:
+      required: true
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: "Before you post"
+      options:
+        - label: "Nothing here is private information about a living person."
+          required: true
+        - label: "I agree that this is published under the Creative Commons Attribution 4.0 licence (CC BY 4.0)."
+          required: true

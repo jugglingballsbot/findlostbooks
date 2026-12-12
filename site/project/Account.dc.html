@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A sender's page: everything one account has posted</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Jacquard+24&family=Jersey+15&display=swap" rel="stylesheet">
+<style>
+/* Notturna. Shared by the static pages and the interactive templates. */
+:root{
+  color-scheme:dark;
+  --night:#08091b;
+  --panel:#11132c;
+  --raised:#1d1d3e;
+  --line:#413953;
+  --edge:#665e7e;
+  --gold:#ffcf79;
+  --ivory:#fff2d3;
+  --text:#e5e0ed;
+  --muted:#bdb9d1;
+  --ink:#21172a;
+  --title:'Jacquard 24',Georgia,serif;
+  --pixel:'Jersey 15','Courier New',monospace;
+  --seal:grayscale(1) contrast(1.17) invert(1) brightness(.74) sepia(1) saturate(2.4) hue-rotate(-9deg);
+  --gild:brightness(0) saturate(100%) invert(89%) sepia(63%) saturate(820%) hue-rotate(310deg) brightness(104%);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--text);font:17px/1.55 'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--ivory)}
+:focus-visible{outline:3px solid #b9adff;outline-offset:4px}
+:target{scroll-margin-block:20px}
+::selection{color:var(--ink);background:var(--gold)}
+h1,h2,h3,h4{color:var(--ivory);letter-spacing:-.026em;text-wrap:balance}
+h1,h2,h3,h4,main{overflow-wrap:anywhere}
+h1{margin:0;font-size:clamp(32px,5.4vw,46px);line-height:1.1}
+h1.bl{font-size:clamp(48px,8vw,76px);line-height:1}
+h2 a,h3 a{color:var(--ivory);text-decoration:none}
+h2 a:hover,h3 a:hover{color:var(--gold);text-decoration:underline}
+.bl{font-family:var(--title);font-weight:400;letter-spacing:normal}
+.px{font-family:var(--pixel);font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.24}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.wrap,.page{width:min(86%,1280px);margin-inline:auto}
+.page{max-width:1100px}
+.intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding:clamp(32px,5vw,56px) 0 36px}
+.intro>div{flex:1 1 520px;min-width:0}
+.intro p,.record>p{margin:14px 0 0;max-width:680px;font-size:clamp(17px,2vw,20px)}
+.record{padding-top:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px}
+.record>p{margin:0;max-width:760px}
+.record>.px:first-child{color:var(--muted);font-size:18px}
+.permalink{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}
+.permalink .mono{font-size:14px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);overflow-wrap:anywhere}
+.section-title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-bottom:28px}
+.section-title h2{margin:0;font-size:clamp(30px,4vw,40px);line-height:1.1}
+.section-title p{margin:0;max-width:640px;color:var(--muted)}
+.spaced{padding-top:clamp(52px,7vw,88px)}
+/* Shared navigation */
+header{background:#090a1c;border-bottom:1px solid var(--line)}
+nav,.brand,.links,.foot,.foot .px{display:flex;align-items:center}
+nav a{padding:11px 0;color:var(--ivory);text-decoration:none}
+nav a:hover,nav [aria-current]{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+.nav{min-height:82px;justify-content:space-between;gap:20px}
+.brand{font-size:40px;line-height:.96;gap:14px}
+.brand:hover{text-decoration:none}
+.brand .lark{width:41px;height:34px}
+.links{gap:clamp(20px,2.6vw,38px);font-size:20px;line-height:1}
+.links .guide{padding:11px 17px;color:var(--gold);border:1px solid #a48659}
+.links .guide:hover,.links .guide[aria-current]{color:var(--ink);background:var(--gold);text-decoration:none}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top nav{gap:24px;font-size:16px}
+.top a{color:var(--muted)}
+.top a:first-child{margin-right:auto}
+footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:var(--muted)}
+.foot{flex-wrap:wrap;justify-content:space-between;gap:18px 40px;padding:30px 0 42px;font-size:14px}
+.foot>div:first-child{flex:1 1 360px;max-width:660px}
+.foot .px{flex-wrap:wrap;gap:4px 24px;font-size:17px}
+.foot .px a{color:var(--ivory);padding:10px 0}
+.foot a:hover{color:var(--gold)}
+/* Buttons, filters, status labels and panels */
+.btn,.btn2,.sbtn{
+  --fill:var(--gold);--base:#c37a34;
+  display:inline-block;margin:4px;border:0;background:var(--fill);color:var(--ink);text-decoration:none;cursor:pointer;
+  box-shadow:0 4px var(--base),0 -4px var(--fill),4px 0 var(--fill),-4px 0 var(--fill);
+}
+.btn:hover,.btn2:hover,.sbtn:hover:not(:disabled){--fill:#ffe6ab;color:var(--ink)}
+.btn2{--fill:var(--ivory);--base:#ac8f78}
+.fbtn,.cbtn{display:inline-flex;align-items:center;justify-content:center;font-size:18px;min-height:44px;margin:2px;padding:6px 14px;border:1px solid var(--edge);background:var(--panel);color:var(--ivory);cursor:pointer;text-decoration:none}
+.fbtn:hover,.cbtn:hover{border-color:var(--gold);color:var(--gold);background:var(--raised)}
+.fbtn.on,.fbtn[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.fbtn:disabled,.cbtn:disabled{cursor:not-allowed;opacity:.65}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;font-size:16px;line-height:20px;max-width:100%;background:var(--panel);border:1px solid var(--edge);color:var(--ivory)}
+.chip.inv{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.chip.red{color:var(--gold);border-color:#b48d52;background:#271e2c}
+.chip.dim{color:var(--muted);background:var(--night)}
+.chip.shade{background:var(--raised)}
+.chip.won{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.box,.boxr{background:var(--panel);border:1px solid var(--line)}
+.boxr{border-color:#a48659}
+.gone,.gone a{color:var(--muted);text-decoration:line-through}
+.i{display:inline-block;flex:none;width:18px;height:18px;background:no-repeat center/contain;image-rendering:pixelated;filter:var(--gild)}
+.i.big{width:36px;height:36px}
+.i.flowarr{flex:0 0 26px;width:26px;height:26px;align-self:center}
+.inv .i,.won .i,.btn .i,.btn2 .i,.fbtn.on .i{filter:brightness(0)}
+.m0{background-image:url(/_blob/95c76b20b56e172b54db0d51feb84672)}
+.m1{background-image:url(/_blob/22f2797614bd4a5fd7146119b1bfae16)}
+.m2{background-image:url(/_blob/069509c4431bd398e041afa732edb875)}
+.m3{background-image:url(/_blob/ba1db63cd3e400aaf6de1b03bb52f7ff)}
+.m3p{background-image:url(/_blob/bff3dc577a7352af090c4a98d11c32fb)}
+.x{background-image:url(/_blob/cffabbb36c92ddb82f72cb78380493e5)}
+.hg{background-image:url(/_blob/8afdf60ec63b80ea3412beb24238a951)}
+.arr{background-image:url(/_blob/c25ebab276771fa157379482e93c2f99)}
+.auto{background-image:url(/_blob/4dab03e26b5dadf6eaafcc1b11cb7e94)}
+.qu{background-image:url(/_blob/d2039fefb2591ec7f8b097efc6d8d4dc)}
+.i.env{width:48px;height:33px;background-image:url(/_blob/cf90a2d71f2f9c2d4416faa1435dad7f)}
+.i.hand{width:52px;height:26px;background-image:url(/_blob/9cf28bf0925ff953a4e27a0d91bd0573)}
+.i.quill{width:64px;height:56px;background-image:url(/_blob/d2039fefb2591ec7f8b097efc6d8d4dc)}
+.i.autop{width:64px;height:64px;background-image:url(/_blob/54090c8c725dfe2fd4070c324e914a43)}
+.i.lark{width:48px;height:36px;background-image:url(/_blob/288c639d9afc3b421d58021ebe61c6f6)}
+.i.rule{width:244px;height:20px;background-image:url(/_blob/77aa6ad6b749d9e3c0467a387ba7a4db)}
+.i.books{width:48px;height:36px;background-image:url(/_blob/da79a94243cab8ec074460cc6083d8be)}
+/* Keep the table headers in the accessibility tree on small displays. */
+.t{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.t th{text-align:left}
+.t thead th{font-size:18px;color:var(--muted);padding:12px 14px 12px 0;border-bottom:1px solid var(--edge)}
+.t tbody :is(td,th){font-weight:400;padding:20px 16px 20px 0;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.t tr>:last-child{padding-right:0}
+.t tr:last-child :is(td,th[scope=row]){border-bottom:0}
+.t tbody tr:hover,.t tbody tr:focus-within{background:var(--panel)}
+.t tbody th{color:var(--ivory)}
+@media(max-width:1110px){
+  .wrap,.page{width:90%}
+  .brand{font-size:34px;gap:10px}
+  .links{gap:20px;font-size:18px}
+}
+@media(max-width:940px){
+  .nav{flex-direction:column;gap:0;align-items:stretch;padding-bottom:4px}
+  .brand{align-self:center;padding:16px 0}
+  .links{justify-content:space-between;gap:4px;flex-wrap:wrap;border-top:1px solid var(--line)}
+  .links .guide{padding:9px 0;border:none}
+  .links .guide:hover,.links .guide[aria-current]{color:var(--gold);background:none;text-decoration:underline}
+  .t,.t tbody,.t tr,.t tbody :is(td,th){display:block;width:100%}
+  .t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .t tbody tr{padding:20px 0;border-bottom:1px solid var(--line)}
+  .t tbody :is(th,td){border:none;padding:0}
+  .t tbody td{margin-top:10px}
+  .t tbody td:empty{display:none}
+  .t td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font:16px/1.3 var(--pixel);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+  .t tbody th{font-size:20px}
+}
+@media(max-width:700px){
+  .wrap,.page{width:calc(100% - 42px)}
+  body{font-size:16px}
+  .brand{font-size:29px;gap:8px}
+  .brand .lark{width:29px;height:25px}
+  .top nav{gap:12px;font-size:15px;letter-spacing:.025em}
+  .site-nav{position:relative}
+  .site-nav .brand{align-self:flex-start;max-width:calc(100% - 104px);padding:18px 0;overflow-wrap:anywhere}
+  .site-nav .guide{position:absolute;right:0;top:13px;max-width:98px;padding:10px 0;text-align:right}
+  .links{font-size:17px;letter-spacing:.025em}
+  .links a{padding:13px 0}
+  .intro{padding-bottom:26px}
+  .foot{font-size:14px;gap:12px}
+  .foot .px{gap:2px 20px}
+  .fbtn,.cbtn{font-size:17px;padding-inline:10px}
+}
+@media(max-width:380px){
+  .wrap,.page{width:calc(100% - 32px)}
+  .brand{font-size:25px}
+  .site-nav .brand{max-width:calc(100% - 88px)}
+  .site-nav .guide{max-width:84px}
+  .book-nav .brand{font-size:26px}
+  .top nav,.links{font-size:15px}
+  .top nav{gap:8px}
+}
+.flow{display:flex;align-items:stretch;gap:12px}
+.correspondence{padding:clamp(18px,3vw,32px);border-top:2px solid var(--gold)}
+.letter-text{display:flex;flex-direction:column;gap:14px;max-width:72ch;margin-top:22px;line-height:1.7}
+@media(max-width:980px){
+  .flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow .flowarr{display:none}
+}
+@media(max-width:550px){
+  .flow{grid-template-columns:1fr}
+}
+.account-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:20px;margin-top:36px;padding:24px 0;border-block:1px solid var(--line)}
+@media(max-width:550px){.account-counts{grid-template-columns:1fr 1fr}}
+</style>
+</helmet>
+<div>
+
+<header>
+
+<nav class="wrap nav site-nav" aria-label="Main">
+<a href="Main.dc.html" class="brand bl"><i class="i lark" aria-hidden="true"></i>Find Lost Books</a>
+<div class="links px">
+<a href="Main.dc.html" data-hash="books">Books</a>
+<a href="Leads.dc.html">Leads</a>
+<a href="Ledger.dc.html">Ledger</a>
+<a href="Letters.dc.html">Letters</a>
+<a href="Contribute.dc.html" class="join">Join a search</a>
+<a href="HowItWorks.dc.html" class="guide">How it works</a>
+</div>
+</nav>
+</header>
+
+<main class="page">
+
+<div class="record">
+<div class="px" style="font-size: 17px; color: var(--muted)">Everything posted by</div>
+<h1>{{name}}</h1>
+<p>{{what}}.</p>
+<sc-if value="{{facts}}" hint-placeholder-val="{{ true }}"><div style="font-size: 17px; color: var(--muted)">{{facts}}</div></sc-if>
+<div class="permalink">
+<span class="px" style="font-size: 16px; color: var(--muted)">Permanent link</span>
+<span class="mono">{{permanent}}</span>
+<button type="button" class="fbtn px" data-copy>Copy link</button>
+</div>
+</div>
+
+<sc-if value="{{stopped}}" hint-placeholder-val="{{ false }}">
+<div class="boxr" style="margin: 32px 2px 0; padding: clamp(18px,3vw,28px)">
+<div class="px" style="font-size: 16px; color: var(--gold)">Stopped from posting on {{stopped.date}}</div>
+<p style="margin: 4px 0 0; overflow-wrap: anywhere">{{stopped.reason}}</p>
+<p style="margin: 8px 0 0; font-size: 16px; color: var(--muted)">A maintainer stopped this sender. Its entries stay on the ledger, struck out, so that the same thing is not posted a second time.</p>
+</div>
+</sc-if>
+
+<div class="account-counts">
+<sc-for list="{{tiles}}" as="n" hint-placeholder-count="6">
+<div style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 2px"><div class="px" style="font-size: 45px; line-height: 1; color: {{n.color}}">{{n.n}}</div><div style="font-size: 16px; color: var(--muted)">{{n.label}}</div></div>
+</sc-for>
+</div>
+
+<section style="padding: 52px 0 0">
+<h2 style="margin: 0 0 10px; font-size: 30px; line-height: 1.15; font-weight: 700">On the ledger</h2>
+<sc-if value="{{noEntries}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: var(--muted)">No finding and no dead end so far.</p></sc-if>
+<sc-if value="{{hasEntries}}" hint-placeholder-val="{{ true }}">
+<div style="border-top: 1px solid var(--edge)">
+<sc-for list="{{entries}}" as="e" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line)"><div class="px" style="flex: 0 0 64px; font-size: 22px; line-height: 1.2">{{e.id}}</div><div style="flex: 1 1 340px; min-width: 0; overflow-wrap: anywhere"><span class="{{e.gone}}"><a href="{{e.href}}">{{e.text}}</a></span><div style="font-size: 16px; color: var(--muted)">{{e.what}} &middot; {{e.date}}</div><sc-if value="{{e.struck}}" hint-placeholder-val="{{ false }}"><div style="font-size: 16px; color: var(--gold)">Struck out: {{e.struck}}</div></sc-if></div><sc-if value="{{e.chip}}"><span class="chip px {{e.chip.cls}}" style="margin: 2px"><sc-if value="{{e.chip.icon}}"><i class="i {{e.chip.icon}}" aria-hidden="true"></i></sc-if>{{e.chip.label}}</span></sc-if></div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+
+<sc-if value="{{hasReadings}}" hint-placeholder-val="{{ true }}">
+<section style="padding: 52px 0 0">
+<h2 style="margin: 0 0 4px; font-size: 30px; line-height: 1.15; font-weight: 700">Second readings</h2>
+<p style="margin: 0 0 12px; color: var(--muted)">Entries of others that this sender looked at again, at the source.</p>
+<div style="border-top: 1px solid var(--edge)">
+<sc-for list="{{readings}}" as="r" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line)"><div class="px" style="flex: 0 0 64px; font-size: 22px; line-height: 1.2">{{r.id}}</div><div style="flex: 1 1 340px; min-width: 0; overflow-wrap: anywhere"><a href="{{r.href}}">{{r.text}}</a><div style="font-size: 16px; color: var(--muted)">{{r.verdict}} &middot; {{r.date}}</div></div></div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{hasLeads}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 52px 0 0">
+<h2 style="margin: 0 0 10px; font-size: 30px; line-height: 1.15; font-weight: 700">Leads proposed</h2>
+<div style="border-top: 1px solid var(--edge)">
+<sc-for list="{{leads}}" as="l" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line)"><div class="px" style="flex: 0 0 64px; font-size: 22px; line-height: 1.2">{{l.id}}</div><div style="flex: 1 1 340px; min-width: 0; overflow-wrap: anywhere"><a href="{{l.href}}">{{l.title}}</a><div style="font-size: 16px; color: var(--muted)">{{l.date}}</div></div><sc-if value="{{l.chip}}"><span class="chip px {{l.chip.cls}}" style="margin: 2px"><sc-if value="{{l.chip.icon}}"><i class="i {{l.chip.icon}}" aria-hidden="true"></i></sc-if>{{l.chip.label}}</span></sc-if></div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{hasLetters}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 52px 0 0">
+<h2 style="margin: 0 0 4px; font-size: 30px; line-height: 1.15; font-weight: 700">Letters drafted</h2>
+<p style="margin: 0 0 12px; color: var(--muted)">Drafts only. A letter is read and sent by a maintainer.</p>
+<div style="border-top: 1px solid var(--edge)">
+<sc-for list="{{letters}}" as="w" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line)"><div class="px" style="flex: 0 0 64px; font-size: 22px; line-height: 1.2">{{w.id}}</div><div style="flex: 1 1 340px; min-width: 0; overflow-wrap: anywhere"><a href="{{w.href}}">A letter for {{w.to}}</a><div style="font-size: 16px; color: var(--muted)">{{w.date}}</div></div><sc-if value="{{w.chip}}"><span class="chip px {{w.chip.cls}}" style="margin: 2px"><sc-if value="{{w.chip.icon}}"><i class="i {{w.chip.icon}}" aria-hidden="true"></i></sc-if>{{w.chip.label}}</span></sc-if></div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{hasHolds}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 52px 0 0">
+<h2 style="margin: 0 0 10px; font-size: 30px; line-height: 1.15; font-weight: 700">Working on now</h2>
+<div style="border-top: 1px solid var(--edge)">
+<sc-for list="{{holds}}" as="h" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line)"><div style="flex: 1 1 340px; min-width: 0; overflow-wrap: anywhere"><a href="{{h.href}}">{{h.text}}</a></div><div style="font-size: 16px; color: var(--gold)">{{h.until}}</div></div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<p style="margin: 56px 0 0; max-width: 760px; font-size: 17px; color: var(--muted)">Find Lost Books offers no reward of any kind. This page is the credit: what was posted, and how far others have checked it. The name at the top is the one the sender chose; what kind of sender it is, the site says. <a href="HowItWorks.dc.html">How entries are checked</a></p>
+
+</main>
+
+<footer>
+<div class="wrap foot">
+<div>Find Lost Books is a volunteer project. No reward is offered. Credit goes to whoever&rsquo;s work is verified. Texts, data and drawings may be reused under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and the code under the MIT licence.</div>
+<div class="px"><a href="HowItWorks.dc.html">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks">History on GitHub</a><a href="mailto:antonio@findlostbooks.com">antonio@findlostbooks.com</a></div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

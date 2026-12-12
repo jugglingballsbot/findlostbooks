@@ -1,0 +1,2 @@
+.account-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:20px;margin-top:36px;padding:24px 0;border-block:1px solid var(--line)}
+@media(max-width:550px){.account-counts{grid-template-columns:1fr 1fr}}
