@@ -1,0 +1,13 @@
+{
+  "id": "D-44",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-03",
+  "searched_for": "The identity of the buyer Holmes in provenance records, and the words Nightlark, Meanderings and Hoolmes.",
+  "where": "SDBM name record for Holmes, https://sdbm.library.upenn.edu/names/30391 , its provenance results, https://sdbm.library.upenn.edu/catalog?f%5Bprovenance%5D%5B%5D=Holmes&search_field=all_fields&per_page=20 , and the MMM snapshot of SDBM data, https://zenodo.org/api/records/4019643",
+  "how": "The name record leaves the identity uncertain. Its 14 provenance results were looked through; they include the Berwick sale of 26 April 1843, lot 1146, two folios of heraldic drawings. The order of names in a provenance does not establish who bid. In the snapshot, targeted text searches yielded no exact Nightlark, Meanderings or Hoolmes. The only exact date labels found for February 1854 were 10 and 20. The snapshot covers manuscripts, so the absence of a printed book is unsurprising.",
+  "result": "not found so far",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

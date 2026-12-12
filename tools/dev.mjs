@@ -15,6 +15,7 @@
 // The reader may open pages on this machine here, which the real one never does.
 //
 //   --port <n>     another port than 4174
+//   --from <dir>   the record the bench starts from (default: data/). The tests name test/data, a fixed copy of the starting set.
 //   --demo <dir>   the working folder, which is emptied at the start. Left out, it is a folder of the
 //                  bench's own among the system's temporary files, one for each copy of the project.
 //                  It is not kept inside the project, because a folder that a cloud drive keeps in
@@ -43,6 +44,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const OWN_FOLDER = path.join(os.tmpdir(), 'findlostbooks-bench-' + crypto.createHash('sha256').update(ROOT).digest('hex').slice(0, 8));
 const DEMO = path.resolve(argv.includes('--demo') ? argv[argv.indexOf('--demo') + 1] : OWN_FOLDER), DATA = path.join(DEMO, 'data'), SITE_DIR = path.join(DEMO, 'site');
+// Where the bench copies its record from: data/, or another folder (the tests name their own fixed copy).
+const FROM = path.resolve(argv.includes('--from') ? argv[argv.indexOf('--from') + 1] : path.join(ROOT, 'data'));
 const PORT = Number(argv.includes('--port') ? argv[argv.indexOf('--port') + 1] : process.env.PORT || 4174);
 const GH = '/github/' + REPO;
 const SECRET = 'the test bench keeps no secrets';
@@ -79,7 +82,7 @@ function reset(open) {
   if (fs.existsSync(DEMO) && fs.readdirSync(DEMO).length && !fs.existsSync(path.join(DEMO, 'data', 'rules.json'))) { console.error('refusing to empty ' + DEMO + ': it was not made by the bench'); process.exit(1); }
   fs.rmSync(DEMO, { recursive: true, force: true });
   fs.mkdirSync(DEMO, { recursive: true });
-  fs.cpSync(path.join(ROOT, 'data'), DATA, { recursive: true });
+  fs.cpSync(FROM, DATA, { recursive: true });
   offset = 0; rounds = []; keys = new Map(); failNext = false; usedChecks = new Set();
   hub = fakeGithub({ repo: REPO, now });
   store = memoryStore(() => now().getTime());

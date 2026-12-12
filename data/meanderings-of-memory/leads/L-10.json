@@ -1,0 +1,31 @@
+{
+  "id": "L-10",
+  "book": "meanderings-of-memory",
+  "slug": "later-sales",
+  "title": "Unnamed volumes in later sales and bound collections",
+  "status": "open",
+  "why": "All three entries in Gancia’s catalogues describe an octavo in boards. An octavo could later be rebound, and an auction parcel could equally have contained a separate book. The surviving quotations require numbered pages up to 211 in the first volume, so a slim pamphlet can be set aside, and a host volume would need room for a substantial extra text.\nIn the 1891 Phillipps sale, lot 373 has 17 volumes of which about 12 are unnamed (an inference from the entry), and lot 129 joins a book of 1854 and anonymous verse to unspecified additions. None of the entries proves a shared binding or that Phillipps bought the 1854 book. No copy was identified.",
+  "start_at": "The third portion of the Phillipps sale, Sotheby, 7–8 December 1891, https://archive.org/details/thirdportionoffa00soth_0 : lots 129 and 373, then lots 376, 419 and 420, read in a copy with buyers and prices written in.",
+  "opened": "2026-12-12",
+  "related": [
+    "L-02"
+  ],
+  "tasks": [
+    {
+      "n": 1,
+      "title": "Read buyers and prices for Phillipps 1891 lots 129, 373, 376, 419 and 420",
+      "detail": "Needs an annotated copy of the sale of 7–8 December 1891; the Getty copy has no usable names.",
+      "state": "open"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-12-12",
+      "text": "Lead opened"
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Lots 129 and 373 of the 1891 Phillipps sale noted as worth checking in an annotated copy. No copy of the book identified."
+    }
+  ]
+}

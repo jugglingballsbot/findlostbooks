@@ -12,12 +12,13 @@ export const BOOK = 'meanderings-of-memory';
 export const CHECK_KEY = '1x00000000000000000000AA';
 
 /**
- * A copy of data/ in a new temporary folder, with the search open unless told otherwise.
+ * A copy of the tests' own record (test/data, the starting set as it was on 12 December 2026, so that the tests
+ * do not change as the real record in data/ grows) in a new temporary folder, with the search open unless told otherwise.
  * `desk` is the address of a front desk; with one, the rules also carry the key of the check (`checkKey`, or the test key).
  */
 export function tempData({ open = true, desk = '', paused = false, checkKey = null } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'findlostbooks-test-'));
-  fs.cpSync(path.join(ROOT, 'data'), dir, { recursive: true });
+  fs.cpSync(path.join(ROOT, 'test', 'data'), dir, { recursive: true });
   const file = path.join(dir, 'rules.json');
   const rules = JSON.parse(fs.readFileSync(file, 'utf8'));
   rules.open = open; rules.paused = paused; rules.desk_url = desk;

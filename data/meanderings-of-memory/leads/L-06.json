@@ -3,6 +3,35 @@
   "book": "meanderings-of-memory",
   "slug": "nightlark",
   "title": "Who was Nightlark?",
-  "status": "proposed",
-  "why": "A pseudonym. Dictionaries of anonymous and pseudonymous literature, and reviews printed in 1852, may name the author."
+  "status": "open",
+  "why": "A pseudonym. Dictionaries of anonymous and pseudonymous literature, and reviews printed in 1852, may name the author.",
+  "opened": "2026-12-12",
+  "events": [
+    {
+      "date": "2026-12-12",
+      "text": "73 files of earlier verse were searched for the surviving quotations; no shared run of words corroborates a source."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "The six-word echo of Doctor Syntax at I.32 was tested against controls; a direct borrowing cannot be established."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Derbyshire guides give support to reading Taddington as the Peak village; the quotations still cannot be mapped onto a route."
+    }
+  ],
+  "tasks": [
+    {
+      "n": 1,
+      "title": "Inspect the volumes behind the 1819 Google Books Ngram hits for the Doctor Syntax couplet",
+      "detail": "Two five-word sequences first register in 1819. Check the individual volumes; a frequency series dates nothing.",
+      "state": "open"
+    },
+    {
+      "n": 2,
+      "title": "Look for an independent quotation tying I.15 or I.35 to the Wye, Chatsworth or Topley Pike",
+      "detail": "Or to the Cavendish name; or one joining I.111 to a named valley or pass.",
+      "state": "open"
+    }
+  ]
 }

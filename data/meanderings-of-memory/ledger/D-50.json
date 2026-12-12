@@ -1,0 +1,13 @@
+{
+  "id": "D-50",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-06",
+  "searched_for": "Runs of words shared between the surviving quotations and William Gifford's writings, tested as an alternative to Combe.",
+  "where": "Five text files including Gifford's translation of Juvenal and his own satires, with four page scans of the 1802 translation, among them https://archive.org/details/satiresofdecimus00juve/page/n332/mode/1up",
+  "how": "The same exact-match comparison was run against the five files. It produced no exact run longer than three words. Three rhyme comparisons with the 1802 Juvenal rest on inferred line endings in Nightlark, and the memo calls the case weak. The rarer-looking rhyme herd / preferred was then counted in the Laurel corpus: a pass allowing contracted spellings found 12 adjacent pairs, six in each order, six of them from the English Odyssey alone.",
+  "result": "not found so far",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "D-39",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-08",
+  "searched_for": "An online page image of Puttick & Simpson's catalogue of 21–22 January 1920 from the Bodleian's set.",
+  "where": "HathiTrust inventory of the Bodleian's digitised Puttick and Simpson catalogues, https://catalog.hathitrust.org/api/volumes/full/recordnumber/103368863.json ; Digital Bodleian, https://digital.bodleian.ox.ac.uk/search/?q=Puttick%20Simpson",
+  "how": "The inventory lists 72 Oxford items. Every dated entry ends by 1870. The one undated item was matched by its barcode, 602021999, to the volume for 2 November 1860 to 4 February 1861. The Digital Bodleian search returned four manuscripts mentioning the auctioneers; none was a sale catalogue. No accessible Oxford page image for the 1920 auction was found. The physical volume 2591 d.3 (1919–1923), barcode 602128054, was not inspected: the catalogue record has no list of individual sales, annotation statement or guarantee of completeness.",
+  "result": "not found so far",
+  "unread": "The bound volume 2591 d.3 (1919–1923), barcode 602128054, at the Bodleian.",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

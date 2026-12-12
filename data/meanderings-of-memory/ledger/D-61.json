@@ -1,0 +1,14 @@
+{
+  "id": "D-61",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-09",
+  "searched_for": "The title, the pseudonym Nightlark and tested sequences of words from the known verse.",
+  "where": "Biblioteca Nacional de España, Madrid, public catalogue service, https://catalogo.bne.es/view/sru/34BNE_INST?version=1.2&operation=explain",
+  "how": "Four sets of catalogue records were gathered: 1,480 English records from a keyword search for Usoz, 1,946 English records for Gayangos, 2,151 English records from yearly queries for 1851 to 1865, and 99 Usoz records dated 1852. After overlap this gives 5,089 distinct records. The search covered title, imprint, selected notes and related-title fields. No match identified the book.\nLimits: dates can include intervals, and a keyword match is broader than proven ownership. Only catalogue records were searched, not the books themselves.",
+  "result": "not found so far",
+  "unread": "The books themselves; the library’s digital images could not be opened.",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

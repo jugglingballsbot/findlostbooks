@@ -15,6 +15,18 @@
       "title": "List every OED quotation from the book",
       "detail": "Online search · with each word and date",
       "state": "open"
+    },
+    {
+      "n": 2,
+      "title": "Look for the original reading slip for “tribunalled”, if it is preserved",
+      "detail": "Compare its exact punctuation and any omitted text with the dictionary quotation.",
+      "state": "open"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-12-12",
+      "text": "Checked the dictionary scan under Inscriptionless: it reads 1852, I.71, where the machine text reads 1851. No evidence of an edition dated 1851."
     }
   ]
 }

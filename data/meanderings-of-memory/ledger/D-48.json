@@ -1,0 +1,14 @@
+{
+  "id": "D-48",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-06",
+  "searched_for": "Another copy or printing of the text inside other books: word sequences from the known fragments, the pseudonym, the epigraph and ownership clues.",
+  "where": "British Library digitised books, OCR text, files 11 to 27 of the 1500–1899 set, with years running from 1840 to 1869: https://huggingface.co/datasets/TheBritishLibrary/blbooks/tree/b085f99d2dd2b6f7c5bc48186f70a790508c3afb/1500_1899",
+  "how": "A machine search of 3,904,968 page rows from 11,915 distinct records. The 57 transcriptions held by the project gave 261 distinct normalised strings, usually four words, plus 53 extra search strings including the pseudonym, the epigraph and ownership clues. Punctuation and spaces were removed before matching, which lets matches run across word boundaries and produces false positives such as 'midnight lark'. There were 286 matching rows, 166 of them containing at least one fragment string. None securely identifies another copy. Coverage of the years at either end is partial. OCR omissions, non-ASCII letters, disordered columns, missing inserts and broken page runs remain limitations.",
+  "result": "not found so far",
+  "unread": "Text lost to faulty OCR, disordered columns, missing inserts and broken page runs.",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

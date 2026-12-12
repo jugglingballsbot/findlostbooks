@@ -1,0 +1,14 @@
+{
+  "id": "D-06",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-01",
+  "searched_for": "The title Meanderings of Memory and the name Nightlark in archive catalogue descriptions, including those naming Edward Peacock.",
+  "where": "The National Archives, Discovery catalogue. Exact-phrase searches: https://discovery.nationalarchives.gov.uk/API/search/v1/records?sps.searchQuery=%22Meanderings%20of%20Memory%22&sps.resultsPageSize=150 and https://discovery.nationalarchives.gov.uk/API/search/v1/records?sps.searchQuery=%22Nightlark%22&sps.resultsPageSize=150",
+  "how": "Exact-phrase searches for the title and for the pseudonym each returned zero records. An exact-name search for Edward Peacock returned 199 catalogue records, including namesakes. In that set, and in the 60 numbered records of section A of Add.MS8203 in the Munby papers at Cambridge, the title and the pseudonym were absent from the title and description fields tested. Only catalogue descriptions were searched. No manuscript was read, and none is ruled out by this.",
+  "result": "not found so far",
+  "unread": "The manuscripts themselves; only catalogue titles and descriptions were searched.",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

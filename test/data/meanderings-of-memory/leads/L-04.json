@@ -1,0 +1,20 @@
+{
+  "id": "L-04",
+  "book": "meanderings-of-memory",
+  "slug": "oed-quotations",
+  "title": "The OED quotations",
+  "status": "open",
+  "why": "More than fifty quotations survive in the dictionary. Together they are the only text of the book we have: its words, its subjects, perhaps its page numbers.",
+  "opened": "2026-12",
+  "related": [
+    "L-01"
+  ],
+  "tasks": [
+    {
+      "n": 1,
+      "title": "List every OED quotation from the book",
+      "detail": "Online search · with each word and date",
+      "state": "open"
+    }
+  ]
+}

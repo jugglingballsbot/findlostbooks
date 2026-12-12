@@ -1,0 +1,13 @@
+{
+  "id": "D-55",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-06",
+  "searched_for": "The text of Meanderings of Memory printed or bound inside another book: the known fragments, the name Nightlark and variants of the title.",
+  "where": "The full machine-read text of 305 Internet Archive scans (about 21,948,124 words): titles on memory and recollection from 1851–54, poetry collections from 1847–1900 and possible editions of the books in lot 343. The two exact matches are at https://archive.org/details/miscellaneouspoe01gree/page/n274/mode/1up and https://archive.org/details/inbothhemispheres00noltrich/page/n426/mode/1up",
+  "how": "All 314 letter sequences from the project's index of fragments were tested, with further variants of the name and title. Punctuation, spacing and digits were stripped before matching. Two exact matches were checked on the page and are false: Greer, Miscellaneous Poems, p. 275, where the words cross a verse boundary, and Nolte, Fifty Years in Both Hemispheres (1854), p. 405, a prose anecdote where the overlap stops before the distinctive words. A second pass tested 231 longer sequences with one letter of tolerance, and the name, title, motto and provenance with up to two changes. The 38 candidate passages were reviewed; none supplies a distinctive continuation. Of 36 loose matches for the name, 29 run through night dark or a longer form. Machine-read text can omit covers, endpapers, handwriting, folded leaves and unrecognised type, so it cannot show that an unindexed text is absent.",
+  "result": "not found so far",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

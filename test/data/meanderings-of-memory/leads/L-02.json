@@ -1,0 +1,19 @@
+{
+  "id": "L-02",
+  "book": "meanderings-of-memory",
+  "slug": "sotheby-sale-1854",
+  "title": "The 1854 Sotheby sale",
+  "status": "closed",
+  "why": "The auction catalogue of a London sale in February 1854: “the valuable library of a distinguished ambassador and literary character”.",
+  "opened": "2026-12",
+  "note": "led to L-03",
+  "related": [
+    "L-03"
+  ],
+  "events": [
+    {
+      "date": "2026-12-10",
+      "text": "Catalogue transcribed"
+    }
+  ]
+}

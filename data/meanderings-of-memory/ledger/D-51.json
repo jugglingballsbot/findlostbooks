@@ -1,0 +1,14 @@
+{
+  "id": "D-51",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-06",
+  "searched_for": "Runs of four or more words shared between the surviving quotations from Meanderings of Memory and earlier English verse, other than Combe's tours.",
+  "where": "73 comparison files: 47 Project Gutenberg files and 26 Internet Archive texts, 7,088,026 normalised tokens, including Byron, Moore, Hood, Wordsworth, Rogers, Crabbe, Peter Pindar, Hemans, Sotheby, Reade, Vertue and others.",
+  "how": "57 readings in 42 groups, including duplicate witnesses, were searched for every uninterrupted sequence of three or more words, for selected unusual words, and for ordered pairs of content words within eleven token positions. Case and accents were folded, apostrophes stripped and hyphens treated as boundaries. No sequence of four or more words from I.32 matched. The only four-word sequence across the full set was “his head but with”, in Hood's Whims and Oddities, where punctuation divides the phrase and the context differs. The rhyme cause / laws was found 92 times and laws / cause 57 times, in 26 files. The files include later editions, apparatus, prose, duplicate passages and OCR, and the counts do not date each match.",
+  "result": "not found so far",
+  "unread": "The rhyme screen can miss OCR errors, changed spelling and irregularly wrapped verse.",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

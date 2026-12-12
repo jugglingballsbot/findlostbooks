@@ -1,0 +1,14 @@
+{
+  "id": "D-52",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-06",
+  "searched_for": "Any other verse containing the six words “as he lays down the laws”, or the shorter “lays down the laws”, apart from Doctor Syntax.",
+  "where": "The Laurel corpus of English verse, version v1.03 as downloaded: https://github.com/laurel-corpus/laurel-corpus . 505 TEI files, 24,551 poem divisions, 1,531,599 verse lines.",
+  "how": "A script lower-cased the words, ignored punctuation and checked phrases across line breaks within each poem. No line sequence returned the six-word string or even “lays down the laws”. The singular “lays down the law” occurred once. Consecutive lines ended in cause / laws 89 times and in laws / cause 93 times. The collection is of mixed date and does not contain Combe. The memo states that no further independent instance of the whole six-word string before 1852 was verified in its search.",
+  "result": "not found so far",
+  "unread": "Exact-phrase queries to Google Books search were rate-limited.",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

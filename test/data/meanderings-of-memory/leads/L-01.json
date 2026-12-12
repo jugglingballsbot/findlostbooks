@@ -1,0 +1,57 @@
+{
+  "id": "L-01",
+  "book": "meanderings-of-memory",
+  "slug": "peacock-papers",
+  "title": "Edward Peacock’s papers and library",
+  "status": "waiting",
+  "why": "Peacock sent the OED its quotations, so he owned or borrowed a copy. His papers, his library or his estate sale may say where it went.",
+  "about": "Edward Peacock sent the Oxford English Dictionary more than fifty quotations from Meanderings of Memory, so he must have owned or borrowed a copy. His diaries, his commonplace books, his letters, or the sale of his library after his death may say what the book was and where it went.",
+  "opened": "2026-12",
+  "known": [
+    "F-02"
+  ],
+  "searched_note": "The archive is not catalogued item by item, so there is no finding list to work from.",
+  "tasks": [
+    {
+      "n": 1,
+      "title": "Read the catalogues of Peacock’s estate sales",
+      "detail": "Reading · the museum will check them, and may send scans",
+      "state": "waiting"
+    },
+    {
+      "n": 2,
+      "title": "Find out what survives of his correspondence after 1852",
+      "detail": "Online search · library and archive catalogues",
+      "state": "open"
+    },
+    {
+      "n": 3,
+      "title": "Draft a letter to the John Rylands Library",
+      "detail": "Letter · now its own lead, L-05",
+      "state": "open",
+      "kind": "letter"
+    }
+  ],
+  "aside": {
+    "title": "The person",
+    "text": "Edward Peacock, 1831–1915, of Bottesford Manor, Lincolnshire. A volunteer reader for the Oxford English Dictionary."
+  },
+  "related": [
+    "L-05",
+    "L-04"
+  ],
+  "events": [
+    {
+      "date": "2026-12",
+      "text": "Lead opened"
+    },
+    {
+      "date": "2026-12",
+      "text": "Lead L-05 split off"
+    },
+    {
+      "date": "2026-12",
+      "text": "Museum reply summarised"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "D-53",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-06",
+  "searched_for": "A tour or route onto which the quotations cited as I.15, 35, 65, 79, 111 and 128 can be mapped, and any shared run of four or more words in guidebooks and travel books.",
+  "where": "33 OCR text files of Derbyshire guides, angling books and Swiss and Alpine travel books, including repeated editions and imperfectly dated catalogue records; page images of Evelyn and Juvenal were spot-checked outside that sample.",
+  "how": "Every reading of the quotations was compared separately with contiguous sequences of three to six lower-case alphabetic tokens, with line-end hyphens joined and diacritics removed. No sequence of four or more tokens matched. No continuous verse itinerary or alternative title emerged. The Derbyshire reading of Taddington gains support from guides that connect the village, the Wye and the Duke of Devonshire, but the sequence of pages cannot establish a route. OCR errors, variant spellings, missing text and punctuation can prevent matches. The sample was chosen to test specific clues and cannot measure rarity. One Swiss handbook file labelled 1846 was discarded as period evidence.",
+  "result": "not found so far",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

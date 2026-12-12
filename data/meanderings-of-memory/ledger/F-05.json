@@ -1,0 +1,14 @@
+{
+  "id": "F-05",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-01",
+  "title": "Two Peacock libraries acknowledged in 1858",
+  "claim": "The preface of an 1858 history of the Isle of Axholme thanks Edward Peacock, senior and junior, for access to their libraries. Read from OCR, not from the printed page. Neither an inventory nor a title appears in the passage. The wider file gave no identification of Nightlark.",
+  "quote": "Edward Peacock, Esq., both senior and junior, for access to their valuable libraries",
+  "source": "Read's History of the Isle of Axholme, edited by Thomas C. Fletcher, Epworth, Read & Co., 1858, preface p. vi; read in the British Library OCR transcription, record 003051193: https://huggingface.co/datasets/TheBritishLibrary/blbooks/blob/b085f99d2dd2b6f7c5bc48186f70a790508c3afb/1500_1899/train-00016-of-00061.parquet",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

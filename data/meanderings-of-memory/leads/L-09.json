@@ -1,0 +1,35 @@
+{
+  "id": "L-09",
+  "book": "meanderings-of-memory",
+  "slug": "gancia-madrid",
+  "title": "Gancia’s books in Madrid: Gayangos and Usoz",
+  "status": "open",
+  "why": "Gancia’s first catalogue of 1854, p. 10, describes an octavo in boards priced at 4s. The same list, p. 2, offers Alonso de Barros, Perla de los Proverbios morales, Zaragoza, 1656, bound by Capé. The Madrid library records a copy of that edition, R/13261, with the red stamp of Pascual de Gayangos, a Capé signature, gilt edges and Gancia’s blind stamp on the rear endpapers. The Madrid record calls the leather brown tafilete and the bookseller’s list says calf; that difference needs a physical comparison. So Gancia handled a book that is now in Madrid.\nThis is a reason to look, no more. No holding of Nightlark has been established in Madrid. There is no proof that the buyer at Gancia’s 1856 auction represented Gayangos or also acquired Nightlark.",
+  "start_at": "The public catalogue of the Biblioteca Nacional de España, Madrid, https://catalogo.bne.es/view/sru/34BNE_INST?version=1.2&operation=explain : records with the Gayangos or Usoz stamps and those that mention a Gancia blind stamp. Then the composite volume at shelfmark 1/60647, which holds a Gancia sale catalogue.",
+  "opened": "2026-12-12",
+  "related": [
+    "L-03"
+  ],
+  "tasks": [
+    {
+      "n": 1,
+      "title": "Read the Gancia sale catalogue bound at Madrid 1/60647(3)",
+      "detail": "Title page, p. 29 and any facing or inserted leaf, both margins at lot 395; compare with R/13261.",
+      "state": "open"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-12-12",
+      "text": "Lead opened"
+    },
+    {
+      "date": "2026-12-12",
+      "text": "A book from Gancia’s 1854 list traced to a Madrid copy with Gayangos’s stamp and Gancia’s blind stamp. No link to Nightlark is proved."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Delepierre's Macaronéana (Paris, 1852) shows Gancia of Brighton paying for a very small edition and selling the remainder; a model, not proof, for Nightlark."
+    }
+  ]
+}

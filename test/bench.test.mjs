@@ -19,7 +19,7 @@ let bench, B, work;
 
 before(async () => {
   work = fs.mkdtempSync(path.join(os.tmpdir(), 'findlostbooks-bench-'));
-  bench = spawn(process.execPath, [path.join(ROOT, 'tools', 'dev.mjs'), '--port', '0', '--demo', path.join(work, 'demo')], { stdio: ['ignore', 'pipe', 'inherit'] });
+  bench = spawn(process.execPath, [path.join(ROOT, 'tools', 'dev.mjs'), '--port', '0', '--demo', path.join(work, 'demo'), '--from', path.join(ROOT, 'test', 'data')], { stdio: ['ignore', 'pipe', 'inherit'] });
   B = await new Promise((resolve, reject) => {
     let said = '';
     bench.stdout.on('data', (d) => { said += d; const m = /http:\/\/127\.0\.0\.1:\d+/.exec(said); if (m) resolve(m[0]); });
@@ -368,7 +368,7 @@ test('left to itself, the bench keeps its copy of the data with the temporary fi
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'findlostbooks-own-'));
   const inProject = () => fs.existsSync(path.join(ROOT, '.demo'));      // where it used to be kept
   const was = inProject();
-  const own = spawn(process.execPath, [path.join(ROOT, 'tools', 'dev.mjs'), '--port', '0'], { stdio: ['ignore', 'pipe', 'inherit'], env: { ...process.env, TMPDIR: tmp } });
+  const own = spawn(process.execPath, [path.join(ROOT, 'tools', 'dev.mjs'), '--port', '0', '--from', path.join(ROOT, 'test', 'data')], { stdio: ['ignore', 'pipe', 'inherit'], env: { ...process.env, TMPDIR: tmp } });
   try {
     const said = await new Promise((resolve, reject) => {
       let all = '';

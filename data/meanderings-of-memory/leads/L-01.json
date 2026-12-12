@@ -30,6 +30,24 @@
       "detail": "Letter · now its own lead, L-05",
       "state": "open",
       "kind": "letter"
+    },
+    {
+      "n": 4,
+      "title": "Ask the Society of Antiquaries to look in copy 109 f of Stonehouse for an inscription",
+      "detail": "A presentation or accession inscription, and whether the copy is interleaved.",
+      "state": "open"
+    },
+    {
+      "n": 5,
+      "title": "Ask Cambridge Special Collections to confirm Add.MS8203/48 and /19 and read their dates",
+      "detail": "Ask for dates, postal addresses and dockets, and whether letters or only envelopes survive.",
+      "state": "open"
+    },
+    {
+      "n": 6,
+      "title": "Read the original catalogue of the Bottesford Manor sale, 1 June 1892, at the V&A",
+      "detail": "Title page, section headings and any lots of books or papers, including pages after lot 217.",
+      "state": "open"
     }
   ],
   "aside": {
@@ -38,7 +56,8 @@
   },
   "related": [
     "L-05",
-    "L-04"
+    "L-04",
+    "L-08"
   ],
   "events": [
     {
@@ -52,6 +71,22 @@
     {
       "date": "2026-12",
       "text": "Museum reply summarised"
+    },
+    {
+      "date": "2026-12-12",
+      "text": "The Society of Antiquaries' Proceedings, 2nd series, vol. I, p. 6, name Edward Peacock as donor in 1859 of Stonehouse's 1839 history of Axholme."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Searched catalogue descriptions of British Library Egerton MSS 2839–2848 for Peacock: no indexed Edward Peacock letter to Madden. Leaves not examined."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Noted a separate holding of Edward Peacock's antiquarian and dialect notes at North East Lincolnshire Archives, Grimsby (579). No item list; not yet seen."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "The original catalogue of the Bottesford Manor sale of 1 June 1892 is recorded as on file at the V&A; its pages have not been seen."
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "id": "D-24",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-08",
+  "searched_for": "The title Meanderings of Memory, a resale of the Byron, Shelley and Webster volumes of lot 343 together, and the project’s set of known fragments of the book.",
+  "where": "Machine-read text of 62 scanned booksellers’ catalogues on the Internet Archive, 1915 to 1926 and later: chiefly Bernard Quaritch catalogues 356 to 374 (both parts of 373) and later ones to 405, with gaps; also Francis Edwards, Man and Civilization, 1923.",
+  "how": "62 text files were searched: 21 dated 1915–1919, 36 dated 1920–1926 and five later. Files are counted separately from physical copies; scans, supplements and repeated advertisements overlap. A second pass tested the project’s 347 normalised fragment strings, names and other search terms. It gave 41 raw matches, all rejected on reading: for example a joined-up word across two entries, and Edward Peacock named only as editor of the army lists of 1642 in Quaritch 366. Two apparent resales of other lots from the sale (Hissey, Howitt) could not be tied to the copies sold. The search relies on machine-read text and cannot exclude omitted or misread titles.",
+  "result": "not found so far",
+  "unread": "Catalogues missing from the run to no. 405; titles misread by the machine.",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

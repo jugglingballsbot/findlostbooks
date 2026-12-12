@@ -1,0 +1,14 @@
+{
+  "id": "D-38",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-08",
+  "searched_for": "Another digitised copy of Puttick & Simpson's book catalogue of 21–22 January 1920.",
+  "where": "Internet Archive: Puttick records tagged 1920, and Puttick records in the Getty and Frick collections. The one copy found is https://archive.org/details/b31640941",
+  "how": "Six Puttick records tagged 1920 carried the same placeholder date of 1 January. Their machine-read text identifies different sales: only one covers 21–22 January, and the others are 4 March, 18 June, 21 June, 24 June and 1 October. A search restricted to the Getty or Frick collections returned ten Puttick-related records, none dated 1920. This covers indexed scans only. Dutch holdings were not established: the RKD library guide says 1904–1972 is only partially catalogued, and live queries did not yield readable results.",
+  "result": "not found so far",
+  "unread": "Dutch (RKD) holdings, only partially catalogued for 1904–1972.",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

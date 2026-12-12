@@ -49,7 +49,7 @@ test('the preview: every page and feed is built, says it is a preview, and every
   const out = build(tempData({ open: false }));
   const r = checkSite(out);
   assert.deepEqual(r.problems, []);
-  const data = loadData(path.join(ROOT, 'data'));
+  const data = loadData(path.join(ROOT, 'test', 'data'));
   const book = data.books[BOOK];
   const home = read(out, 'index.html');
   assert.ok(home.includes('href="/' + BOOK + '/ledger/F-01/"'), 'lot 673 always points to its own entry');

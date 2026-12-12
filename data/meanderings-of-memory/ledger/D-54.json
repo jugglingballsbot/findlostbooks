@@ -1,0 +1,14 @@
+{
+  "id": "D-54",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-06",
+  "searched_for": "The title Meanderings of Memory and the name Nightlark in two large library catalogue snapshots.",
+  "where": "HathiTrust catalogue snapshot of 1 May 2024, 18,407,812 records, https://huggingface.co/datasets/storytracer/hathi_full_20240501 ; Harvard institutional metadata, 983,004 records, https://huggingface.co/datasets/institutional/institutional-books-hl-metadata",
+  "how": "Titles, authors and the available descriptive fields were searched in both sets, which overlap. No direct bibliographical match emerged. The single HathiTrust match was triggered by part of the words midnight lark in an unrelated play. Records of Puttick catalogues in the same data gave no explicit match to the sale date of January 1920. Two New York volumes, Memory and Leaflets of Memory, returned only descriptive pages in the available Google Books view and were not read.",
+  "result": "not found so far",
+  "unread": "The text of two New York volumes, Memory and Leaflets of Memory.",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

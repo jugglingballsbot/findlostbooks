@@ -1,0 +1,14 @@
+{
+  "id": "D-47",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-04",
+  "searched_for": "The text of the book hidden inside other scanned books: title variants, the pseudonym, the motto and short groups of words from the known quotations.",
+  "where": "Internet Archive: catalogue records, downloaded machine-read texts and the public full-text search",
+  "how": "9,893 distinct catalogue records were checked as metadata. 280 machine-read files were downloaded and compared with title variants, the pseudonym, the motto and short word groups from 57 overlapping readings. Fifty-seven phrase queries were then run in the full-text search and each paged to its end: 1,592 results across 573 items. After setting aside obvious dictionaries by title and file name, only one item had hits for more than one query: an untitled 1989 dictionary volume, restricted, whose snippets follow dictionary order. A 1958 travel book on Italy uses the same title for its last chapter and is no evidence for the 1852 book.\nThe test is meant to find a long concealed text. It can miss single quotations, poor machine-read text, restricted images and books split across records.",
+  "result": "not found so far",
+  "unread": "All leaves of the restricted 1989 dictionary volume.",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

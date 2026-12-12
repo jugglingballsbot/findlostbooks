@@ -1,0 +1,14 @@
+{
+  "id": "D-49",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-06",
+  "searched_for": "A second passage, besides the six words at I.32, that the surviving quotations from Meanderings of Memory share with William Combe's Doctor Syntax and related works.",
+  "where": "26 OCR text files of Combe's tours and related titles, 1,424,319 tokens, including duplicate editions, apparatus, imitations and related titles (not 26 independent works by Combe). The third edition of 1820 was checked by selected page images.",
+  "how": "57 readings of the surviving quotations (overlapping excerpts, slips and a partial digital witness) were compared with each file for exact runs of words, after folding case and accents, normalising apostrophes and removing punctuation. No text was supplied across ellipses. Five searchable files reproduce the same six-word passage. The other 56 readings have maxima of three words (8), two words (38) or fewer (10). Near matches and shared line endings were inspected in context and did not hold: a putative fourth word in “the long procession” failed inspection. No second independent passage identifies Combe as a source.",
+  "result": "not found so far",
+  "unread": "The 1820 third edition has unusable OCR; only selected page images were read.",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

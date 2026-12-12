@@ -1,0 +1,14 @@
+{
+  "id": "D-23",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-08",
+  "searched_for": "A Peacock ownership mark or a 1920 lot number on surviving copies of books listed in the Puttick & Simpson sale of January 1920 (lots 341, 343, 346, 376), and any copy of Meanderings of Memory.",
+  "where": "Digitised copies on the Internet Archive: four scans of Rogers, History of Agriculture and Prices; a Cornell copy of Webster, https://archive.org/details/cu31924076328040/page/n1/mode/1up ; Michigan copies of Lincolnshire Notes and Queries, vols I to IV; the Oxford copy of Stonehouse, Isle of Axholme, 1839, https://archive.org/details/historyandtopog00stongoog/page/n2/mode/1up . The sale catalogue is the Wellcome Collection scan, https://wellcomecollection.org/works/j2nvvcc8",
+  "how": "Opening leaves were sampled, not every leaf. Rogers: 23 digital records returned, four scans sampled; one carries a New York State College of Agriculture label; no Peacock mark or lot number seen. Webster: the Cornell label records a gift of 1869. Lincolnshire Notes and Queries: vols I and II record a present of 1893 to another owner; the other two flyleaves carry a shelfmark. Stonehouse: the Oxford copy has the Bodleian stamp and the sampled leaves do not show the manuscript additions the sale describes; blank leaves may be left out of scans. For lot 343, searches combined author, year, gilt half calf, publisher and Peacock’s name, Bottesford or Kirton. The full-text log holds 836 returned rows, capped at the first 100 hits per query.",
+  "result": "not found so far",
+  "unread": "Most leaves of each scan; any copy that is not digitised.",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

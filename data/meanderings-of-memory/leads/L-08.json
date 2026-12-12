@@ -1,0 +1,94 @@
+{
+  "id": "L-08",
+  "book": "meanderings-of-memory",
+  "slug": "peacock-sale-1920",
+  "title": "The 1920 sale of Peacock’s remaining library",
+  "status": "open",
+  "why": "A Puttick & Simpson sale in London on 21 and 22 January 1920 included the remaining portion of the late Edward Peacock’s library. Lot 343 is seven volumes, and the catalogue does not name them all. Who consigned the lot, who bought it and what the unnamed volumes were is not known. Nothing yet places the book in it.",
+  "start_at": "The auctioneer’s own interleaved set of sale catalogues at the British Library, and any other copy of the catalogue with buyers and prices written in.",
+  "opened": "2026-12-12",
+  "note": "part of L-01",
+  "related": [
+    "L-01"
+  ],
+  "tasks": [
+    {
+      "n": 1,
+      "title": "Ask the British Library if its Puttick & Simpson set covers the sale of 21–22 January 1920",
+      "detail": "For lot 343, p. 21: any vendor mark, buyer, price or further titles. Get a quote before ordering images.",
+      "state": "open"
+    },
+    {
+      "n": 2,
+      "title": "Look for Byron and Shelley volumes of 1847 in gilt half calf with portraits",
+      "detail": "Check flyleaves and the last printed gathering for a Peacock mark; include copies titled Works.",
+      "state": "open"
+    },
+    {
+      "n": 3,
+      "title": "Compare the vendor marks against lots 343, 369 and 376 in a marked copy of the 1920 sale",
+      "detail": "Also test both sides of 327/328 and 402/403. A shared mark would not identify the unnamed books.",
+      "state": "open"
+    },
+    {
+      "n": 4,
+      "title": "Ask Bernard Quaritch’s archive for a marked catalogue of the 22 January 1920 sale",
+      "detail": "Locate it by lots 380 and 446, which Quaritch bought. Ask for p. 21 with margins, from lot 341 to below 343.",
+      "state": "open"
+    },
+    {
+      "n": 5,
+      "title": "Check the Heffers business records in Cambridgeshire Archives for January 1920",
+      "detail": "Look for purchases of second-hand books, a Puttick account and commission slips; deposit R100/070 and main records.",
+      "state": "open"
+    },
+    {
+      "n": 6,
+      "title": "Ask the Bodleian to check 2591 d.3 (1919–1923) for the sale of 21–22 January 1920",
+      "detail": "Page 21, lot 343, both margins and any interleaf; check lot 341 for Heffer first.",
+      "state": "open"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-12-12",
+      "text": "Lead opened"
+    },
+    {
+      "date": "2026-12-12",
+      "text": "A 1920 Puttick & Simpson catalogue naming Peacock’s remaining library was read in full. Lot 343, seven volumes, omits some titles."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "A slip in the Wellcome copy of the 1920 catalogue records lot 421 at £3 12s 6d; the buyer's name appears to read H. Stow, a provisional reading."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Lot 343 of the January 1920 sale, seven volumes, still has no identified buyer; one mixed lot of that sale was traced to 43 Wellcome accession numbers."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Lot 369 of the 1920 sale (Folk-Lore, I–XXIII, 1890–1912) ends in the month the Society announced Peacock's resignation. Ownership is not shown."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "A 1999 survey lists sale catalogues in the Peacock Family Archive, box 17, North Lincolnshire Museum; not confirmed to include the January 1920 sale."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Notes and Queries, 27 November 1909, p. 433: the editor identifies the signatures Edward Peacock and K. P. D. E. in that journal's second volume as one person."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "A reply signed K. P. D. E. in Notes and Queries, 29 June 1907, p. 512, cites Dyce's Webster with the date 1857, the date in lot 343. It does not show ownership."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "The Bodleian holds a bound volume of Puttick & Simpson book catalogues for 1919–1923 (2591 d.3, barcode 602128054); its contents are unverified."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "A purchase slip numbered 343 in the Wellcome files belongs to a sale of drawings on 5 December 1919, not to the book lot of 22 January 1920."
+    }
+  ]
+}

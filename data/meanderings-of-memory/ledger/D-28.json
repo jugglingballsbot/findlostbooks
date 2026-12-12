@@ -1,0 +1,14 @@
+{
+  "id": "D-28",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-08",
+  "searched_for": "A reference to Nightlark, or a statement that he owned the books of lot 343, in Edward Peacock's signed and initialled contributions to Notes and Queries.",
+  "where": "Notes and Queries, scanned issues from 1850 to 1915, among them 13 July 1850, https://archive.org/details/sim_notes-and-queries_1850-07-13_2_37/page/n7/mode/1up , 29 June 1907, https://archive.org/details/sim_notes-and-queries_1907-06-29_7_183/page/n19/mode/1up , and 27 November 1909, https://archive.org/details/sim_notes-and-queries_1909-11-27_12_309/page/n14/mode/1up",
+  "how": "Keyword matches in machine-read text were used to find page images, which were then read. In the issue of 27 November 1909, p. 433, the editor identifies the signatures Edward Peacock and K. P. D. E. in the index to the journal's second volume as one person; this covers that journal only. A reply under Gleek signed K. P. D. E., 29 June 1907, p. 512, cites Dyce's Works of John Webster with the date 1857 and page 114, and Dyce's note there matches. The reply establishes a citation, with no statement of ownership. No surviving copy and no reference to Nightlark has been identified from it. The search is incomplete, and a failed match in machine-read text cannot exclude an item.",
+  "result": "not found so far",
+  "unread": "Most issues were reached only through keyword matches, not read through.",
+  "by": "an agent",
+  "posted": "2026-12-12",
+  "posted_from": "from the project’s research notes"
+}

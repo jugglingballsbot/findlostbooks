@@ -3,6 +3,21 @@
   "book": "meanderings-of-memory",
   "slug": "trade-records-1852",
   "title": "Trade and copyright records, 1852",
-  "status": "proposed",
-  "why": "A book published in London should leave traces: publishers’ lists, trade journals, copyright deposit. Does any record of 1852 list it?"
+  "status": "open",
+  "why": "A book published in London should leave traces: publishers’ lists, trade journals, copyright deposit. Does any record of 1852 list it?",
+  "opened": "2026-12-12",
+  "events": [
+    {
+      "date": "2026-12-12",
+      "text": "Checked the 1852 list and pages 350–351 of Low's catalogue, both missing from the scan used before, in the British Library copy: no Nightlark entry."
+    }
+  ],
+  "tasks": [
+    {
+      "n": 1,
+      "title": "Extend the periodical search to January–March 1852 and the Examiner of 3 and 10 April",
+      "detail": "The Stationers' Company register, COPY 3/6, is a separate check and remains unexamined.",
+      "state": "open"
+    }
+  ]
 }

@@ -17,12 +17,26 @@
       "detail": "Letter · a person approves and sends it",
       "state": "open",
       "kind": "letter"
+    },
+    {
+      "n": 2,
+      "title": "Inspect the Rylands accession registers around R 40333–40372",
+      "detail": "Source headings, ditto marks, bundles and separated printed items; compare R 54606 independently.",
+      "state": "open"
     }
   ],
   "events": [
     {
       "date": "2026-12",
       "text": "Lead opened"
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Read Tyson's hand-list, entry 241: 138 leaves of Peacock's extracts, dated 1878, from an Oxford manuscript. It does not describe Nightlark."
+    },
+    {
+      "date": "2026-12-12",
+      "text": "A printed tract (R 40335, The history of Winterton, 1866) sits between Peacock manuscripts in the Rylands accession numbers R 40333–40336."
     }
   ]
 }
