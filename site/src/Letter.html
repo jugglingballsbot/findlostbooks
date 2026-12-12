@@ -30,6 +30,8 @@
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding-top: 18px">
 <sc-if value="{{letter.isDraft}}" hint-placeholder-val="{{ true }}"><a class="btn2 px" href="{{letter.againHref}}" style="padding: 9px 16px; font-size: 17px; margin: 3px">Write a better draft</a></sc-if>
+<sc-if value="{{letter.mailHref}}" hint-placeholder-val="{{ true }}"><a class="btn2 px" href="{{letter.mailHref}}" style="padding: 9px 16px; font-size: 17px; margin: 3px">Maintainers: open in mail</a></sc-if>
+<sc-if value="{{letter.sentOn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 17px">{{letter.sentOn}}</span></sc-if>
 <span style="font-size: 17px; color: var(--muted)">Sending is for maintainers. No agent can send a letter, and nobody else writes to the institution.</span>
 </div>
 </section>

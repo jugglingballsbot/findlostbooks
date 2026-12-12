@@ -28,6 +28,12 @@
 //   --book <slug>    which book (not needed while there is only one)
 //   --data <folder>  another data folder than data/
 //
+//   node tools/maintain.mjs sent      W-03
+//         You have sent the letter from the project's address (its page has a button that opens it as a new
+//         message in your own mail program). It is marked Sent, with today's date.
+//   node tools/maintain.mjs withdraw  W-03
+//         The letter will not be sent. It stays on the Letters page, marked Withdrawn.
+//
 // (pause and resume are the word after "paused" in data/rules.json: in a hurry it can be changed on github.com too.)
 //
 // Each command changes one file in data/ and then checks that the whole record is still sound; if it is not,
@@ -52,7 +58,7 @@ const DATA = path.resolve(flag('data') || path.join(ROOT, 'data'));
 const as = flag('as'), bookName = flag('book'), note = flag('note'), reason = flag('reason'), readingNo = flag('reading');
 const nowText = flag('now');                       // for the tests: the day it is
 const [command, id] = args;
-const USAGE = 'usage: node tools/maintain.mjs checked|recheck|establish|strike|settle <entry> [--note …] [--reason …] [--reading n] [--as login]\n       node tools/maintain.mjs block|unblock <account> [--reason …] [--as login]\n       node tools/maintain.mjs pause|resume [--as login]';
+const USAGE = 'usage: node tools/maintain.mjs checked|recheck|establish|strike|settle <entry> [--note …] [--reason …] [--reading n] [--as login]\n       node tools/maintain.mjs sent|withdraw <letter> [--as login]\n       node tools/maintain.mjs block|unblock <account> [--reason …] [--as login]\n       node tools/maintain.mjs pause|resume [--as login]';
 
 const stop = (message, code = 1) => { console.error(message); process.exit(code); };
 const DAY = 86400000;
@@ -69,7 +75,7 @@ function sentence(value, name, least) {
 
 async function main() {
   const SWITCH = ['pause', 'resume'].includes(command);
-  if (!SWITCH && (!['checked', 'recheck', 'establish', 'strike', 'settle', 'block', 'unblock'].includes(command) || !id)) stop(USAGE, 2);
+  if (!SWITCH && (!['checked', 'recheck', 'establish', 'strike', 'settle', 'sent', 'withdraw', 'block', 'unblock'].includes(command) || !id)) stop(USAGE, 2);
   const now = nowText ? new Date(nowText) : new Date();
   if (Number.isNaN(now.getTime())) stop('--now is not a time.', 2);
   const today = dayOf(now);
@@ -82,6 +88,7 @@ async function main() {
   if (!data.maintainers.includes(who)) stop(whoIs(who) + ' is not a maintainer. The maintainers are listed in data/maintainers.json.');
   if (SWITCH) return posting(data, now);
   if (command === 'block' || command === 'unblock') return account(data, who, today, now);
+  if (command === 'sent' || command === 'withdraw') return letter(book, today, now);
   const entry = book.entries.find(e => e.id === id);
   if (!entry) stop('There is no entry ' + id + ' on the ledger of ' + book.slug + '.');
   const file = path.join(book.dir, 'ledger', entry.id + '.json');
@@ -156,6 +163,21 @@ function commit(writes, removes, now) {
   if (!wrong.length) return;
   for (const b of before) { if (b.text === null) { if (fs.existsSync(b.file)) fs.unlinkSync(b.file); } else fs.writeFileSync(b.file, b.text); }
   stop('Nothing was changed, because the record would no longer be sound:\n' + wrong.join('\n'));
+}
+
+/** A letter the maintainer has sent from the project's address, or one that will not be sent. */
+function letter(book, today, now) {
+  const w = book.letters.find(x => x.id === id);
+  if (!w) stop('There is no letter ' + id + ' among the letters of ' + book.slug + '.');
+  if (w.status === 'sent') stop(id + ' is already marked Sent' + (w.sent ? ', on ' + w.sent : '') + '.');
+  if (command === 'withdraw' && w.status === 'withdrawn') stop(id + ' is already withdrawn.');
+  const file = path.join(book.dir, 'letters', w.id + '.json');
+  const { $file, ...rest } = w;
+  const next = command === 'sent' ? { ...rest, status: 'sent', sent: today } : { ...rest, status: 'withdrawn' };
+  commit([{ file, json: next }], [], now);
+  console.log(command === 'sent' ? id + ', to ' + w.to + ', is now marked Sent, on ' + today + '. Its page no longer offers to open it in mail.' : id + ' is withdrawn. It stays on the Letters page, marked so.');
+  console.log('Changed: ' + shown(file));
+  console.log(NEXT);
 }
 
 /** Stop all posting for the moment, or let it start again. */

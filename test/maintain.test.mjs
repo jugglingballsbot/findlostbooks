@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { takeIn } from '../lib/sweep.mjs';
 import { loadData } from '../lib/store.mjs';
@@ -184,4 +185,34 @@ test('an account is stopped: nothing more is taken from it, its entries are stru
   assert.equal(viaKey(sample.lead()).result.ok, true);
   r = maintain(dir, 'unblock', key, '--now', DAY1);
   assert.equal(r.code, 1); assert.match(r.err, /is not stopped/);
+});
+
+test('a letter not yet sent opens in the maintainer’s own mail; once marked Sent it no longer does', () => {
+  const dir = tempData();
+  let r = maintain(dir, 'sent', 'W-09', '--now', DAY1);
+  assert.equal(r.code, 1); assert.match(r.err, /There is no letter W-09/);
+
+  const out = path.join(dir, '..', path.basename(dir) + '-site');
+  const build = () => spawnSync(process.execPath, [path.join(ROOT, 'site', 'sitegen', 'build_site.js'), out, '--data', dir, '--now', DAY1], { encoding: 'utf8' });
+  const page = () => fs.readFileSync(path.join(out, 'meanderings-of-memory', 'letters', 'W-01', 'index.html'), 'utf8');
+  assert.equal(build().status, 0);
+  const href = /href="(mailto:[^"]+)"/.exec(page());
+  assert.ok(href, 'the draft has a link that opens it in mail');
+  const mail = new URL(href[1].replace(/&amp;/g, '&'));
+  assert.equal(mail.pathname, '', 'no address is filled in: the record holds none');
+  const letter = loadData(dir).books['meanderings-of-memory'].letters.find(w => w.id === 'W-01');
+  assert.equal(mail.searchParams.get('body'), letter.body.replace(/\n/g, '\r\n'));
+  assert.ok(mail.searchParams.get('subject').startsWith(letter.subject));
+
+  r = maintain(dir, 'sent', 'W-01', '--now', DAY1);
+  assert.equal(r.code, 0, r.err); assert.match(r.out, /W-01, to John Rylands Library, Manchester, is now marked Sent, on 2026-12-11/);
+  const sent = loadData(dir).books['meanderings-of-memory'].letters.find(w => w.id === 'W-01');
+  assert.equal(sent.status, 'sent'); assert.equal(sent.sent, '2026-12-11'); assert.equal(sent.body, letter.body);
+  assert.deepEqual(validate(loadData(dir), { now: new Date(DAY1) }), []);
+  assert.equal(build().status, 0);
+  assert.ok(!page().includes('mailto:?'), 'a sent letter is not offered again');
+  assert.match(page(), /Sent on 11 December 2026/);
+
+  r = maintain(dir, 'sent', 'W-01', '--now', DAY1);
+  assert.equal(r.code, 1); assert.match(r.err, /already marked Sent/);
 });

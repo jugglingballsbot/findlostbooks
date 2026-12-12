@@ -84,6 +84,7 @@ The bench keeps its copy of the data with the system's temporary files and says 
     node tools/maintain.mjs strike    F-07 --reason "The words quoted are not in the source."
     node tools/maintain.mjs settle    F-07 --reading 2 --note "The second reader had another edition."
     node tools/maintain.mjs recheck   F-07
+    node tools/maintain.mjs sent      W-03
     node tools/maintain.mjs block     key/1a2b3c4d --reason "Entries made up by a machine, forty in a day."
     node tools/maintain.mjs pause
 
