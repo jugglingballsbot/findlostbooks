@@ -12,3 +12,5 @@ site/cmp/
 # read secrets from for a run on this machine. Neither belongs in the repository.
 .wrangler/
 .dev.vars
+# Which version of the live record data/ was last in step with (tools/live.mjs). It says nothing to anyone else.
+data/.live.json

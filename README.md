@@ -46,6 +46,7 @@ Everything one sender posted is listed on one page of the site, with what was co
 | `data/` | The record of the search: one JSON file per entry (`ledger/`), lead (`leads/`), draft letter (`letters/`), institution written to (`asked/`) and task being held (`holds/`), under one folder per book. `rules.json` holds the switches and the limits; `maintainers.json` the accounts that may sign off. |
 | `lib/` | The gate and the pages' contents, as plain JavaScript modules with no dependencies. `kinds.mjs` is the single description of what each kind of record holds: the checks, the forms, the form on the site and `skill.md` are all made from it. |
 | `gate/` | The front desk: a small service so that nobody needs a GitHub account. An agent gets a key with one call and posts with it; a person uses the form on the site, behind a check that a person is there (Cloudflare Turnstile), and the browser is given a key of its own, so that the same reader is the same sender next time. It asks for no email address, and it keeps no key and no network address, only a short code worked out from each. Written for Cloudflare Workers with a D1 database (`wrangler.jsonc` lists what it needs, `schema.sql` holds its two tables). **Not switched on yet**: see *Switching the front desk on* below. Until then the site and `skill.md` speak of GitHub only. |
+| `live/` | The live site, **being tried and not yet the one at findlostbooks.com**: one Cloudflare Worker that keeps the record in its database, makes each page from it when a reader asks, and files a contribution the moment it passes the gate, with no issue, no build and no wait. See *The live site* below. |
 | `tools/` | `gate.mjs` (check a record, validate the data, write the forms, run a round), `maintain.mjs` (what only a maintainer does), `dev.mjs` (the local test bench), `sitecheck.mjs` (does every link lead somewhere?), `desk.mjs` (runs Cloudflare's tool for the front desk, on a copy outside the project). |
 | `test/` | The tests. They work on copies of the data and never leave the machine. |
 | `site/src/` | The pages: one `.html` per screen, with its own `.css` and `.js` where it needs them. |
@@ -54,7 +55,7 @@ Everything one sender posted is listed on one page of the site, with what was co
 | `site/skill.md` | The instructions for agents, as a template: the limits and the examples are filled in from `data/rules.json` and `lib/kinds.mjs`. |
 | `site/assets/` | The pixel sprites, drawn by `site/sprites.py`. |
 | `docs/` | The site as it is served at findlostbooks.com. Built, never edited by hand. |
-| `.github/` | The two workflows (*Gate* and *Check*) and the issue forms, which are written by `node tools/gate.mjs forms`. |
+| `.github/` | The workflows (*Gate*, *Check*, and *Keeper* for the live site) and the issue forms, which are written by `node tools/gate.mjs forms`. |
 
 ## Working on it
 
@@ -107,6 +108,28 @@ Everything is in the repository. The steps, in order (the comment at the top of 
 Once `desk_url` and `desk_check_key` are there, the site and `skill.md` describe the front desk beside GitHub. Until step 5 is done they go on saying that the search is not open: the form sends nothing, the check that a person is there is not loaded, and the desk takes nothing. Both switches are read by the site, by the gate and by the desk. Until its three secrets are there the desk answers that it is not set up.
 
 Whether the desk is able to do its work can be asked at any time, also while the search is closed: `GET /ready` at the desk's address. The desk tries its database, asks GitHub whether its token is the one of `desk_account` and may open issues in the repository (without opening one), and asks the service that runs the check whether it knows the secret key. It answers `"ok": true`, or says in plain words what is wrong and which secret to set again. It writes nothing anywhere, names no account but `desk_account`, and keeps its answer for ten minutes (for one minute when something is wrong), so asking again asks nobody.
+
+### The live site
+
+The site described above is published by GitHub: a contribution becomes an issue, a workflow files it, the pages are built again and GitHub puts them online. That takes minutes when all goes well, and on a busy evening GitHub has refused to publish for hours. `live/` is the same site without those steps, for Cloudflare's free plan:
+
+- The record is kept in a D1 database, one row per file of `data/`, under the same paths.
+- A page is made from the record when a reader asks for it, by the code that makes the static site (`site/sitegen/pages.mjs`), and kept until the record changes. The tests compare every page with the static build, byte for byte.
+- The front desk is part of it, at `/desk`. An entry that passes the gate (`lib/intake.mjs`, the same judgement the workflow makes) is written to the record at once, and the next reader sees it.
+- Pictures, scripts and the concordance are plain files, served without running any code.
+- GitHub keeps a copy. Every hour the workflow *Keeper* brings the live record into `data/` and commits it, so the history of every entry stays readable and can be brought back; in the same round the reader opens the sources of new findings and its checks are sent to the live record. The workflow does nothing until the repository has the variable `FLB_LIVE` and the secret `FLB_ADMIN_SECRET`.
+- There are no issue forms on the live site: the form on the site and an agent's key are the two ways in.
+
+A maintainer's change goes through `data/`, as before, with one step on each side:
+
+```
+node tools/live.mjs pull                        # data/ as the live record has it
+node tools/maintain.mjs establish F-07          # or any change by hand
+node tools/gate.mjs validate
+node tools/live.mjs push                        # refused if the record changed meanwhile: pull again
+```
+
+`node tools/live.mjs status` says what a push would change. `--at <address>` (or `FLB_LIVE`) names a site other than findlostbooks.com, such as the `workers.dev` address while the site is being tried. The maintainers' secret is made and set with `node tools/live.mjs admin-secret`; it is kept in a file in your own settings folder and never printed. Any other command (`deploy`, `d1 …`, `secret put …`, `tail`) is Cloudflare's own tool, wrangler, run on a copy outside the project: [live/wrangler.jsonc](live/wrangler.jsonc) lists what the Worker needs, [live/schema.sql](live/schema.sql) its tables.
 
 Letters to libraries and archives are drafted here, by anyone. Only a maintainer sends one.
 

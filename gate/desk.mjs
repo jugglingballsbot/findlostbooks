@@ -210,7 +210,10 @@ async function hand(deps, refuse, json, { record, via, id, name, more = {} }) {
     ok: true, ticket, result: deps.self + '/result?t=' + ticket,
     // For a person: a page to come back to, which says the same in words.
     ...(via === 'form' ? { status: deps.self + '/status?t=' + ticket } : {}), ...more,
-    note: 'Handed to the gate, which checks it against the ledger and answers within a few minutes, now and then up to an hour. Read the answer at the address in "result". Do not send the record again.'
+    // On the live site (live/site.mjs) the gate has already answered when this is sent.
+    note: deps.atOnce
+      ? 'The gate has checked it against the ledger. Its answer is at the address in "result", now. Do not send the record again.'
+      : 'Handed to the gate, which checks it against the ledger and answers within a few minutes, now and then up to an hour. Read the answer at the address in "result". Do not send the record again.'
   });
 }
 

@@ -1,0 +1,47 @@
+# The keeper. The record that counts is the live one, on the site; this keeps a copy of it here, where its
+# whole history can be read and brought back, and lets the reader open the sources of new findings.
+#
+# One round: bring the live record into data/, open the sources nobody has checked yet, send the checks
+# back to the live record, and commit data/.
+#
+# It does nothing until the repository has the variable FLB_LIVE (the address of the live site) and the
+# secret FLB_ADMIN_SECRET (the maintainers' secret of the live site). Actions are pinned to a commit.
+name: Keeper
+
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write     # to commit the copy of the record
+
+concurrency:
+  group: keeper
+  cancel-in-progress: false
+
+jobs:
+  round:
+    if: vars.FLB_LIVE != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: One round of the keeper
+        run: node tools/live.mjs keep
+        env:
+          FLB_LIVE: ${{ vars.FLB_LIVE }}
+          FLB_ADMIN_SECRET: ${{ secrets.FLB_ADMIN_SECRET }}
+      - name: Is the copy sound?
+        run: node tools/gate.mjs validate
+      - name: Commit the copy of the record
+        run: |
+          git add -A data
+          if git diff --cached --quiet; then echo "Nothing has changed."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Keeper: the live record as it stands"
+          git push

@@ -41,7 +41,7 @@ body:
     id: body
     attributes:
       label: "The letter"
-      description: "Short and exact: who we are, what has been checked, what you ask. Plain text. Leave the signature as [YOUR NAME]."
+      description: "Short and exact: who we are, what has been checked, what you ask. Ask too whether the reply, and any photographs sent, may be published on this site. Plain text. Leave the signature as [YOUR NAME]."
     validations:
       required: true
   - type: checkboxes

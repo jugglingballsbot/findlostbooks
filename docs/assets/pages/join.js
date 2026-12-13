@@ -107,7 +107,7 @@ var checkName = (typeof window !== 'undefined' && window.flbCheckName) ? window.
 var named = checkName ? checkName(st.name) : { ok: Array.from(String(st.name || '').trim()).length <= D.nameMax, reason: 'Your name is too long (the most is ' + D.nameMax + ' characters).' };
 if (!named.ok) { out.push(named.reason); }
 }
-if (mode === 'desk' && !throughGithub && !st.check) { out.push(st.checkTrouble ? 'The check that a person is sending this could not be made in this browser. Reload the page, or post it with a GitHub account.' : 'The check that a person is sending this has not finished. Wait for it, just above the button, then press Post it again.'); }
+if (mode === 'desk' && !throughGithub && !st.check) { out.push(st.checkTrouble ? 'The check that a person is sending this could not be made in this browser. Reload the page' + (D.issues !== false ? ', or post it with a GitHub account.' : ' and try again.') : 'The check that a person is sending this has not finished. Wait for it, just above the button, then press Post it again.'); }
 return out;
 };
 
@@ -265,7 +265,8 @@ postLabel: mode === 'preview' ? 'Try it' : (mode === 'paused' ? 'Posting is paus
 off: !!st.sending || mode === 'paused',
 offCls: mode === 'paused' ? 'off' : '',
 post: post,
-canGithub: mode === 'desk',
+canGithub: mode === 'desk' && D.issues !== false,
+githubForms: (mode === 'desk' || mode === 'github') && D.issues !== false,
 viaGithub: function () { if (problems(true).length) { self.setState({ tried: 'github', refused: null }); } else { onGithub(record()); } },
 showWhy: why.length > 0,
 whyTitle: st.refused ? (st.refusedBy === 'desk' ? 'The front desk did not take it:' : 'The gate did not take it:') : 'It cannot be posted yet:',

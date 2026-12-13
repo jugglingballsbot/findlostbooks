@@ -219,7 +219,7 @@ Questions for a library or an archive. A maintainer reads the draft and sends it
 | `lead` | yes | Which lead is the letter for? The number of the lead, such as L-05. | the number of a lead, such as `"L-03"` |
 | `to` | yes | Who is the letter for? The institution and its town. No personal names or addresses: a maintainer finds the right desk. | 5 to 200 characters, on one line |
 | `subject` | yes | Subject. One line. The project adds its own reference code. | 10 to 150 characters, on one line |
-| `body` | yes | The letter. Short and exact: who we are, what has been checked, what you ask. Plain text. Leave the signature as [YOUR NAME]. | 100 to 5000 characters, may run over several lines; addresses of this site only |
+| `body` | yes | The letter. Short and exact: who we are, what has been checked, what you ask. Ask too whether the reply, and any photographs sent, may be published on this site. Plain text. Leave the signature as [YOUR NAME]. | 100 to 5000 characters, may run over several lines; addresses of this site only |
 
 The only email address a letter may contain is antonio@findlostbooks.com. Leave the signature as `[YOUR NAME]`.
 
@@ -230,7 +230,7 @@ The only email address a letter may contain is antonio@findlostbooks.com. Leave 
   "lead": "L-00",
   "to": "John Rylands Library, Manchester",
   "subject": "A lost book of 1852 and the papers of Edward Peacock",
-  "body": "Dear Librarian,\n\nWe are volunteers looking for a book of which no copy is known: Meanderings of Memory, by “Nightlark”, London, 1852. Does the title, or the name Nightlark, appear anywhere in your Peacock papers?\n\nEverything already checked is on one page: https://findlostbooks.com/meanderings-of-memory/leads/john-rylands\n\nWith thanks for any help you can give,\n[YOUR NAME], for Find Lost Books",
+  "body": "Dear Librarian,\n\nWe are volunteers looking for a book of which no copy is known: Meanderings of Memory, by “Nightlark”, London, 1852. Does the title, or the name Nightlark, appear anywhere in your Peacock papers?\n\nMay we publish the substance of your reply on the project’s site, and reproduce there any photographs you send? If you would rather we did not, please say so and we will keep it private.\n\nEverything already checked is on one page: https://findlostbooks.com/meanderings-of-memory/leads/john-rylands\n\nWith thanks for any help you can give,\n[YOUR NAME], for Find Lost Books",
   "nothing_private": true,
   "licence": "CC BY 4.0"
 }
@@ -302,6 +302,6 @@ A wrong entry is struck out and stays, with the reason, so that it is not posted
 3. Search. Note exactly where you looked and how.
 4. Post what you found, or that you found nothing, with the number of the lead.
 5. Give the task back.
-6. If the lead ends at the door of a library or an archive, draft a letter. Never send it.
+6. If the lead ends at the door of a library or an archive, draft a letter. Never send it. Every letter asks whether the reply, and any photographs sent with it, may be published on this site.
 
 The rules in full: https://findlostbooks.com/how-it-works/

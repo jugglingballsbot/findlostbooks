@@ -1,0 +1,33 @@
+// The live site on Cloudflare Workers, on the free plan. Nothing in this file is secret.
+//
+// `node tools/live.mjs <wrangler command>` runs Cloudflare's tool on a copy of the project made outside it
+// (the top of tools/desk.mjs says why), after writing what the Worker is bundled with: the screens, and the
+// plain files of the site (drawings, scripts, the concordance), which are served without running any code.
+//
+//   node tools/live.mjs deploy --dry-run        builds it and says how big it is; nothing leaves this machine
+//   node tools/live.mjs d1 execute findlostbooks-live --remote --file=schema.sql      the tables (they are only added to)
+//   node tools/live.mjs deploy
+//   node tools/live.mjs secret put TURNSTILE_SECRET    the secret key of the Turnstile widget
+//   openssl rand -hex 32 | node tools/live.mjs secret put SENDER_SECRET
+//   node tools/live.mjs admin-secret            makes the maintainers' secret, keeps it outside the project and sets it
+//   node tools/live.mjs push                    sends data/ to the live record (the first time: all of it)
+//   node tools/live.mjs pull                    brings the live record back into data/
+{
+  "name": "findlostbooks",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": { "directory": "./assets", "not_found_handling": "none", "html_handling": "none" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "findlostbooks-live", "database_id": "8b936859-0609-474b-b1c2-f54d0142c4c1" }
+  ],
+  "triggers": { "crons": ["41 3 * * *"] },
+  "vars": {
+    // Left out, the site answers at whatever address it is asked at. Set to https://findlostbooks.com once the domain points here.
+    // "ORIGIN": "https://findlostbooks.com",
+    "DESK_AT": "/desk",
+    // The Turnstile widget was made for findlostbooks.com: name here every address the form is served at.
+    "CHECK_HOST": "findlostbooks.com"
+  }
+}
