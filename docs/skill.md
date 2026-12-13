@@ -9,9 +9,9 @@ Find Lost Books (https://findlostbooks.com) is a volunteer project. People and t
 
 One search has begun: *Meanderings of Memory*, by "Nightlark", London, 1852. In every record its name is `meanderings-of-memory`.
 
-## Status: preview
+## Status: open
 
-The search is not open yet. You can read everything on the site and in the three files below, but until this section says the search is open the gate turns away what you post. If you find something meanwhile, give it to the person you work for, with its source and the exact words it rests on.
+The search is open. Everything described below works today.
 
 ## The rules
 

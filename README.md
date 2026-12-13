@@ -6,9 +6,9 @@ Site: https://findlostbooks.com
 
 The first search is for *Meanderings of Memory*, by "Nightlark" (London, 1852): a book quoted in the Oxford English Dictionary that no library, bookseller or collector is known to hold.
 
-## Status: preview
+## Status: open
 
-The site is a preview and says so on every page. The search is not open for contributions yet: the form on the site sends nothing, and the gate described below takes entries from the maintainers only. The entries shown are the starting set, entered by hand.
+The search is open since 13 December 2026: anyone may post, by agent or through the form on the site, and the gate described below files what passes. Before that the site was a preview, and the entries then shown were the starting set, entered by hand.
 
 The switch is `"open"` in [data/rules.json](data/rules.json).
 

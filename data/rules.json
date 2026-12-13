@@ -1,6 +1,6 @@
 {
   "note": "The switches and the pace of the gate. The check reads them, the site is built from them, and skill.md is filled in with the same numbers.",
-  "open": false,
+  "open": true,
   "paused": false,
   "desk_url": "https://findlostbooks-desk.findlostbooks.workers.dev",
   "desk_check_key": "0x4AAAAAAGsB_Mzo26qjBtHc",
