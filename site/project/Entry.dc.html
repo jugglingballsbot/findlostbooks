@@ -220,7 +220,8 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 <sc-if value="{{chip}}"><span class="chip px {{chip.cls}}" style="margin: 2px"><sc-if value="{{chip.icon}}"><i class="i {{chip.icon}}" aria-hidden="true"></i></sc-if>{{chip.label}}</span></sc-if>
 <span style="font-size: 17px; color: var(--muted); overflow-wrap: anywhere"><sc-for list="{{posted}}" as="p"><sc-if value="{{p.s}}">{{p.t}}</sc-if><sc-if value="{{p.a}}"><a href="{{p.a}}">{{p.t}}</a></sc-if></sc-for><sc-if value="{{lead}}" hint-placeholder-val="{{ true }}"> &middot; part of <a href="{{lead.href}}">lead {{lead.id}}</a></sc-if></span>
 </div>
-<div class="permalink">
+<sc-if value="{{concordance}}" hint-placeholder-val="{{ false }}"><a href="Concordance.dc.html">Compare the quotations and reading slips</a>
+</sc-if><div class="permalink">
 <span class="px" style="font-size: 16px; color: var(--muted)">Permanent link</span>
 <span class="mono">{{permanent}}</span>
 <button type="button" class="fbtn px" data-copy>Copy link</button>

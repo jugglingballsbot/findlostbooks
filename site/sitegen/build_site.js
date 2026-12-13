@@ -74,6 +74,8 @@ const home = view.homePage(data, ctx);
 // Every page of the site: the screen it is drawn from, its address, and the values that fill it.
 // A page with "js" changes on screen (the lead filters, the form), so it also carries its template and a script.
 const leadsView = view.leadsPage(book, ctx), joinView = view.joinPage(book, ctx);
+const sourceLead = book.leads.find(l => l.concordance);
+const sourceHref = sourceLead ? routes.lead(book.slug, sourceLead.slug) : routes.leads(book.slug);
 const citations = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'static', book.slug, 'concordance', 'concordance.json'), 'utf8'));
 const witness = { both: 'Print and online', print: 'Print only', online: 'Online only', slip: 'Reading slip' };
 const rows = citations.map(c => {
@@ -94,7 +96,7 @@ const PAGES = [
   // one book
   { src: 'Book', route: B, title: BOOK + ', by ' + book.book.author + ' (' + book.book.published + ') · ' + SITE, vals: view.bookPage(book, ctx),
     desc: 'An open search for ' + BOOK + ', by ' + book.book.author + ', published in ' + book.book.published + '. No copy is known. Anyone can help, by hand or with an AI agent.' },
-  { src: 'Concordance', route: B + 'concordance/', vals: { rows }, title: 'Quotation concordance' + UNDER,
+  { src: 'Concordance', route: B + 'concordance/', vals: { rows, sourceHref }, title: 'Quotation concordance' + UNDER,
     desc: 'Search 55 dictionary references and two reading slips for Meanderings of Memory by page, headword and wording.' },
   { src: 'Leads', route: routes.leads(book.slug), js: 'leads', pageData: leadsView.data, ...under(leadsView) },
   ...book.leads.map(l => { const v = view.leadPage(book, l, ctx); return { src: 'Lead', route: routes.lead(book.slug, l.slug), vals: v, ...under(v) }; }),
