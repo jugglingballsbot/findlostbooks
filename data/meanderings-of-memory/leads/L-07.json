@@ -10,14 +10,27 @@
     {
       "date": "2026-12-12",
       "text": "Checked the 1852 list and pages 350–351 of Low's catalogue, both missing from the scan used before, in the British Library copy: no Nightlark entry."
+    },
+    {
+      "date": "2026-12-13",
+      "text": "D-69 covers the 41 issues left out of D-60. Its project note records which page images were inspected separately. W-06 is a draft enquiry about F.R.316 in Edinburgh."
     }
   ],
   "tasks": [
     {
       "n": 1,
       "title": "Extend the periodical search to January–March 1852 and the Examiner of 3 and 10 April",
-      "detail": "The Stationers' Company register, COPY 3/6, is a separate check and remains unexamined.",
+      "detail": "D-69 completes the calendar coverage of D-60. Only selected page images have been inspected.",
+      "state": "done"
+    },
+    {
+      "n": 2,
+      "title": "Check the Stationers’ Company register COPY 3/6",
+      "detail": "Check the 1852 register for the title and pseudonym. The alphabetical list in Edinburgh, F.R.316, is a separate source.",
       "state": "open"
     }
+  ],
+  "related": [
+    "L-10"
   ]
 }

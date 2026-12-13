@@ -1,0 +1,25 @@
+{
+  "id": "F-27",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-08",
+  "title": "Two title leaves and a faint engraved date in Harvard’s Byron",
+  "claim": "Harvard’s one-volume Murray Byron has a faint date, possibly 1846, on the engraved title and a clear 1847 on the printed title. It is a comparison copy for lot 343.",
+  "source": "Follow-up to D-27. Harvard 32044012233193, Google Books q4QR8v_hOigC, engraved title below Newstead Abbey and printed title, bottom of each leaf, https://books.google.com/books?id=q4QR8v_hOigC&pg=PP8 and https://books.google.com/books?id=q4QR8v_hOigC&pg=PP11 . The first line is from the engraved title. The other lines are from the printed title. The Sumner provenance noted in D-30 excludes this volume as evidence of Peacock ownership.",
+  "quote": "1846.\n\nLONDON:\nJOHN MURRAY, ALBEMARLE STREET.\n1847.",
+  "words": [
+    {
+      "label": "Engraved title, PP8",
+      "text": "1846.",
+      "gloss": "Tentative reading of the faint date."
+    },
+    {
+      "label": "Printed title, PP11",
+      "text": "LONDON:\nJOHN MURRAY, ALBEMARLE STREET.\n1847."
+    }
+  ],
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-13",
+  "posted_from": "from the project’s research notes of 12 December 2026"
+}

@@ -84,7 +84,12 @@
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">[[chip:search.result]]<sc-if value="{{search.unread}}" hint-placeholder-val="{{ false }}"><span style="font-size: 16px; color: var(--gold)">{{search.unread}}</span></sc-if></div>
 </div>
 </div>
+<sc-if value="{{editorial}}" hint-placeholder-val="{{ false }}">
+<section style="margin-top: 24px; min-width: 0; border-left: 3px solid var(--gold); padding: 0 20px">
+<h2 style="margin: 0; font-size: 22px">Project note &middot; {{editorial.date}}</h2>
+<p style="margin: 8px 0 0; overflow-wrap: anywhere">[[parts:editorial.text]]</p>
 </section>
+</sc-if></section>
 </sc-if>
 
 <sc-if value="{{askable}}" hint-placeholder-val="{{ true }}">

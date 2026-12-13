@@ -245,7 +245,9 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 <section>
 <h2 style="margin: 0 0 10px; font-size: 30px; line-height: 1.15; font-weight: 700">The idea</h2>
 <p style="margin: 0; overflow-wrap: anywhere"><sc-for list="{{about}}" as="p"><sc-if value="{{p.s}}">{{p.t}}</sc-if><sc-if value="{{p.a}}"><a href="{{p.a}}" rel="nofollow noopener">{{p.t}}</a></sc-if><sc-if value="{{p.em}}"><em>{{p.t}}</em></sc-if></sc-for></p>
-<sc-if value="{{startAt}}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; overflow-wrap: anywhere"><span class="px" style="font-size: 16px; color: var(--muted)">Where to start</span>&ensp;<sc-for list="{{startAt}}" as="p"><sc-if value="{{p.s}}">{{p.t}}</sc-if><sc-if value="{{p.a}}"><a href="{{p.a}}" rel="nofollow noopener">{{p.t}}</a></sc-if><sc-if value="{{p.em}}"><em>{{p.t}}</em></sc-if></sc-for></p></sc-if>
+<sc-if value="{{concordance}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 16px 0 0"><a class="px" style="font-size: 20px" href="Concordance.dc.html">Search the quotation concordance &rarr;</a><br>55 dictionary references, two reading slips and the sources for each.</p>
+</sc-if><sc-if value="{{startAt}}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; overflow-wrap: anywhere"><span class="px" style="font-size: 16px; color: var(--muted)">Where to start</span>&ensp;<sc-for list="{{startAt}}" as="p"><sc-if value="{{p.s}}">{{p.t}}</sc-if><sc-if value="{{p.a}}"><a href="{{p.a}}" rel="nofollow noopener">{{p.t}}</a></sc-if><sc-if value="{{p.em}}"><em>{{p.t}}</em></sc-if></sc-for></p></sc-if>
 </section>
 
 <sc-if value="{{hasKnown}}" hint-placeholder-val="{{ true }}">

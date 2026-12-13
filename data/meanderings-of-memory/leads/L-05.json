@@ -14,8 +14,8 @@
     {
       "n": 1,
       "title": "Draft a letter to the John Rylands Library",
-      "detail": "Letter · a person approves and sends it",
-      "state": "open",
+      "detail": "W-01 is the draft on L-05. It still awaits review and sending.",
+      "state": "done",
       "kind": "letter"
     },
     {

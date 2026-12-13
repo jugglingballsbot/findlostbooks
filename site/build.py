@@ -26,6 +26,7 @@ PAGES = [
     ("Main", "Find Lost Books: home", "site", "", 2820),
     ("HowItWorks", "How it works: checks, safeguards and rules", "site", "How it works", 4130),
     ("Book", "Book page: Meanderings of Memory", "book", "", 3890),
+    ("Concordance", "Quotation concordance", "book", "", 2520),
     ("Leads", "Leads", "book", "Leads", 2290),
     ("Lead", "Lead L-01: Edward Peacock's papers", "book", "Leads", 2420),
     ("Ledger", "Ledger: every finding and dead end", "book", "Ledger", 2780),

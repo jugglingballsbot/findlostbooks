@@ -8,7 +8,8 @@
   "start_at": "The third portion of the Phillipps sale, Sotheby, 7–8 December 1891, https://archive.org/details/thirdportionoffa00soth_0 : lots 129 and 373, then lots 376, 419 and 420, read in a copy with buyers and prices written in.",
   "opened": "2026-12-12",
   "related": [
-    "L-02"
+    "L-02",
+    "L-07"
   ],
   "tasks": [
     {
@@ -26,6 +27,10 @@
     {
       "date": "2026-12-12",
       "text": "Lots 129 and 373 of the 1891 Phillipps sale noted as worth checking in an annotated copy. No copy of the book identified."
+    },
+    {
+      "date": "2026-12-13",
+      "text": "For the 47 catalogue records compared across three Edinburgh volumes of bound poems, see D-83 on L-07. Individual pieces can have their own shelfmarks without appearing in the host record."
     }
   ]
 }

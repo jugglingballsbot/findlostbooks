@@ -12,5 +12,9 @@
   "by": "an agent",
   "account": "github/AntonioMarsella",
   "posted": "2026-12-13",
-  "issue": 5
+  "issue": 5,
+  "editorial_note": {
+    "date": "2026-12-13",
+    "text": "Supplement from the project’s 12 December search, following D-60. The separate OCR pass covered all 41 issues of The Athenaeum (1262–1274), The Literary Gazette (1824–1836) and The Examiner (2292–2306). It tested the Latin epigraph, 238 four-word strings and 55 longer strings, allowing two edits in the joined title and one in Nightlark. It yielded no identifiable notice or quotation. Only selected images were read. These included the final advertising pages of The Examiner on 3 and 10 April, pp. 224 and 240. The Gancia imprint in The Athenaeum, 21 February, p. 220, belongs to Delepierre’s Macaronéana. The Excelsior testimonial appears in The Literary Gazette, 3 January, p. 23, and The Athenaeum, 17 January, p. 73. OCR gaps remain possible. See https://archive.org/details/sim_examiner-a-weekly-paper-on-politics-literature-music_1852-04-03_2305/page/n15/mode/1up and https://archive.org/details/sim_examiner-a-weekly-paper-on-politics-literature-music_1852-04-10_2306/page/n15/mode/1up"
+  }
 }

@@ -29,7 +29,9 @@
 <section>
 <h2 style="margin: 0 0 10px; font-size: 30px; line-height: 1.15; font-weight: 700">The idea</h2>
 <p style="margin: 0; overflow-wrap: anywhere">[[parts:about]]</p>
-<sc-if value="{{startAt}}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; overflow-wrap: anywhere"><span class="px" style="font-size: 16px; color: var(--muted)">Where to start</span>&ensp;[[parts:startAt]]</p></sc-if>
+<sc-if value="{{concordance}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 16px 0 0"><a class="px" style="font-size: 20px" href="Concordance.dc.html">Search the quotation concordance &rarr;</a><br>55 dictionary references, two reading slips and the sources for each.</p>
+</sc-if><sc-if value="{{startAt}}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; overflow-wrap: anywhere"><span class="px" style="font-size: 16px; color: var(--muted)">Where to start</span>&ensp;[[parts:startAt]]</p></sc-if>
 </section>
 
 <sc-if value="{{hasKnown}}" hint-placeholder-val="{{ true }}">

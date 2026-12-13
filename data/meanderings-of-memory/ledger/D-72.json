@@ -1,0 +1,15 @@
+{
+  "id": "D-72",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-04",
+  "searched_for": "The words after “Shall” in the OED quotation for revirginize in the 280 OCR files used in D-47 and a further 352 OCR files.",
+  "where": "Internet Archive. 280 prior files from D-47, 188 periodical files from the project, nine catalogue files and 155 additional texts including 1852 issues. Compare the published quotation at https://www.oed.com/search/advanced/Quotations?textTermText0=Nightlark&textTermOpt0=QuotAuthor . Two close hits checked at https://archive.org/details/cu31924031218211 and https://archive.org/details/epistlesm00grin",
+  "how": "Removed nonletters and folded case. Used short anchor strings, then partial string matching at a cutoff of 84 in windows including 24 characters on each side. Tested revirginize that brow, revirginise that brow, that brows abuse, where that cosmetic, sunfaced choristers, the weeder maid, an experimental reading of the adjacent words on that slip, and tribunalled judge. Both flagged passages read “the tender maid” in OCR, a false match for “the weeder maid”. No candidate for the lost work. Files were deduplicated by identifier only and may overlap in content.",
+  "unread": "OCR only. Missing leaves, bad recognition and words without a matching anchor remain possible.",
+  "result": "not found so far",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-13",
+  "posted_from": "from the project’s research notes of 12 December 2026"
+}

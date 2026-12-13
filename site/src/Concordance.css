@@ -1,0 +1,36 @@
+.coverage,.downloads,.links,.back{display:flex;align-items:baseline;gap:8px 22px;flex-wrap:wrap}
+.coverage{padding:16px 0;border-block:1px solid var(--line);margin-top:8px}
+.coverage strong{white-space:nowrap;font-size:30px;color:var(--gold);padding-right:3px;vertical-align:-2px}
+.method{max-width:780px}
+.method summary{cursor:pointer;color:var(--gold)}
+.method p:last-child{margin-bottom:0}
+.downloads{font-size:16px;gap:6px 16px}
+.downloads span,.gloss,.source,.tag,#count{color:var(--muted)}
+.filters:not([hidden]){display:flex;align-items:end;flex-wrap:wrap;gap:12px 16px;padding:20px;margin:28px 0 16px;background:var(--panel);border:1px solid var(--line)}
+.filters label{flex:1 1 205px;min-width:0;font-size:15px;color:var(--ivory)}
+.filters label:first-child{flex-grow:2}
+.filters input,.filters select{display:block;width:100%;height:46px;padding:8px 12px;margin-top:6px;color:var(--ivory);background:var(--night);border:1px solid var(--edge);border-radius:3px;font:17px/1.3 'DM Sans',sans-serif}
+.filters input::placeholder{color:var(--muted)}
+.filters button{height:46px;padding:0 18px}
+#count{line-height:46px;font-variant-numeric:tabular-nums}
+.citations{margin-top:24px}
+.citations article:not([hidden]){display:grid;grid-template-columns:124px minmax(0,1fr) minmax(190px,25%);gap:12px 26px;border-top:1px solid var(--line);padding:26px 4px}
+.citations article:target{background:var(--panel);box-shadow:inset 3px 0 var(--gold);padding-left:14px}
+.page-number{font-size:24px;text-decoration:none}
+.page-number:hover{text-decoration:underline}
+.tag{display:block;font-size:15px;margin-top:4px}
+.citations h2{font-size:20px;line-height:1.35;margin:0}
+.citations blockquote{margin:8px 0 0;font:21px/1.5 Georgia,serif;color:var(--ivory);white-space:pre-line}
+.gloss,.source{font-size:16px;overflow-wrap:anywhere}
+.gloss{margin:10px 0 0}
+.links{gap:6px 16px;margin:6px 0}
+.back{border-top:1px solid var(--edge);padding-top:20px}
+@media(max-width:760px){
+ .citations article:not([hidden]){grid-template-columns:minmax(0,1fr);gap:10px;padding:20px 0}
+ .tag{display:inline;margin-left:12px}
+ .filters:not([hidden]){padding:14px}
+ .coverage{display:grid;gap:3px}
+ .coverage strong{display:inline-block;white-space:nowrap;min-width:52px}
+ .downloads span{flex-basis:100%}
+ .citations article:target{padding-left:12px}
+}

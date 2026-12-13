@@ -21,14 +21,14 @@
     {
       "n": 2,
       "title": "Find out what survives of his correspondence after 1852",
-      "detail": "Online search · library and archive catalogues",
+      "detail": "Start with Add MS 37506, f. 247 (F-28), under “Puzzles and quotations”. Verify the date and subject of the letter and check any enclosure. Online search · library and archive catalogues",
       "state": "open"
     },
     {
       "n": 3,
       "title": "Draft a letter to the John Rylands Library",
-      "detail": "Letter · now its own lead, L-05",
-      "state": "open",
+      "detail": "W-01 is the draft on L-05. It still awaits review and sending.",
+      "state": "done",
       "kind": "letter"
     },
     {

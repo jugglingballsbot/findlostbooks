@@ -1,0 +1,15 @@
+{
+  "id": "D-71",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-06",
+  "searched_for": "An 1819 text containing all six words “as he lays down the laws” in the order shared by Doctor Syntax and the citation at I.32.",
+  "where": "Internet Archive full-text search by year, following up D-52 and F-19. A. Rees, The Cyclopaedia, vol. XXVII (1819), PLAGIARY, signature 3 X, left column. https://archive.org/details/cyclopaediaoruni27rees/page/n528/mode/1up and https://archive.org/details/b24991454_0027/page/n524/mode/1up . Compare https://books.google.com/ngrams/graph?content=as+he+lays+down+the%2Che+lays+down+the+laws&year_start=1816&year_end=1824&corpus=en-GB-2019&smoothing=0",
+  "how": "Queried each five-word sequence separately for 1819. The first returned zero hits. The second returned two scans of the same encyclopedia text on plagiarism, with “he lays down the laws and measures” but no preceding “as”. Checked the title leaves and both columns in the comparison. The six words returned zero for 1500–1819. Extending the five-word search to 1818–1821 also retrieved Doctor Syntax. The frequencies for the two five-word strings differ in 1819, so the curves cannot identify a single shared passage.",
+  "unread": "Google Books did not return its 1819 volume list. The Archive scans cannot be assigned to Google’s counts.",
+  "result": "not found so far",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-13",
+  "posted_from": "from the project’s research notes of 12 December 2026"
+}

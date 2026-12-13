@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://findlostbooks-desk.findlostbooks.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Quotation concordance · Meanderings of Memory · Find Lost Books</title>
+<meta name="description" content="Search 55 dictionary references and two reading slips for Meanderings of Memory by page, headword and wording.">
+<link rel="icon" type="image/svg+xml" href="/assets/img/books.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Jacquard+24&amp;family=Jersey+15&amp;display=swap" rel="stylesheet">
+<style>
+/* Notturna. Shared by the static pages and the interactive templates. */
+:root{
+  color-scheme:dark;
+  --night:#08091b;
+  --panel:#11132c;
+  --raised:#1d1d3e;
+  --line:#413953;
+  --edge:#665e7e;
+  --gold:#ffcf79;
+  --ivory:#fff2d3;
+  --text:#e5e0ed;
+  --muted:#bdb9d1;
+  --ink:#21172a;
+  --title:'Jacquard 24',Georgia,serif;
+  --pixel:'Jersey 15','Courier New',monospace;
+  --seal:grayscale(1) contrast(1.17) invert(1) brightness(.74) sepia(1) saturate(2.4) hue-rotate(-9deg);
+  --gild:brightness(0) saturate(100%) invert(89%) sepia(63%) saturate(820%) hue-rotate(310deg) brightness(104%);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--text);font:17px/1.55 'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--ivory)}
+:focus-visible{outline:3px solid #b9adff;outline-offset:4px}
+:target{scroll-margin-block:20px}
+::selection{color:var(--ink);background:var(--gold)}
+h1,h2,h3,h4{color:var(--ivory);letter-spacing:-.026em;text-wrap:balance}
+h1,h2,h3,h4,main{overflow-wrap:anywhere}
+h1{margin:0;font-size:clamp(32px,5.4vw,46px);line-height:1.1}
+h1.bl{font-size:clamp(48px,8vw,76px);line-height:1}
+h2 a,h3 a{color:var(--ivory);text-decoration:none}
+h2 a:hover,h3 a:hover{color:var(--gold);text-decoration:underline}
+.bl{font-family:var(--title);font-weight:400;letter-spacing:normal}
+.px{font-family:var(--pixel);font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.24}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.wrap,.page{width:min(86%,1280px);margin-inline:auto}
+.page{max-width:1100px}
+.intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding:clamp(32px,5vw,56px) 0 36px}
+.intro>div{flex:1 1 520px;min-width:0}
+.intro p,.record>p{margin:14px 0 0;max-width:680px;font-size:clamp(17px,2vw,20px)}
+.record{padding-top:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px}
+.record>p{margin:0;max-width:760px}
+.record>.px:first-child{color:var(--muted);font-size:18px}
+.permalink{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}
+.permalink .mono{font-size:14px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);overflow-wrap:anywhere}
+.section-title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-bottom:28px}
+.section-title h2{margin:0;font-size:clamp(30px,4vw,40px);line-height:1.1}
+.section-title p{margin:0;max-width:640px;color:var(--muted)}
+.spaced{padding-top:clamp(52px,7vw,88px)}
+/* Shared navigation */
+header{background:#090a1c;border-bottom:1px solid var(--line)}
+nav,.brand,.links,.foot,.foot .px{display:flex;align-items:center}
+nav a{padding:11px 0;color:var(--ivory);text-decoration:none}
+nav a:hover,nav [aria-current]{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+.nav{min-height:82px;justify-content:space-between;gap:20px}
+.brand{font-size:40px;line-height:.96;gap:14px}
+.brand:hover{text-decoration:none}
+.brand .lark{width:41px;height:34px}
+.links{gap:clamp(20px,2.6vw,38px);font-size:20px;line-height:1}
+.links .guide{padding:11px 17px;color:var(--gold);border:1px solid #a48659}
+.links .guide:hover,.links .guide[aria-current]{color:var(--ink);background:var(--gold);text-decoration:none}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top nav{gap:24px;font-size:16px}
+.top a{color:var(--muted)}
+.top a:first-child{margin-right:auto}
+footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:var(--muted)}
+.foot{flex-wrap:wrap;justify-content:space-between;gap:18px 40px;padding:30px 0 42px;font-size:14px}
+.foot>div:first-child{flex:1 1 360px;max-width:660px}
+.foot .px{flex-wrap:wrap;gap:4px 24px;font-size:17px}
+.foot .px a{color:var(--ivory);padding:10px 0}
+.foot a:hover{color:var(--gold)}
+/* Buttons, filters, status labels and panels */
+.btn,.btn2,.sbtn{
+  --fill:var(--gold);--base:#c37a34;
+  display:inline-block;margin:4px;border:0;background:var(--fill);color:var(--ink);text-decoration:none;cursor:pointer;
+  box-shadow:0 4px var(--base),0 -4px var(--fill),4px 0 var(--fill),-4px 0 var(--fill);
+}
+.btn:hover,.btn2:hover,.sbtn:hover:not(:disabled){--fill:#ffe6ab;color:var(--ink)}
+.btn2{--fill:var(--ivory);--base:#ac8f78}
+.fbtn,.cbtn{display:inline-flex;align-items:center;justify-content:center;font-size:18px;min-height:44px;margin:2px;padding:6px 14px;border:1px solid var(--edge);background:var(--panel);color:var(--ivory);cursor:pointer;text-decoration:none}
+.fbtn:hover,.cbtn:hover{border-color:var(--gold);color:var(--gold);background:var(--raised)}
+.fbtn.on,.fbtn[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.fbtn:disabled,.cbtn:disabled{cursor:not-allowed;opacity:.65}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;font-size:16px;line-height:20px;max-width:100%;background:var(--panel);border:1px solid var(--edge);color:var(--ivory)}
+.chip.inv{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.chip.red{color:var(--gold);border-color:#b48d52;background:#271e2c}
+.chip.dim{color:var(--muted);background:var(--night)}
+.chip.shade{background:var(--raised)}
+.chip.won{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.box,.boxr{background:var(--panel);border:1px solid var(--line)}
+.boxr{border-color:#a48659}
+.gone,.gone a{color:var(--muted);text-decoration:line-through}
+.i{display:inline-block;flex:none;width:18px;height:18px;background:no-repeat center/contain;image-rendering:pixelated;filter:var(--gild)}
+.i.big{width:36px;height:36px}
+.i.flowarr{flex:0 0 26px;width:26px;height:26px;align-self:center}
+.inv .i,.won .i,.btn .i,.btn2 .i,.fbtn.on .i{filter:brightness(0)}
+.m0{background-image:url(/assets/img/moon0.svg)}
+.m1{background-image:url(/assets/img/moon1.svg)}
+.m2{background-image:url(/assets/img/moon2.svg)}
+.m3{background-image:url(/assets/img/moon3.svg)}
+.m3p{background-image:url(/assets/img/moon3-paper.svg)}
+.x{background-image:url(/assets/img/cross.svg)}
+.hg{background-image:url(/assets/img/hourglass-red.svg)}
+.arr{background-image:url(/assets/img/arrow.svg)}
+.auto{background-image:url(/assets/img/automaton.svg)}
+.qu{background-image:url(/assets/img/quill.svg)}
+.i.env{width:48px;height:33px;background-image:url(/assets/img/envelope.svg)}
+.i.hand{width:52px;height:26px;background-image:url(/assets/img/manicule.svg)}
+.i.quill{width:64px;height:56px;background-image:url(/assets/img/quill.svg)}
+.i.autop{width:64px;height:64px;background-image:url(/assets/img/automaton-paper.svg)}
+.i.lark{width:48px;height:36px;background-image:url(/assets/img/lark.svg)}
+.i.rule{width:244px;height:20px;background-image:url(/assets/img/rule.svg)}
+.i.books{width:48px;height:36px;background-image:url(/assets/img/books.svg)}
+/* Keep the table headers in the accessibility tree on small displays. */
+.t{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.t th{text-align:left}
+.t thead th{font-size:18px;color:var(--muted);padding:12px 14px 12px 0;border-bottom:1px solid var(--edge)}
+.t tbody :is(td,th){font-weight:400;padding:20px 16px 20px 0;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.t tr>:last-child{padding-right:0}
+.t tr:last-child :is(td,th[scope=row]){border-bottom:0}
+.t tbody tr:hover,.t tbody tr:focus-within{background:var(--panel)}
+.t tbody th{color:var(--ivory)}
+@media(max-width:1110px){
+  .wrap,.page{width:90%}
+  .brand{font-size:34px;gap:10px}
+  .links{gap:20px;font-size:18px}
+}
+@media(max-width:940px){
+  .nav{flex-direction:column;gap:0;align-items:stretch;padding-bottom:4px}
+  .brand{align-self:center;padding:16px 0}
+  .links{justify-content:space-between;gap:4px;flex-wrap:wrap;border-top:1px solid var(--line)}
+  .links .guide{padding:9px 0;border:none}
+  .links .guide:hover,.links .guide[aria-current]{color:var(--gold);background:none;text-decoration:underline}
+  .t,.t tbody,.t tr,.t tbody :is(td,th){display:block;width:100%}
+  .t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .t tbody tr{padding:20px 0;border-bottom:1px solid var(--line)}
+  .t tbody :is(th,td){border:none;padding:0}
+  .t tbody td{margin-top:10px}
+  .t tbody td:empty{display:none}
+  .t td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font:16px/1.3 var(--pixel);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+  .t tbody th{font-size:20px}
+}
+@media(max-width:700px){
+  .wrap,.page{width:calc(100% - 42px)}
+  body{font-size:16px}
+  .brand{font-size:29px;gap:8px}
+  .brand .lark{width:29px;height:25px}
+  .top nav{gap:12px;font-size:15px;letter-spacing:.025em}
+  .site-nav{position:relative}
+  .site-nav .brand{align-self:flex-start;max-width:calc(100% - 104px);padding:18px 0;overflow-wrap:anywhere}
+  .site-nav .guide{position:absolute;right:0;top:13px;max-width:98px;padding:10px 0;text-align:right}
+  .links{font-size:17px;letter-spacing:.025em}
+  .links a{padding:13px 0}
+  .intro{padding-bottom:26px}
+  .foot{font-size:14px;gap:12px}
+  .foot .px{gap:2px 20px}
+  .fbtn,.cbtn{font-size:17px;padding-inline:10px}
+}
+@media(max-width:380px){
+  .wrap,.page{width:calc(100% - 32px)}
+  .brand{font-size:25px}
+  .site-nav .brand{max-width:calc(100% - 88px)}
+  .site-nav .guide{max-width:84px}
+  .book-nav .brand{font-size:26px}
+  .top nav,.links{font-size:15px}
+  .top nav{gap:8px}
+}
+.flow{display:flex;align-items:stretch;gap:12px}
+.correspondence{padding:clamp(18px,3vw,32px);border-top:2px solid var(--gold)}
+.letter-text{display:flex;flex-direction:column;gap:14px;max-width:72ch;margin-top:22px;line-height:1.7}
+@media(max-width:980px){
+  .flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow .flowarr{display:none}
+}
+@media(max-width:550px){
+  .flow{grid-template-columns:1fr}
+}
+.coverage,.downloads,.links,.back{display:flex;align-items:baseline;gap:8px 22px;flex-wrap:wrap}
+.coverage{padding:16px 0;border-block:1px solid var(--line);margin-top:8px}
+.coverage strong{white-space:nowrap;font-size:30px;color:var(--gold);padding-right:3px;vertical-align:-2px}
+.method{max-width:780px}
+.method summary{cursor:pointer;color:var(--gold)}
+.method p:last-child{margin-bottom:0}
+.downloads{font-size:16px;gap:6px 16px}
+.downloads span,.gloss,.source,.tag,#count{color:var(--muted)}
+.filters:not([hidden]){display:flex;align-items:end;flex-wrap:wrap;gap:12px 16px;padding:20px;margin:28px 0 16px;background:var(--panel);border:1px solid var(--line)}
+.filters label{flex:1 1 205px;min-width:0;font-size:15px;color:var(--ivory)}
+.filters label:first-child{flex-grow:2}
+.filters input,.filters select{display:block;width:100%;height:46px;padding:8px 12px;margin-top:6px;color:var(--ivory);background:var(--night);border:1px solid var(--edge);border-radius:3px;font:17px/1.3 'DM Sans',sans-serif}
+.filters input::placeholder{color:var(--muted)}
+.filters button{height:46px;padding:0 18px}
+#count{line-height:46px;font-variant-numeric:tabular-nums}
+.citations{margin-top:24px}
+.citations article:not([hidden]){display:grid;grid-template-columns:124px minmax(0,1fr) minmax(190px,25%);gap:12px 26px;border-top:1px solid var(--line);padding:26px 4px}
+.citations article:target{background:var(--panel);box-shadow:inset 3px 0 var(--gold);padding-left:14px}
+.page-number{font-size:24px;text-decoration:none}
+.page-number:hover{text-decoration:underline}
+.tag{display:block;font-size:15px;margin-top:4px}
+.citations h2{font-size:20px;line-height:1.35;margin:0}
+.citations blockquote{margin:8px 0 0;font:21px/1.5 Georgia,serif;color:var(--ivory);white-space:pre-line}
+.gloss,.source{font-size:16px;overflow-wrap:anywhere}
+.gloss{margin:10px 0 0}
+.links{gap:6px 16px;margin:6px 0}
+.back{border-top:1px solid var(--edge);padding-top:20px}
+@media(max-width:760px){
+ .citations article:not([hidden]){grid-template-columns:minmax(0,1fr);gap:10px;padding:20px 0}
+ .tag{display:inline;margin-left:12px}
+ .filters:not([hidden]){padding:14px}
+ .coverage{display:grid;gap:3px}
+ .coverage strong{display:inline-block;white-space:nowrap;min-width:52px}
+ .downloads span{flex-basis:100%}
+ .citations article:target{padding-left:12px}
+}
+</style>
+</head>
+<body>
+<div>
+
+<header>
+<div class="top">
+<nav class="wrap px" aria-label="Find Lost Books">
+<a href="/">Find Lost Books</a>
+<a href="/#books">All books</a>
+<a href="/how-it-works/">How it works</a>
+</nav>
+</div>
+<nav class="wrap nav book-nav" aria-label="Meanderings of Memory">
+<a href="/meanderings-of-memory/" class="brand bl"><i class="i lark" aria-hidden="true"></i>Meanderings of Memory</a>
+<div class="links px">
+<a href="/meanderings-of-memory/leads/">Leads</a>
+<a href="/meanderings-of-memory/ledger/">Ledger</a>
+<a href="/meanderings-of-memory/letters/">Letters</a>
+<a href="/meanderings-of-memory/join/" class="guide">Join the search</a>
+</div>
+</nav>
+</header>
+
+<main class="page">
+<header class="record">
+<div class="px"><a href="/meanderings-of-memory/">Meanderings of Memory</a> &nbsp; / &nbsp; Nightlark, 1852</div>
+<h1>Quotation concordance</h1>
+<p>Browse the surviving words in page order. Each reference pairs a quotation with the dictionary headword under which it was printed or found online. A passage can appear under more than one headword.</p>
+<div class="coverage">
+<div><strong class="px">55</strong> dictionary references</div>
+<div><strong class="px">40</strong> pages named in print</div>
+<div><strong class="px">2</strong> parallel reading slips</div>
+</div>
+<details class="method">
+<summary>How the references were counted</summary>
+<p>On 12 December 2026 we compared 54 print citations with 44 results from the <a href="https://www.oed.com/search/advanced/Quotations?textTermText0=Meanderings+of+Memory&amp;textTermOpt0=QuotWork">OED search by work</a>, all dated 1852. There were 43 matches. Eleven citations appeared in print alone and one, <a href="#revirg-2015">Revirginize</a>, appeared online alone. The three results of the <a href="https://www.oed.com/search/advanced/Quotations?textTermText0=Nightlark&amp;textTermOpt0=QuotAuthor">search by author</a> are included in the 44.</p>
+<p>“Print only” describes this search on that date. The online dictionary may contain additional evidence. OED access can be restricted. The two slips are separate witnesses to passages also cited in print. A question mark marks an uncertain page. Brackets with an ellipsis mark an uncertain reading on a slip.</p>
+</details>
+<div class="downloads"><span class="px">Download all 57 records</span>
+<a href="/meanderings-of-memory/concordance/concordance.csv" download>CSV</a><a href="/meanderings-of-memory/concordance/concordance.json" download>JSON</a><a href="/meanderings-of-memory/concordance/citations.tei.xml" download>TEI XML</a>
+</div>
+</header>
+<div class="filters" hidden>
+<label for="q">Search words or page<input type="search" id="q" placeholder="Try tribunalled or I.32" autocomplete="off"></label>
+<label for="witness">Source<select id="witness">
+<option value="all">All sources</option>
+<option value="both">Print and online (43)</option>
+<option value="print">Print only (11)</option>
+<option value="online">Online only (1)</option>
+<option value="slip">Reading slips (2)</option>
+<option value="author">Author search (3)</option>
+</select></label>
+<button type="button" id="clear" class="fbtn px">Clear</button>
+<output for="q witness" aria-live="polite" id="count">57 of 57</output>
+</div>
+<p hidden id="empty">No matches. Try a shorter phrase or clear the filters.</p>
+<section aria-label="Quotations" class="citations">
+
+<article id="unshooned" data-witness="print" data-author="no">
+<div><a class="px page-number" href="#unshooned" aria-label="Link to Un- (unshooned), I.5">I.5</a><span class="tag">Print only</span></div>
+<div>
+<h2>Un- (unshooned)</h2>
+<blockquote>Worn As weary nakedness, *unshooned, unshorn.</blockquote>
+
+</div>
+<div class="source">
+<div>X/1 U, p. 32, col. 3, § 9</div>
+<div class="links"><a href="https://archive.org/details/oedxaarch/page/n613/mode/1up">Read scan</a>
+</div>
+
+</div>
+</article>
+
+<article id="foodlessness" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#foodlessness" aria-label="Link to Foodless (foodlessness), I.10">I.10</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Foodless (foodlessness)</h2>
+<blockquote>Galls them no more their foodlessness or fag.</blockquote>
+
+</div>
+<div class="source">
+<div>IV F, p. 397, col. 3, derivative “Foodlessness”</div>
+<div class="links"><a href="https://archive.org/details/oed04arch/page/n410/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/foodlessness_n?tab=factsheet&amp;show-all-quotations=true#3961298">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="lumps" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#lumps" aria-label="Link to Lump, v.³, I.12">I.12</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Lump, v.³</h2>
+<blockquote>I the mattress spread, And equal lay whatever lumps the bed.</blockquote>
+
+</div>
+<div class="source">
+<div>VI/1, p. 499, col. 3, § 1 b</div>
+<div class="links"><a href="https://archive.org/details/oed6aarch/page/n512/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/lump_v3?tab=factsheet&amp;show-all-quotations=true#38703016">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="dyke-cloistered" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#dyke-cloistered" aria-label="Link to Dike, dyke (dyke-cloistered), I.15">I.15</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Dike, dyke (dyke-cloistered)</h2>
+<blockquote>Dyke-cloistered Taddington, of cold intense.</blockquote>
+<p class="gloss">Separate from the I.57 citation in the same print column.</p>
+</div>
+<div class="source">
+<div>III D, p. 359, col. 1, § 10, attrib. and Comb.</div>
+<div class="links"><a href="https://archive.org/details/oed03arch/page/n374/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/dike_n1?tab=factsheet&amp;show-all-quotations=true#6792553">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="unmental" data-witness="print" data-author="no">
+<div><a class="px page-number" href="#unmental" aria-label="Link to Un- (unmental), I.15">I.15</a><span class="tag">Print only</span></div>
+<div>
+<h2>Un- (unmental)</h2>
+<blockquote>A thing *unmental, mannerless and crude.</blockquote>
+
+</div>
+<div class="source">
+<div>X/1 U, p. 31, col. 1, § 7</div>
+<div class="links"><a href="https://archive.org/details/oedxaarch/page/n612/mode/1up">Read scan</a>
+</div>
+
+</div>
+</article>
+
+<article id="rabbit" data-witness="print" data-author="no">
+<div><a class="px page-number" href="#rabbit" aria-label="Link to Rabbit, v.¹ (rabbiting), I.20">I.20</a><span class="tag">Print only</span></div>
+<div>
+<h2>Rabbit, v.¹ (rabbiting)</h2>
+<blockquote>Beer never bound him rabbiting again.</blockquote>
+
+</div>
+<div class="source">
+<div>VIII/1, p. 83, col. 3, § 1</div>
+<div class="links"><a href="https://archive.org/details/oed8aarch/page/n96/mode/1up">Read scan</a>
+</div>
+
+</div>
+</article>
+
+<article id="peacelessness" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#peacelessness" aria-label="Link to Peaceless (peacelessness), I.20">I.20</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Peaceless (peacelessness)</h2>
+<blockquote>Coins that were tinkled, ever shook In pouch of peacelessness.</blockquote>
+
+</div>
+<div class="source">
+<div>VII, p. 584, col. 1, derivative “Peacelessness”</div>
+<div class="links"><a href="https://archive.org/details/oed07arch/page/584/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/peacelessness_n?tab=factsheet&amp;show-all-quotations=true#31333004">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="transplanter" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#transplanter" aria-label="Link to Transplanter, I.21">I.21</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Transplanter</h2>
+<blockquote>So thence uprooted with transplanter care, In other soil it scents another air.</blockquote>
+
+</div>
+<div class="source">
+<div>X/1 Ti–Tz, p. 275, col. 3, § 1, attributive use</div>
+<div class="links"><a href="https://archive.org/details/oedxaarch/page/n286/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/transplanter_n?tab=factsheet&amp;show-all-quotations=true#17665738">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="rebrutalized" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#rebrutalized" aria-label="Link to Re- (rebrutalized), I.21">I.21</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Re- (rebrutalized)</h2>
+<blockquote>O too *rebrutalized! oh too bereaved!</blockquote>
+
+</div>
+<div class="source">
+<div>VIII/1, p. 188, col. 1, § 5 b</div>
+<div class="links"><a href="https://archive.org/details/newenglishdicpt108murruoft/page/188/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/rebrutalize_v?tab=factsheet&amp;show-all-quotations=true#26798531">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="reliefless" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#reliefless" aria-label="Link to Reliefless, I.23">I.23</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Reliefless</h2>
+<blockquote>Alone reliefless in thy cold distress.</blockquote>
+<p class="gloss">The source link points to a replacement scan. The earlier link is retained for reference.</p>
+</div>
+<div class="source">
+<div>VIII/1, p. 408, col. 1, adjective</div>
+<div class="links"><a href="https://archive.org/details/newenglishdicpt108murruoft/page/408/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/reliefless_adj?tab=factsheet&amp;show-all-quotations=true#25985084">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="tribunalled" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#tribunalled" aria-label="Link to Tribunal (tribunalled), I.32">I.32</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Tribunal (tribunalled)</h2>
+<blockquote>Tribunalled judge, he weds the weaker cause, Holds sternly up as he lays down the laws.</blockquote>
+<p class="gloss">The dictionary prints the words continuously. A verse break after “cause” is conjectural.</p>
+</div>
+<div class="source">
+<div>X/1 Ti–Tz, p. 341, col. 1, derivative “Tribunalled”</div>
+<div class="links"><a href="https://archive.org/details/oedxaarch/page/n352/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/tribunalled_adj?tab=factsheet&amp;show-all-quotations=true#17805938">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="epistled" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#epistled" aria-label="Link to Epistle, v. (epistled), I.35">I.35</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Epistle, v. (epistled)</h2>
+<blockquote>’Tis noted down—Epistled to the Duke.</blockquote>
+
+</div>
+<div class="source">
+<div>III E, p. 246, col. 2, § 2 b</div>
+<div class="links"><a href="https://archive.org/details/oed03arch/page/n1001/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/epistle_v?tab=factsheet&amp;show-all-quotations=true#5350176">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="extemporizer" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#extemporizer" aria-label="Link to Extemporize (extemporizer), I.47">I.47</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Extemporize (extemporizer)</h2>
+<blockquote>Matter to sustain The staggering extemporizer’s pain.</blockquote>
+
+</div>
+<div class="source">
+<div>III E, p. 455, col. 3, derived in -er</div>
+<div class="links"><a href="https://archive.org/details/oed03arch/page/n1210/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/extemporizer_n?tab=factsheet&amp;show-all-quotations=true#4843239">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="scavage" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#scavage" aria-label="Link to Scavage, I.56">I.56</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Scavage</h2>
+<blockquote>The brain will scavage and the breast unstuff.</blockquote>
+<p class="gloss">Compare Unstuff at I.56. The citation under Scavage omits the bracketed word found there.</p>
+</div>
+<div class="source">
+<div>VIII/2, p. 196, col. 1</div>
+<div class="links"><a href="https://archive.org/details/oed8barch/page/n205/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/scavage_v?tab=factsheet&amp;show-all-quotations=true#24171054">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="unstuff" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#unstuff" aria-label="Link to Unstuff, I.56">I.56</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Unstuff</h2>
+<blockquote>The brain [it] will scavage and the breast unstuff.</blockquote>
+<p class="gloss">Compare Scavage at I.56. Only the citation under Unstuff includes editorial “[it]”.</p>
+</div>
+<div class="source">
+<div>X/1, section U, p. 357, col. 2</div>
+<div class="links"><a href="https://archive.org/details/oedxaarch/page/n938/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/unstuff_v?tab=factsheet&amp;show-all-quotations=true#16402463">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="dikeside" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#dikeside" aria-label="Link to Dike (dikeside), I.57">I.57</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Dike (dikeside)</h2>
+<blockquote>The dikeside watch when Midnight-feeders stray.</blockquote>
+<p class="gloss">The reference uses Ibid. See the I.15 citation in the same column.</p>
+</div>
+<div class="source">
+<div>III, section D, p. 359, col. 1</div>
+<div class="links"><a href="https://archive.org/details/oed03arch/page/n374/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/dike-side_n?tab=factsheet&amp;show-all-quotations=true#6792561">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="rheumatize" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#rheumatize" aria-label="Link to Rheumatize, I.57">I.57</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Rheumatize</h2>
+<blockquote>Raw November’s rheumatizing grass.</blockquote>
+
+</div>
+<div class="source">
+<div>VIII/1, p. 628, col. 3</div>
+<div class="links"><a href="https://archive.org/details/oed8aarch/page/n641/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/rheumatizing_adj?tab=factsheet&amp;show-all-quotations=true#25598193">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="slippery-bellied" data-witness="both" data-author="yes">
+<div><a class="px page-number" href="#slippery-bellied" aria-label="Link to Slippery (slippery-bellied), I.64">I.64</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Slippery (slippery-bellied)</h2>
+<blockquote>Thou silvery-backed, and slippery-bellied Eel.</blockquote>
+
+</div>
+<div class="source">
+<div>IX/1, p. 223, col. 3, § 9, Comb.</div>
+<div class="links"><a href="https://archive.org/details/oed9aarch/page/n232/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/slippery-bellied_adj?tab=factsheet&amp;show-all-quotations=true#22262321">OED entry</a></div>
+<div>Found by author</div>
+</div>
+</article>
+
+<article id="cockabundy" data-witness="print" data-author="no">
+<div><a class="px page-number" href="#cockabundy" aria-label="Link to Cock-a-bondy, I.65">I.65</a><span class="tag">Print only</span></div>
+<div>
+<h2>Cock-a-bondy</h2>
+<blockquote>Who can trim a cock-
+abundy, turn a rod with him?</blockquote>
+<p class="gloss">The break in cock-abundy is a dictionary line ending.</p>
+</div>
+<div class="source">
+<div>II, p. 568, col. 1, name of the artificial fishing fly</div>
+<div class="links"><a href="https://archive.org/details/oed02arch/page/568/mode/1up">Read scan</a>
+</div>
+
+</div>
+</article>
+
+<article id="inscr-ms" data-witness="slip" data-author="">
+<div><a class="px page-number" href="#inscr-ms" aria-label="Link to Inscriptionless, I.71">I.71</a><span class="tag">Reading slip</span></div>
+<div>
+<h2>Inscriptionless</h2>
+<blockquote>a margin stone I crave
+Inscriptionless, or chiselled by the wave</blockquote>
+<p class="gloss">The slip and print both cite I.71. Capitalisation and punctuation differ.</p>
+</div>
+<div class="source">
+<div>Reading slip attributed to Edward Peacock, vol. I, p. 71</div>
+<div class="links"><a href="https://s3.eu-west-1.amazonaws.com/com.idmgroup.oed100.sounds.prod/wp-content/uploads/Meanderings-slip.jpg">Read slip</a>
+</div>
+
+</div>
+</article>
+
+<article id="inscr-print" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#inscr-print" aria-label="Link to Inscriptionless, I.71">I.71</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Inscriptionless</h2>
+<blockquote>A margin stone I crave Inscriptionless, or chiselled by the wave.</blockquote>
+<p class="gloss">Compare the parallel reading slip for I.71.</p>
+</div>
+<div class="source">
+<div>V, section I, p. 329, col. 1</div>
+<div class="links"><a href="https://archive.org/details/newenglishdicpt205murruoft/page/329/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/inscriptionless_adj?tab=factsheet&amp;show-all-quotations=true#329490">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="revirg-2015" data-witness="online" data-author="yes">
+<div><a class="px page-number" href="#revirg-2015" aria-label="Link to Revirginize, I.75?">I.75?</a><span class="tag">Online only</span></div>
+<div>
+<h2>Revirginize</h2>
+<blockquote>Where that cosmetic..Shall e'er revirginize that brow's abuse.</blockquote>
+<p class="gloss">The reported page I.75 remains uncertain. A project note cites result 26 from 24 October 2015. The archived page could not be reopened. The search on 12 December 2026 gave the excerpt and year but omitted the page. The two dots mark a gap.</p>
+</div>
+<div class="source">
+<div>OED Online, quotation search, revirginize, v.</div>
+<div class="links"><a href="https://www.oed.com/search/advanced/Quotations?textTermText0=Meanderings+of+Memory&amp;textTermOpt0=QuotWork">Title search</a>
+<a href="https://www.oed.com/dictionary/revirginize_v?tab=factsheet&amp;show-all-quotations=true#177023701">OED entry</a></div>
+<div>Found by author</div>
+</div>
+</article>
+
+<article id="uncelestialized" data-witness="print" data-author="no">
+<div><a class="px page-number" href="#uncelestialized" aria-label="Link to Un- (uncelestialized), I.76">I.76</a><span class="tag">Print only</span></div>
+<div>
+<h2>Un- (uncelestialized)</h2>
+<blockquote>Hope, *uncelestialized by heathen hand.</blockquote>
+
+</div>
+<div class="source">
+<div>X/1 U, p. 32, col. 2, § 8 a (c)</div>
+<div class="links"><a href="https://archive.org/details/oedxaarch/page/n613/mode/1up">Read scan</a>
+</div>
+
+</div>
+</article>
+
+<article id="fancy" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#fancy" aria-label="Link to Fancy, I.79">I.79</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Fancy</h2>
+<blockquote>The *fancy-grazing herds of freedom’s pen.</blockquote>
+
+</div>
+<div class="source">
+<div>IV, section F, p. 61, col. 2</div>
+<div class="links"><a href="https://archive.org/details/oed04arch/page/n74/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/fancy-grazing_adj?tab=factsheet&amp;show-all-quotations=true#4740774">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="full" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#full" aria-label="Link to Full, I.79">I.79</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Full</h2>
+<blockquote>Where *full-dug foragers at evening meet In Cow-bell concert.</blockquote>
+
+</div>
+<div class="source">
+<div>IV, section F, p. 590, col. 2</div>
+<div class="links"><a href="https://archive.org/details/oed04arch/page/n603/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/full_adj?tab=factsheet&amp;show-all-quotations=true#3532722">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="trouse" data-witness="print" data-author="no">
+<div><a class="px page-number" href="#trouse" aria-label="Link to Trouse, I.86">I.86</a><span class="tag">Print only</span></div>
+<div>
+<h2>Trouse</h2>
+<blockquote>The belted blouse Of velvet black, and closely-fitting trouse.</blockquote>
+
+</div>
+<div class="source">
+<div>X/1 Ti–Tz, p. 408, col. 2, singular form</div>
+<div class="links"><a href="https://archive.org/details/oedxaarch/page/n419/mode/1up">Read scan</a>
+</div>
+
+</div>
+</article>
+
+<article id="slip" data-witness="slip" data-author="">
+<div><a class="px page-number" href="#slip" aria-label="Link to Droop, I.87">I.87</a><span class="tag">Reading slip</span></div>
+<div>
+<h2>Droop</h2>
+<blockquote>When the weeder maid […] her spare time in the droop ash shade</blockquote>
+<p class="gloss">The reading between “maid” and “her” remains uncertain. The printed quotation is shorter.</p>
+</div>
+<div class="source">
+<div>Reading slip attributed to Edward Peacock, vol. I, p. 87</div>
+<div class="links"><a href="https://themakersoftheoed.wordpress.com/wp-content/uploads/2024/02/peacock.jpg">Read slip</a>
+</div>
+
+</div>
+</article>
+
+<article id="droop" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#droop" aria-label="Link to Droop, I.87">I.87</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Droop</h2>
+<blockquote>In the droop ash shade.</blockquote>
+<p class="gloss">The reading slip preserves additional words before the printed excerpt.</p>
+</div>
+<div class="source">
+<div>III, section D, p. 678, col. 2</div>
+<div class="links"><a href="https://archive.org/details/oed03arch/page/n693/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/droop_adj?tab=factsheet&amp;show-all-quotations=true#6021922">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="rape" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#rape" aria-label="Link to Rape, v.², I.87">I.87</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Rape, v.²</h2>
+<blockquote>With art’s refinement he would..rape the soul.</blockquote>
+
+</div>
+<div class="source">
+<div>VIII/1, p. 150, col. 1, § 4</div>
+<div class="links"><a href="https://archive.org/details/oed8aarch/page/n163/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/rape_v2?tab=factsheet&amp;show-all-quotations=true#27095153">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="widthless" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#widthless" aria-label="Link to Width (widthless), I.98">I.98</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Width (widthless)</h2>
+<blockquote>The *widthless road.</blockquote>
+
+</div>
+<div class="source">
+<div>X/2 Wh–Wyzen, p. 114, col. 3, derivative “Widthless”</div>
+<div class="links"><a href="https://archive.org/details/newenglishdictio102murruoft/page/114/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/widthless_adj?tab=factsheet&amp;show-all-quotations=true#14460888">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="warmthless" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#warmthless" aria-label="Link to Warmthless, I.100">I.100</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Warmthless</h2>
+<blockquote>Vain and virtueless and warmthless grown.</blockquote>
+
+</div>
+<div class="source">
+<div>X/2 W–Wezzon, p. 105, col. 3, adjective</div>
+<div class="links"><a href="https://archive.org/details/newenglishdictio102murruoft/page/n466/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/warmthless_adj?tab=factsheet&amp;show-all-quotations=true#14938513">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="tribed" data-witness="print" data-author="no">
+<div><a class="px page-number" href="#tribed" aria-label="Link to Tribe, v. (tribed), I.104">I.104</a><span class="tag">Print only</span></div>
+<div>
+<h2>Tribe, v. (tribed)</h2>
+<blockquote>Her nature may with thine be tribed.</blockquote>
+
+</div>
+<div class="source">
+<div>X/1 Ti–Tz, p. 339, col. 3, verb</div>
+<div class="links"><a href="https://archive.org/details/oedxaarch/page/n350/mode/1up">Read scan</a>
+</div>
+
+</div>
+</article>
+
+<article id="scarf-like" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#scarf-like" aria-label="Link to Scarf, s.¹ (scarf-like), I.109">I.109</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Scarf, s.¹ (scarf-like)</h2>
+<blockquote>Scarf-like and ethereally slight.</blockquote>
+
+</div>
+<div class="source">
+<div>VIII/2, p. 187, col. 3, § 7, attrib. and Comb.</div>
+<div class="links"><a href="https://archive.org/details/newenglishdictio82murruoft/page/187/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/scarf-like_adj?tab=factsheet&amp;show-all-quotations=true#24152020">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="wen-necked" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#wen-necked" aria-label="Link to Wen, s.¹ (wen-necked), I.111">I.111</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Wen, s.¹ (wen-necked)</h2>
+<blockquote>The wen-necked women.</blockquote>
+
+</div>
+<div class="source">
+<div>X/2 W–Wezzon, p. 314, col. 1, § 1 c</div>
+<div class="links"><a href="https://archive.org/details/newenglishdictio102murruoft/page/n675/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/wen_n1?tab=meaning_and_use&amp;show-all-quotations=true#14620969">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="templed" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#templed" aria-label="Link to Templed, I.114">I.114</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Templed</h2>
+<blockquote>We..Rambled such river sides and templed lands.</blockquote>
+
+</div>
+<div class="source">
+<div>IX/2 T–Th, p. 167, col. 2, § 3</div>
+<div class="links"><a href="https://archive.org/details/oed9barch/page/n578/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/templed_adj?tab=factsheet&amp;show-all-quotations=true#18881175">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="sun-side" data-witness="both" data-author="yes">
+<div><a class="px page-number" href="#sun-side" aria-label="Link to Sun (sun-side), I.128">I.128</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Sun (sun-side)</h2>
+<blockquote>And Sun-side Alps all tortuously slip.</blockquote>
+<p class="gloss">The author search on 12 December 2026 returned this citation. Compare “Sunfaced choristers” at I.196.</p>
+</div>
+<div class="source">
+<div>IX/2 Su–Sz, p. 154, col. 2, § 13</div>
+<div class="links"><a href="https://archive.org/details/oed9barch/page/n165/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/sun-side_n?tab=factsheet&amp;show-all-quotations=true#19971616">OED entry</a></div>
+<div>Found by author</div>
+</div>
+</article>
+
+<article id="gigantomachy" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#gigantomachy" aria-label="Link to Gigantomachy, I.128">I.128</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Gigantomachy</h2>
+<blockquote>One is the sculptor, of the statue nice, Or Gigantomachies of rock and ice.</blockquote>
+
+</div>
+<div class="source">
+<div>IV G, p. 159, col. 2, § 2</div>
+<div class="links"><a href="https://archive.org/details/newenglishdictio04murruoft/page/n798/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/gigantomachy_n?tab=factsheet&amp;show-all-quotations=true#3174189">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="goalward" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#goalward" aria-label="Link to Goal, s. (goal-ward), I.131">I.131</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Goal, s. (goal-ward)</h2>
+<blockquote>With a giddy foot and *goal-ward rush.</blockquote>
+
+</div>
+<div class="source">
+<div>IV G, p. 262, col. 3, § 6, attrib. and Comb.</div>
+<div class="links"><a href="https://archive.org/details/oed04arch/page/n903/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/goalward_adj?tab=factsheet&amp;show-all-quotations=true#10708711">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="trunked" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#trunked" aria-label="Link to Trunked, adj., I.132">I.132</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Trunked, adj.</h2>
+<blockquote>The trunkëd forest’s deep Where graces dance.</blockquote>
+
+</div>
+<div class="source">
+<div>X/1 Ti–Tz, p. 429, col. 1, I.1, followed by b</div>
+<div class="links"><a href="https://archive.org/details/oedxaarch/page/n440/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/trunked_adj2?tab=factsheet&amp;show-all-quotations=true#17386114">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="day-drowsiness" data-witness="print" data-author="no">
+<div><a class="px page-number" href="#day-drowsiness" aria-label="Link to Day (day-drowsiness), I.149">I.149</a><span class="tag">Print only</span></div>
+<div>
+<h2>Day (day-drowsiness)</h2>
+<blockquote>*Day-drowsiness—and night’s arousing power.</blockquote>
+
+</div>
+<div class="source">
+<div>III D, p. 51, col. 1, § 23 c</div>
+<div class="links"><a href="https://archive.org/details/oed03arch/page/n66/mode/1up">Read scan</a>
+</div>
+
+</div>
+</article>
+
+<article id="vulgar-viewed" data-witness="print" data-author="no">
+<div><a class="px page-number" href="#vulgar-viewed" aria-label="Link to Vulgar (vulgar-viewed), I.149">I.149</a><span class="tag">Print only</span></div>
+<div>
+<h2>Vulgar (vulgar-viewed)</h2>
+<blockquote>She was not *vulgar-viewed, her thinkings took The selfsame tenor.</blockquote>
+
+</div>
+<div class="source">
+<div>X/2 V, p. 327, col. 3, § 14, Comb.</div>
+<div class="links"><a href="https://archive.org/details/newenglishdictio102murruoft/page/n348/mode/1up">Read scan</a>
+</div>
+
+</div>
+</article>
+
+<article id="a-flesh" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#a-flesh" aria-label="Link to Flesh, s. (a flesh), I.157">I.157</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Flesh, s. (a flesh)</h2>
+<blockquote>Air coloured, scarcely carnate, or a flesh.</blockquote>
+
+</div>
+<div class="source">
+<div>IV F, p. 315, col. 1, § 5 b</div>
+<div class="links"><a href="https://archive.org/details/oed04arch/page/n328/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/flesh_n?tab=factsheet&amp;show-all-quotations=true#4077759">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="shoeward" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#shoeward" aria-label="Link to Shoe (shoeward), I.163">I.163</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Shoe (shoeward)</h2>
+<blockquote>He looked submission with a shoeward eye.</blockquote>
+
+</div>
+<div class="source">
+<div>VIII/2, p. 724, col. 3, § 6 c</div>
+<div class="links"><a href="https://archive.org/details/oed8barch/page/n733/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/shoeward_adv?tab=factsheet&amp;show-all-quotations=true#22962562">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="sap" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#sap" aria-label="Link to Sap, s.⁵, I.164">I.164</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Sap, s.⁵</h2>
+<blockquote>He crowned his head but with another cap Than Cardinal’s—for that he wants no Sap.</blockquote>
+
+</div>
+<div class="source">
+<div>VIII/2, p. 100, col. 3, “A simpleton, a fool”</div>
+<div class="links"><a href="https://archive.org/details/oed8barch/page/n109/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/sap_n5?tab=factsheet&amp;show-all-quotations=true#24234870">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="flambeaued" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#flambeaued" aria-label="Link to Flambeau (flambeaued), I.166">I.166</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Flambeau (flambeaued)</h2>
+<blockquote>Flambeaued folly of the long procession.</blockquote>
+
+</div>
+<div class="source">
+<div>IV F, p. 280, col. 2, derivative “Flambeaued”, adjective</div>
+<div class="links"><a href="https://archive.org/details/oed04arch/page/n293/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/flambeaued_adj?tab=factsheet&amp;show-all-quotations=true#4316828">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="whinge" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#whinge" aria-label="Link to Whinge, s., I.170">I.170</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Whinge, s.</h2>
+<blockquote>With cur-like whinge to such soft cutting whip.</blockquote>
+
+</div>
+<div class="source">
+<div>X/2 Wh–Wyzen, p. 51, col. 3, noun</div>
+<div class="links"><a href="https://archive.org/details/newenglishdictio102murruoft/page/n746/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/whinge_n?tab=factsheet&amp;show-all-quotations=true#14766656">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="sanctuaried" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#sanctuaried" aria-label="Link to Sanctuaried, I.175">I.175</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Sanctuaried</h2>
+<blockquote>If a thought Should cream the blood in sanctuaried court.</blockquote>
+
+</div>
+<div class="source">
+<div>VIII/2, p. 83, col. 3, adjective</div>
+<div class="links"><a href="https://archive.org/details/oed8barch/page/n92/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/sanctuaried_adj?tab=factsheet&amp;show-all-quotations=true#24470580">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="chapelled" data-witness="print" data-author="no">
+<div><a class="px page-number" href="#chapelled" aria-label="Link to Chapelled, I.182">I.182</a><span class="tag">Print only</span></div>
+<div>
+<h2>Chapelled</h2>
+<blockquote>The Chapelled templer.</blockquote>
+
+</div>
+<div class="source">
+<div>II, p. 276, col. 2</div>
+<div class="links"><a href="https://archive.org/details/oed02arch/page/276/mode/1up">Read scan</a>
+</div>
+
+</div>
+</article>
+
+<article id="couchward" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#couchward" aria-label="Link to Couchward, I.182">I.182</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Couchward</h2>
+<blockquote>Care for your couchward path.</blockquote>
+
+</div>
+<div class="source">
+<div>II, p. 1049, col. 2</div>
+<div class="links"><a href="https://archive.org/details/oed02arch/page/1049/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/couchward_adv?tab=factsheet&amp;show-all-quotations=true#8050006">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="sun" data-witness="print" data-author="no">
+<div><a class="px page-number" href="#sun" aria-label="Link to Sun (sunfaced), I.196">I.196</a><span class="tag">Print only</span></div>
+<div>
+<h2>Sun (sunfaced)</h2>
+<blockquote>Sunfaced choristers.</blockquote>
+<p class="gloss">The printed credit breaks the pseudonym across two lines. Compare Sun-side on dictionary p. 154.</p>
+</div>
+<div class="source">
+<div>IX/2, section Su–Sz, p. 153, col. 2, group c</div>
+<div class="links"><a href="https://archive.org/details/oed9barch/page/n164/mode/1up">Read scan</a>
+</div>
+
+</div>
+</article>
+
+<article id="unbusy" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#unbusy" aria-label="Link to Unbusy, I.196">I.196</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Unbusy</h2>
+<blockquote>If bigotted, or most unbusy herd, O’er stocked with time and talent, were preferred.</blockquote>
+
+</div>
+<div class="source">
+<div>X/1, section U, p. 73, col. 2</div>
+<div class="links"><a href="https://archive.org/details/oedxaarch/page/n654/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/unbusy_adj?tab=factsheet&amp;show-all-quotations=true#17049937">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="fringy" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#fringy" aria-label="Link to Fringy, I.206">I.206</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Fringy</h2>
+<blockquote>Fluttering as the mantle’s fringy rim.</blockquote>
+
+</div>
+<div class="source">
+<div>IV F, p. 552, col. 2, § 2</div>
+<div class="links"><a href="https://archive.org/details/oed04arch/page/n565/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/fringy_adj?tab=factsheet&amp;show-all-quotations=true#3738139">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="hearthward" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#hearthward" aria-label="Link to Hearthward, I.206">I.206</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Hearthward</h2>
+<blockquote>Hag of the hearthward cringe and tripod stool.</blockquote>
+
+</div>
+<div class="source">
+<div>V/1, p. 165, col. 2, adjective, b</div>
+<div class="links"><a href="https://archive.org/details/newenglishdicpt105murruoft/page/165/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/hearthward_adv?tab=factsheet&amp;show-all-quotations=true#1899810">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="sarcophage" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#sarcophage" aria-label="Link to Sarcophage, I.210">I.210</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Sarcophage</h2>
+<blockquote>Yon vermined Sarcophage.</blockquote>
+<p class="gloss">The dictionary also quotes these words under Vermined at I.210. Each headword has its own record. The source link points to a replacement scan. The earlier link is retained for reference.</p>
+</div>
+<div class="source">
+<div>VIII/2, p. 109, col. 2</div>
+<div class="links"><a href="https://archive.org/details/newenglishdictio82murruoft/page/109/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/sarcophage_n?tab=factsheet&amp;show-all-quotations=true#24256365">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="vermined" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#vermined" aria-label="Link to Vermined, I.210">I.210</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Vermined</h2>
+<blockquote>Yon vermined Sarcophage.</blockquote>
+<p class="gloss">The dictionary also quotes these words under Sarcophage at I.210. Each headword has its own record.</p>
+</div>
+<div class="source">
+<div>X/2, section V, p. 136, col. 2</div>
+<div class="links"><a href="https://archive.org/details/newenglishdictio102murruoft/page/n157/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/vermined_adj?tab=factsheet&amp;show-all-quotations=true#15752857">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="idol-anchored" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#idol-anchored" aria-label="Link to Idol (idol-anchored), I.211">I.211</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Idol (idol-anchored)</h2>
+<blockquote>A heathen lamp supplies With meagre beam his *Idol-anchored eyes.</blockquote>
+
+</div>
+<div class="source">
+<div>V/2, p. 25, col. 3, § 10 e</div>
+<div class="links"><a href="https://archive.org/details/newenglishdicpt205murruoft/page/25/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/idol_n?tab=factsheet&amp;show-all-quotations=true#919178">OED entry</a></div>
+
+</div>
+</article>
+
+<article id="dump" data-witness="both" data-author="no">
+<div><a class="px page-number" href="#dump" aria-label="Link to Dump, adj., No page">No page</a><span class="tag">Print and online</span></div>
+<div>
+<h2>Dump, adj.</h2>
+<blockquote>An heiress doughy-like and dump.</blockquote>
+<p class="gloss">The printed citation gives no page number. Its position in the book is unknown.</p>
+</div>
+<div class="source">
+<div>III D, p. 714, col. 1, § 2</div>
+<div class="links"><a href="https://archive.org/details/oed03arch/page/n729/mode/1up">Read scan</a>
+<a href="https://www.oed.com/dictionary/dump_adj?tab=factsheet&amp;show-all-quotations=true#6109799">OED entry</a></div>
+
+</div>
+</article>
+
+</section>
+<p class="back"><a href="/meanderings-of-memory/leads/">Explore the leads</a><a href="/meanderings-of-memory/join/">Share a source or correction</a></p>
+</main>
+
+<footer>
+<div class="wrap foot">
+<div>Find Lost Books is a volunteer project by <a href="/how-it-works/#author">Antonio</a>, <a href="https://x.com/farmerathlete">@farmerathlete</a> on X. No reward is offered. Credit goes to whoever&rsquo;s work is verified. Texts, data and drawings may be reused under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and the code under the MIT licence.</div>
+<div class="px"><a href="/how-it-works/">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks">History on GitHub</a><a href="mailto:antonio@findlostbooks.com">antonio@findlostbooks.com</a></div>
+</div>
+</footer>
+
+</div>
+<script src="/assets/concordance.js" defer></script>
+</body>
+</html>

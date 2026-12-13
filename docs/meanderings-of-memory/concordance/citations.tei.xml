@@ -1,0 +1,671 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Meanderings of Memory, 1852. A concordance of dictionary citations and reading slips</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Find Lost Books. Evidence reviewed on 12 December 2026. Public edition prepared on 13 December 2026.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>This inventory records 55 dictionary citations and two parallel manuscript slips. The cited pages belong to Meanderings of Memory (1852). Each primary reference points to the source of its transcription. Historical print takes precedence where available. The two slips remain separate witnesses. Spelling, editorial asterisks and double stops are retained. No verse divisions have been inferred.</p>
+        <p>The public Oxford English Dictionary quotation search returned 44 records by work and three of those by author on 12 December 2026. Of 54 printed citations, 43 matched the work search. The remaining eleven have individual search links. Search coverage can change. <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=Meanderings+of+Memory&amp;textTermOpt0=QuotWork">Search by work</ref>. <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=Nightlark&amp;textTermOpt0=QuotAuthor">Search by author</ref>.</p>
+        <p>The citation subtype distinguishes print with an online match (both), print without a match (print), the online excerpt alone (online) and manuscript slips (slip). The reference to I.75 has low certainty. Dump has no cited page. The same words can occur under more than one dictionary heading.</p>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <cit type="quotation" xml:id="q-unshooned" subtype="print">
+        <quote>Worn As weary nakedness, *unshooned, unshorn.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.5</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oedxaarch/page/n613/mode/1up" type="source">Un- (unshooned) • X/1 U, p. 32, col. 3, § 9</ref>
+        <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=weary+nakedness&amp;textTermOpt0=QuotText" type="query">weary nakedness</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-foodlessness" subtype="both">
+        <quote>Galls them no more their foodlessness or fag.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.10</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed04arch/page/n410/mode/1up" type="source">Foodless (foodlessness) • IV F, p. 397, col. 3, derivative “Foodlessness”</ref>
+        <ref target="https://www.oed.com/dictionary/foodlessness_n?tab=factsheet&amp;show-all-quotations=true#3961298" type="entry">foodlessness, n.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-lumps" subtype="both">
+        <quote>I the mattress spread, And equal lay whatever lumps the bed.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.12</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed6aarch/page/n512/mode/1up" type="source">Lump, v.³ • VI/1, p. 499, col. 3, § 1 b</ref>
+        <ref target="https://www.oed.com/dictionary/lump_v3?tab=factsheet&amp;show-all-quotations=true#38703016" type="entry">lump, v.³</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-dyke-cloistered" subtype="both">
+        <quote>Dyke-cloistered Taddington, of cold intense.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.15</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed03arch/page/n374/mode/1up" type="source">Dike, dyke (dyke-cloistered) • III D, p. 359, col. 1, § 10, attrib. and Comb.</ref>
+        <ref target="https://www.oed.com/dictionary/dike_n1?tab=factsheet&amp;show-all-quotations=true#6792553" type="entry">dike, n.¹</ref>
+        <note>Separate from the I.57 citation in the same print column.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-unmental" subtype="print">
+        <quote>A thing *unmental, mannerless and crude.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.15</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oedxaarch/page/n612/mode/1up" type="source">Un- (unmental) • X/1 U, p. 31, col. 1, § 7</ref>
+        <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=mannerless+and+crude&amp;textTermOpt0=QuotText" type="query">mannerless and crude</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-rabbit" subtype="print">
+        <quote>Beer never bound him rabbiting again.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.20</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed8aarch/page/n96/mode/1up" type="source">Rabbit, v.¹ (rabbiting) • VIII/1, p. 83, col. 3, § 1</ref>
+        <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=bound+him+rabbiting&amp;textTermOpt0=QuotText" type="query">bound him rabbiting</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-peacelessness" subtype="both">
+        <quote>Coins that were tinkled, ever shook In pouch of peacelessness.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.20</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed07arch/page/584/mode/1up" type="source">Peaceless (peacelessness) • VII, p. 584, col. 1, derivative “Peacelessness”</ref>
+        <ref target="https://www.oed.com/dictionary/peacelessness_n?tab=factsheet&amp;show-all-quotations=true#31333004" type="entry">peacelessness, n.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-transplanter" subtype="both">
+        <quote>So thence uprooted with transplanter care, In other soil it scents another air.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.21</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oedxaarch/page/n286/mode/1up" type="source">Transplanter • X/1 Ti–Tz, p. 275, col. 3, § 1, attributive use</ref>
+        <ref target="https://www.oed.com/dictionary/transplanter_n?tab=factsheet&amp;show-all-quotations=true#17665738" type="entry">transplanter, n.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-rebrutalized" subtype="both">
+        <quote>O too *rebrutalized! oh too bereaved!</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.21</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdicpt108murruoft/page/188/mode/1up" type="source">Re- (rebrutalized) • VIII/1, p. 188, col. 1, § 5 b</ref>
+        <ref target="https://www.oed.com/dictionary/rebrutalize_v?tab=factsheet&amp;show-all-quotations=true#26798531" type="entry">rebrutalize, v.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-reliefless" subtype="both">
+        <quote>Alone reliefless in thy cold distress.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.23</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdicpt108murruoft/page/408/mode/1up" type="source">Reliefless • VIII/1, p. 408, col. 1, adjective</ref>
+        <ref target="https://www.oed.com/dictionary/reliefless_adj?tab=factsheet&amp;show-all-quotations=true#25985084" type="entry">reliefless, adj.</ref>
+        <ref target="https://archive.org/details/oed8aarch/page/n421/mode/1up" type="prior">Earlier reference</ref>
+        <note>The source link points to a replacement scan. The earlier link is retained for reference.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-tribunalled" subtype="both">
+        <quote>Tribunalled judge, he weds the weaker cause, Holds sternly up as he lays down the laws.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.32</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oedxaarch/page/n352/mode/1up" type="source">Tribunal (tribunalled) • X/1 Ti–Tz, p. 341, col. 1, derivative “Tribunalled”</ref>
+        <ref target="https://www.oed.com/dictionary/tribunalled_adj?tab=factsheet&amp;show-all-quotations=true#17805938" type="entry">tribunalled, adj.</ref>
+        <note>The dictionary prints the words continuously. A verse break after “cause” is conjectural.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-epistled" subtype="both">
+        <quote>’Tis noted down—Epistled to the Duke.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.35</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed03arch/page/n1001/mode/1up" type="source">Epistle, v. (epistled) • III E, p. 246, col. 2, § 2 b</ref>
+        <ref target="https://www.oed.com/dictionary/epistle_v?tab=factsheet&amp;show-all-quotations=true#5350176" type="entry">epistle, v.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-extemporizer" subtype="both">
+        <quote>Matter to sustain The staggering extemporizer’s pain.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.47</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed03arch/page/n1210/mode/1up" type="source">Extemporize (extemporizer) • III E, p. 455, col. 3, derived in -er</ref>
+        <ref target="https://www.oed.com/dictionary/extemporizer_n?tab=factsheet&amp;show-all-quotations=true#4843239" type="entry">extemporizer, n.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-scavage" subtype="both">
+        <quote>The brain will scavage and the breast unstuff.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.56</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed8barch/page/n205/mode/1up" type="source">Scavage • VIII/2, p. 196, col. 1</ref>
+        <ref target="https://www.oed.com/dictionary/scavage_v?tab=factsheet&amp;show-all-quotations=true#24171054" type="entry">scavage, v.</ref>
+        <note>Compare Unstuff at I.56. The citation under Scavage omits the bracketed word found there.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-unstuff" subtype="both">
+        <quote>The brain [it] will scavage and the breast unstuff.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.56</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oedxaarch/page/n938/mode/1up" type="source">Unstuff • X/1, section U, p. 357, col. 2</ref>
+        <ref target="https://www.oed.com/dictionary/unstuff_v?tab=factsheet&amp;show-all-quotations=true#16402463" type="entry">unstuff, v.</ref>
+        <note>Compare Scavage at I.56. Only the citation under Unstuff includes editorial “[it]”.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-dikeside" subtype="both">
+        <quote>The dikeside watch when Midnight-feeders stray.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.57</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed03arch/page/n374/mode/1up" type="source">Dike (dikeside) • III, section D, p. 359, col. 1</ref>
+        <ref target="https://www.oed.com/dictionary/dike-side_n?tab=factsheet&amp;show-all-quotations=true#6792561" type="entry">dike-side, n.</ref>
+        <note>The reference uses Ibid. See the I.15 citation in the same column.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-rheumatize" subtype="both">
+        <quote>Raw November’s rheumatizing grass.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.57</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed8aarch/page/n641/mode/1up" type="source">Rheumatize • VIII/1, p. 628, col. 3</ref>
+        <ref target="https://www.oed.com/dictionary/rheumatizing_adj?tab=factsheet&amp;show-all-quotations=true#25598193" type="entry">rheumatizing, adj.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-slippery-bellied" subtype="both">
+        <quote>Thou silvery-backed, and slippery-bellied Eel.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.64</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed9aarch/page/n232/mode/1up" type="source">Slippery (slippery-bellied) • IX/1, p. 223, col. 3, § 9, Comb.</ref>
+        <ref target="https://www.oed.com/dictionary/slippery-bellied_adj?tab=factsheet&amp;show-all-quotations=true#22262321" type="entry">slippery-bellied, adj.</ref>
+        <note type="authorSearch">The author search for Nightlark also returned this citation.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-cockabundy" subtype="print">
+        <quote>Who can trim a cock-
+abundy, turn a rod with him?</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.65</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed02arch/page/568/mode/1up" type="source">Cock-a-bondy • II, p. 568, col. 1, name of the artificial fishing fly</ref>
+        <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=turn+a+rod+with+him&amp;textTermOpt0=QuotText" type="query">turn a rod with him</ref>
+        <note>The break in cock-abundy is a dictionary line ending.</note>
+      </cit>
+      <cit type="slip" xml:id="q-inscr-ms" subtype="slip">
+        <quote>a margin stone I crave
+Inscriptionless, or chiselled by the wave</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.71</citedRange>
+        </bibl>
+        <ref target="https://s3.eu-west-1.amazonaws.com/com.idmgroup.oed100.sounds.prod/wp-content/uploads/Meanderings-slip.jpg" type="source">Inscriptionless • Reading slip attributed to Edward Peacock, vol. I, p. 71</ref>
+        <note>The slip and print both cite I.71. Capitalisation and punctuation differ.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-inscr-print" subtype="both">
+        <quote>A margin stone I crave Inscriptionless, or chiselled by the wave.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.71</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdicpt205murruoft/page/329/mode/1up" type="source">Inscriptionless • V, section I, p. 329, col. 1</ref>
+        <ref target="https://www.oed.com/dictionary/inscriptionless_adj?tab=factsheet&amp;show-all-quotations=true#329490" type="entry">inscriptionless, adj.</ref>
+        <note>Compare the parallel reading slip for I.71.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-revirg-2015" subtype="online">
+        <quote>Where that cosmetic..Shall e'er revirginize that brow's abuse.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="low">I.75</citedRange>
+        </bibl>
+        <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=Meanderings+of+Memory&amp;textTermOpt0=QuotWork" type="source">Revirginize • OED Online, quotation search, revirginize, v.</ref>
+        <ref target="https://www.oed.com/dictionary/revirginize_v?tab=factsheet&amp;show-all-quotations=true#177023701" type="entry">revirginize, v.</ref>
+        <ref target="https://web.archive.org/web/20151024070358/http://www.oed.com/search?browseType=sortAlpha&amp;case-insensitive=true&amp;f_0=-+Quotation+Title&amp;nearDistance=1&amp;ordered=false&amp;page=1&amp;pageSize=100&amp;q_0=meanderings&amp;scope=ENTRY&amp;sort=entry&amp;type=dictionarysearch" type="prior">Earlier reference</ref>
+        <note>The reported page I.75 remains uncertain. A project note cites result 26 from 24 October 2015. The archived page could not be reopened. The search on 12 December 2026 gave the excerpt and year but omitted the page. The two dots mark a gap.</note>
+        <note type="authorSearch">The author search for Nightlark also returned this citation.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-uncelestialized" subtype="print">
+        <quote>Hope, *uncelestialized by heathen hand.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.76</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oedxaarch/page/n613/mode/1up" type="source">Un- (uncelestialized) • X/1 U, p. 32, col. 2, § 8 a (c)</ref>
+        <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=uncelestialized&amp;textTermOpt0=QuotText" type="query">uncelestialized</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-fancy" subtype="both">
+        <quote>The *fancy-grazing herds of freedom’s pen.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.79</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed04arch/page/n74/mode/1up" type="source">Fancy • IV, section F, p. 61, col. 2</ref>
+        <ref target="https://www.oed.com/dictionary/fancy-grazing_adj?tab=factsheet&amp;show-all-quotations=true#4740774" type="entry">fancy-grazing, adj.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-full" subtype="both">
+        <quote>Where *full-dug foragers at evening meet In Cow-bell concert.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.79</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed04arch/page/n603/mode/1up" type="source">Full • IV, section F, p. 590, col. 2</ref>
+        <ref target="https://www.oed.com/dictionary/full_adj?tab=factsheet&amp;show-all-quotations=true#3532722" type="entry">full, adj., n.², &amp; adv.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-trouse" subtype="print">
+        <quote>The belted blouse Of velvet black, and closely-fitting trouse.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.86</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oedxaarch/page/n419/mode/1up" type="source">Trouse • X/1 Ti–Tz, p. 408, col. 2, singular form</ref>
+        <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=the+belted+blouse&amp;textTermOpt0=QuotText" type="query">the belted blouse</ref>
+      </cit>
+      <cit type="slip" xml:id="q-slip" subtype="slip">
+        <quote>When the weeder maid <gap reason="unclear" /> her spare time in the droop ash shade</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.87</citedRange>
+        </bibl>
+        <ref target="https://themakersoftheoed.wordpress.com/wp-content/uploads/2024/02/peacock.jpg" type="source">Droop • Reading slip attributed to Edward Peacock, vol. I, p. 87</ref>
+        <note>The reading between “maid” and “her” remains uncertain. The printed quotation is shorter.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-droop" subtype="both">
+        <quote>In the droop ash shade.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.87</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed03arch/page/n693/mode/1up" type="source">Droop • III, section D, p. 678, col. 2</ref>
+        <ref target="https://www.oed.com/dictionary/droop_adj?tab=factsheet&amp;show-all-quotations=true#6021922" type="entry">droop, adj.</ref>
+        <note>The reading slip preserves additional words before the printed excerpt.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-rape" subtype="both">
+        <quote>With art’s refinement he would..rape the soul.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.87</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed8aarch/page/n163/mode/1up" type="source">Rape, v.² • VIII/1, p. 150, col. 1, § 4</ref>
+        <ref target="https://www.oed.com/dictionary/rape_v2?tab=factsheet&amp;show-all-quotations=true#27095153" type="entry">rape, v.²</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-widthless" subtype="both">
+        <quote>The *widthless road.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.98</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdictio102murruoft/page/114/mode/1up" type="source">Width (widthless) • X/2 Wh–Wyzen, p. 114, col. 3, derivative “Widthless”</ref>
+        <ref target="https://www.oed.com/dictionary/widthless_adj?tab=factsheet&amp;show-all-quotations=true#14460888" type="entry">widthless, adj.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-warmthless" subtype="both">
+        <quote>Vain and virtueless and warmthless grown.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.100</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdictio102murruoft/page/n466/mode/1up" type="source">Warmthless • X/2 W–Wezzon, p. 105, col. 3, adjective</ref>
+        <ref target="https://www.oed.com/dictionary/warmthless_adj?tab=factsheet&amp;show-all-quotations=true#14938513" type="entry">warmthless, adj.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-tribed" subtype="print">
+        <quote>Her nature may with thine be tribed.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.104</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oedxaarch/page/n350/mode/1up" type="source">Tribe, v. (tribed) • X/1 Ti–Tz, p. 339, col. 3, verb</ref>
+        <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=thine+be+tribed&amp;textTermOpt0=QuotText" type="query">thine be tribed</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-scarf-like" subtype="both">
+        <quote>Scarf-like and ethereally slight.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.109</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdictio82murruoft/page/187/mode/1up" type="source">Scarf, s.¹ (scarf-like) • VIII/2, p. 187, col. 3, § 7, attrib. and Comb.</ref>
+        <ref target="https://www.oed.com/dictionary/scarf-like_adj?tab=factsheet&amp;show-all-quotations=true#24152020" type="entry">scarf-like, adj.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-wen-necked" subtype="both">
+        <quote>The wen-necked women.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.111</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdictio102murruoft/page/n675/mode/1up" type="source">Wen, s.¹ (wen-necked) • X/2 W–Wezzon, p. 314, col. 1, § 1 c</ref>
+        <ref target="https://www.oed.com/dictionary/wen_n1?tab=meaning_and_use&amp;show-all-quotations=true#14620969" type="entry">wen, n.¹</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-templed" subtype="both">
+        <quote>We..Rambled such river sides and templed lands.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.114</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed9barch/page/n578/mode/1up" type="source">Templed • IX/2 T–Th, p. 167, col. 2, § 3</ref>
+        <ref target="https://www.oed.com/dictionary/templed_adj?tab=factsheet&amp;show-all-quotations=true#18881175" type="entry">templed, adj.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-sun-side" subtype="both">
+        <quote>And Sun-side Alps all tortuously slip.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.128</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed9barch/page/n165/mode/1up" type="source">Sun (sun-side) • IX/2 Su–Sz, p. 154, col. 2, § 13</ref>
+        <ref target="https://www.oed.com/dictionary/sun-side_n?tab=factsheet&amp;show-all-quotations=true#19971616" type="entry">sun side, n.</ref>
+        <note>The author search on 12 December 2026 returned this citation. Compare “Sunfaced choristers” at I.196.</note>
+        <note type="authorSearch">The author search for Nightlark also returned this citation.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-gigantomachy" subtype="both">
+        <quote>One is the sculptor, of the statue nice, Or Gigantomachies of rock and ice.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.128</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdictio04murruoft/page/n798/mode/1up" type="source">Gigantomachy • IV G, p. 159, col. 2, § 2</ref>
+        <ref target="https://www.oed.com/dictionary/gigantomachy_n?tab=factsheet&amp;show-all-quotations=true#3174189" type="entry">gigantomachy, n.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-goalward" subtype="both">
+        <quote>With a giddy foot and *goal-ward rush.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.131</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed04arch/page/n903/mode/1up" type="source">Goal, s. (goal-ward) • IV G, p. 262, col. 3, § 6, attrib. and Comb.</ref>
+        <ref target="https://www.oed.com/dictionary/goalward_adj?tab=factsheet&amp;show-all-quotations=true#10708711" type="entry">goalward, adj. &amp; adv.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-trunked" subtype="both">
+        <quote>The trunkëd forest’s deep Where graces dance.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.132</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oedxaarch/page/n440/mode/1up" type="source">Trunked, adj. • X/1 Ti–Tz, p. 429, col. 1, I.1, followed by b</ref>
+        <ref target="https://www.oed.com/dictionary/trunked_adj2?tab=factsheet&amp;show-all-quotations=true#17386114" type="entry">trunked, adj.²</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-day-drowsiness" subtype="print">
+        <quote>*Day-drowsiness—and night’s arousing power.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.149</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed03arch/page/n66/mode/1up" type="source">Day (day-drowsiness) • III D, p. 51, col. 1, § 23 c</ref>
+        <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=arousing+power&amp;textTermOpt0=QuotText" type="query">arousing power</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-vulgar-viewed" subtype="print">
+        <quote>She was not *vulgar-viewed, her thinkings took The selfsame tenor.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.149</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdictio102murruoft/page/n348/mode/1up" type="source">Vulgar (vulgar-viewed) • X/2 V, p. 327, col. 3, § 14, Comb.</ref>
+        <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=her+thinkings+took&amp;textTermOpt0=QuotText" type="query">her thinkings took</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-a-flesh" subtype="both">
+        <quote>Air coloured, scarcely carnate, or a flesh.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.157</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed04arch/page/n328/mode/1up" type="source">Flesh, s. (a flesh) • IV F, p. 315, col. 1, § 5 b</ref>
+        <ref target="https://www.oed.com/dictionary/flesh_n?tab=factsheet&amp;show-all-quotations=true#4077759" type="entry">flesh, n.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-shoeward" subtype="both">
+        <quote>He looked submission with a shoeward eye.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.163</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed8barch/page/n733/mode/1up" type="source">Shoe (shoeward) • VIII/2, p. 724, col. 3, § 6 c</ref>
+        <ref target="https://www.oed.com/dictionary/shoeward_adv?tab=factsheet&amp;show-all-quotations=true#22962562" type="entry">shoeward, adv. &amp; adj.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-sap" subtype="both">
+        <quote>He crowned his head but with another cap Than Cardinal’s—for that he wants no Sap.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.164</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed8barch/page/n109/mode/1up" type="source">Sap, s.⁵ • VIII/2, p. 100, col. 3, “A simpleton, a fool”</ref>
+        <ref target="https://www.oed.com/dictionary/sap_n5?tab=factsheet&amp;show-all-quotations=true#24234870" type="entry">sap, n.⁵</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-flambeaued" subtype="both">
+        <quote>Flambeaued folly of the long procession.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.166</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed04arch/page/n293/mode/1up" type="source">Flambeau (flambeaued) • IV F, p. 280, col. 2, derivative “Flambeaued”, adjective</ref>
+        <ref target="https://www.oed.com/dictionary/flambeaued_adj?tab=factsheet&amp;show-all-quotations=true#4316828" type="entry">flambeaued, adj.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-whinge" subtype="both">
+        <quote>With cur-like whinge to such soft cutting whip.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.170</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdictio102murruoft/page/n746/mode/1up" type="source">Whinge, s. • X/2 Wh–Wyzen, p. 51, col. 3, noun</ref>
+        <ref target="https://www.oed.com/dictionary/whinge_n?tab=factsheet&amp;show-all-quotations=true#14766656" type="entry">whinge, n.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-sanctuaried" subtype="both">
+        <quote>If a thought Should cream the blood in sanctuaried court.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.175</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed8barch/page/n92/mode/1up" type="source">Sanctuaried • VIII/2, p. 83, col. 3, adjective</ref>
+        <ref target="https://www.oed.com/dictionary/sanctuaried_adj?tab=factsheet&amp;show-all-quotations=true#24470580" type="entry">sanctuaried, adj.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-chapelled" subtype="print">
+        <quote>The Chapelled templer.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.182</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed02arch/page/276/mode/1up" type="source">Chapelled • II, p. 276, col. 2</ref>
+        <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=chapelled+templer&amp;textTermOpt0=QuotText" type="query">chapelled templer</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-couchward" subtype="both">
+        <quote>Care for your couchward path.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.182</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed02arch/page/1049/mode/1up" type="source">Couchward • II, p. 1049, col. 2</ref>
+        <ref target="https://www.oed.com/dictionary/couchward_adv?tab=factsheet&amp;show-all-quotations=true#8050006" type="entry">couchward, adv. &amp; adj.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-sun" subtype="print">
+        <quote>Sunfaced choristers.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.196</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed9barch/page/n164/mode/1up" type="source">Sun (sunfaced) • IX/2, section Su–Sz, p. 153, col. 2, group c</ref>
+        <ref target="https://www.oed.com/search/advanced/Quotations?textTermText0=sunfaced+choristers&amp;textTermOpt0=QuotText" type="query">sunfaced choristers</ref>
+        <note>The printed credit breaks the pseudonym across two lines. Compare Sun-side on dictionary p. 154.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-unbusy" subtype="both">
+        <quote>If bigotted, or most unbusy herd, O’er stocked with time and talent, were preferred.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.196</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oedxaarch/page/n654/mode/1up" type="source">Unbusy • X/1, section U, p. 73, col. 2</ref>
+        <ref target="https://www.oed.com/dictionary/unbusy_adj?tab=factsheet&amp;show-all-quotations=true#17049937" type="entry">unbusy, adj.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-fringy" subtype="both">
+        <quote>Fluttering as the mantle’s fringy rim.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.206</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/oed04arch/page/n565/mode/1up" type="source">Fringy • IV F, p. 552, col. 2, § 2</ref>
+        <ref target="https://www.oed.com/dictionary/fringy_adj?tab=factsheet&amp;show-all-quotations=true#3738139" type="entry">fringy, adj.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-hearthward" subtype="both">
+        <quote>Hag of the hearthward cringe and tripod stool.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.206</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdicpt105murruoft/page/165/mode/1up" type="source">Hearthward • V/1, p. 165, col. 2, adjective, b</ref>
+        <ref target="https://www.oed.com/dictionary/hearthward_adv?tab=factsheet&amp;show-all-quotations=true#1899810" type="entry">hearthward, adv. &amp; adj.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-sarcophage" subtype="both">
+        <quote>Yon vermined Sarcophage.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.210</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdictio82murruoft/page/109/mode/1up" type="source">Sarcophage • VIII/2, p. 109, col. 2</ref>
+        <ref target="https://www.oed.com/dictionary/sarcophage_n?tab=factsheet&amp;show-all-quotations=true#24256365" type="entry">sarcophage, n.</ref>
+        <ref target="https://archive.org/details/oed8barch/page/n118/mode/1up" type="prior">Earlier reference</ref>
+        <note>The dictionary also quotes these words under Vermined at I.210. Each headword has its own record. The source link points to a replacement scan. The earlier link is retained for reference.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-vermined" subtype="both">
+        <quote>Yon vermined Sarcophage.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.210</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdictio102murruoft/page/n157/mode/1up" type="source">Vermined • X/2, section V, p. 136, col. 2</ref>
+        <ref target="https://www.oed.com/dictionary/vermined_adj?tab=factsheet&amp;show-all-quotations=true#15752857" type="entry">vermined, adj.</ref>
+        <note>The dictionary also quotes these words under Sarcophage at I.210. Each headword has its own record.</note>
+      </cit>
+      <cit type="quotation" xml:id="q-idol-anchored" subtype="both">
+        <quote>A heathen lamp supplies With meagre beam his *Idol-anchored eyes.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+          <citedRange unit="page" cert="high">I.211</citedRange>
+        </bibl>
+        <ref target="https://archive.org/details/newenglishdicpt205murruoft/page/25/mode/1up" type="source">Idol (idol-anchored) • V/2, p. 25, col. 3, § 10 e</ref>
+        <ref target="https://www.oed.com/dictionary/idol_n?tab=factsheet&amp;show-all-quotations=true#919178" type="entry">idol, n.</ref>
+      </cit>
+      <cit type="quotation" xml:id="q-dump" subtype="both">
+        <quote>An heiress doughy-like and dump.</quote>
+        <bibl>
+          <author>Nightlark</author>
+          <title>Meanderings of Memory</title>
+          <date when="1852">1852</date>
+        </bibl>
+        <ref target="https://archive.org/details/oed03arch/page/n729/mode/1up" type="source">Dump, adj. • III D, p. 714, col. 1, § 2</ref>
+        <ref target="https://www.oed.com/dictionary/dump_adj?tab=factsheet&amp;show-all-quotations=true#6109799" type="entry">dump, adj.</ref>
+        <note>The printed citation gives no page number. Its position in the book is unknown.</note>
+      </cit>
+    </body>
+  </text>
+</TEI>

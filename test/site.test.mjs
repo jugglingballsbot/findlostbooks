@@ -349,3 +349,41 @@ test('nothing private is built into the site', () => {
     for (const address of read(out, f).match(/[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g) || []) assert.equal(address, PROJECT_ADDRESS, f + ' gives an email address that is not the project’s own');
   }
 });
+
+test('a shared letter keeps one address and a project note leaves the original search intact', () => {
+  const data = tempData({ open: true });
+  const letter = path.join(data, BOOK, 'letters', 'W-01.json');
+  const entry = path.join(data, BOOK, 'ledger', 'D-01.json');
+  const original = JSON.parse(read(entry));
+  const note = { date: '2026-12-11', text: 'A separate inspection of the last two pages.' };
+  fs.writeFileSync(letter, JSON.stringify({ ...JSON.parse(read(letter)), related_leads: ['L-01'] }));
+  fs.writeFileSync(entry, JSON.stringify({ ...original, editorial_note: note }));
+  const out = build(data);
+  const leads = feed(out, 'leads.json').leads;
+  for (const id of ['L-01', 'L-05']) {
+    const lead = leads.find(l => l.id === id);
+    assert.deepEqual(lead.letters.map(w => w.id), ['W-01']);
+    const html = read(out, new URL(lead.url).pathname, 'index.html');
+    assert.equal(html.split('href="/' + BOOK + '/letters/W-01/"').length - 1, 1);
+  }
+  const saved = feed(out, 'ledger.json').entries.find(e => e.id === original.id);
+  assert.equal(saved.how, original.how);
+  assert.deepEqual(saved.editorial_note, note);
+  assert.ok(words(read(out, BOOK, 'ledger', 'D-01', 'index.html')).includes(note.text));
+});
+
+test('the concordance has one address per witness and can be read without scripts', () => {
+  const out = build(tempData({ open: true }));
+  const page = read(out, BOOK, 'concordance', 'index.html');
+  const rows = JSON.parse(read(out, BOOK, 'concordance', 'concordance.json'));
+  assert.equal(rows.length, 57);
+  assert.equal(new Set(rows.map(r => r.id)).size, rows.length);
+  assert.equal(rows.filter(r => r.title_search === 'yes').length, 44);
+  assert.equal(rows.filter(r => r.author_search === 'yes').length, 3);
+  assert.equal(rows.filter(r => r.witness === 'slip').length, 2);
+  for (const row of rows) assert.equal(page.split('<article id="' + row.id + '"').length - 1, 1);
+  assert.match(words(page), /I\.75\?/);
+  assert.match(words(page), /No page/);
+  assert.ok(has(out, BOOK, 'concordance', 'concordance.csv'));
+  assert.ok(has(out, BOOK, 'concordance', 'citations.tei.xml'));
+});

@@ -15,7 +15,7 @@
     {
       "n": 1,
       "title": "Ask the British Library if its Puttick & Simpson set covers the sale of 21–22 January 1920",
-      "detail": "For lot 343, p. 21: any vendor mark, buyer, price or further titles. Get a quote before ordering images.",
+      "detail": "For lot 343, p. 21: any vendor mark, buyer, price or further titles. Get a quote before ordering images. See draft W-04.",
       "state": "open"
     },
     {
@@ -27,13 +27,13 @@
     {
       "n": 3,
       "title": "Compare the vendor marks against lots 343, 369 and 376 in a marked copy of the 1920 sale",
-      "detail": "Also test both sides of 327/328 and 402/403. A shared mark would not identify the unnamed books.",
+      "detail": "Compare lot 347 (F-29), then both sides of 327/328 and 402/403. Peacock subscribed to Lower’s book. The owner of this copy is unknown. A shared mark would not identify the unnamed books.",
       "state": "open"
     },
     {
       "n": 4,
       "title": "Ask Bernard Quaritch’s archive for a marked catalogue of the 22 January 1920 sale",
-      "detail": "Locate it by lots 380 and 446, which Quaritch bought. Ask for p. 21 with margins, from lot 341 to below 343.",
+      "detail": "Locate it by lots 380 and 446, which Quaritch bought. Ask for p. 21 with margins, from lot 341 to below 343. See draft W-05.",
       "state": "open"
     },
     {
@@ -45,7 +45,7 @@
     {
       "n": 6,
       "title": "Ask the Bodleian to check 2591 d.3 (1919–1923) for the sale of 21–22 January 1920",
-      "detail": "Page 21, lot 343, both margins and any interleaf; check lot 341 for Heffer first.",
+      "detail": "Page 21, lot 343, both margins and any interleaf; check lot 341 for Heffer first. See draft W-03.",
       "state": "open"
     }
   ],
@@ -89,6 +89,10 @@
     {
       "date": "2026-12-12",
       "text": "A purchase slip numbered 343 in the Wellcome files belongs to a sale of drawings on 5 December 1919, not to the book lot of 22 January 1920."
+    },
+    {
+      "date": "2026-12-13",
+      "text": "The three draft enquiries are shared with L-01. The Harvard Byron in F-27 is a comparison copy. The buyer and consignor of lot 343 remain unidentified."
     }
   ]
 }

@@ -1,0 +1,53 @@
+<main class="page">
+<header class="record">
+<div class="px"><a href="Book.dc.html">Meanderings of Memory</a> &nbsp; / &nbsp; Nightlark, 1852</div>
+<h1>Quotation concordance</h1>
+<p>Browse the surviving words in page order. Each reference pairs a quotation with the dictionary headword under which it was printed or found online. A passage can appear under more than one headword.</p>
+<div class="coverage">
+<div><strong class="px">55</strong> dictionary references</div>
+<div><strong class="px">40</strong> pages named in print</div>
+<div><strong class="px">2</strong> parallel reading slips</div>
+</div>
+<details class="method">
+<summary>How the references were counted</summary>
+<p>On 12 December 2026 we compared 54 print citations with 44 results from the <a href="https://www.oed.com/search/advanced/Quotations?textTermText0=Meanderings+of+Memory&amp;textTermOpt0=QuotWork">OED search by work</a>, all dated 1852. There were 43 matches. Eleven citations appeared in print alone and one, <a href="#revirg-2015">Revirginize</a>, appeared online alone. The three results of the <a href="https://www.oed.com/search/advanced/Quotations?textTermText0=Nightlark&amp;textTermOpt0=QuotAuthor">search by author</a> are included in the 44.</p>
+<p>“Print only” describes this search on that date. The online dictionary may contain additional evidence. OED access can be restricted. The two slips are separate witnesses to passages also cited in print. A question mark marks an uncertain page. Brackets with an ellipsis mark an uncertain reading on a slip.</p>
+</details>
+<div class="downloads"><span class="px">Download all 57 records</span>
+<a href="/meanderings-of-memory/concordance/concordance.csv" download>CSV</a><a href="/meanderings-of-memory/concordance/concordance.json" download>JSON</a><a href="/meanderings-of-memory/concordance/citations.tei.xml" download>TEI XML</a>
+</div>
+</header>
+<div class="filters" hidden>
+<label for="q">Search words or page<input type="search" id="q" placeholder="Try tribunalled or I.32" autocomplete="off"></label>
+<label for="witness">Source<select id="witness">
+<option value="all">All sources</option>
+<option value="both">Print and online (43)</option>
+<option value="print">Print only (11)</option>
+<option value="online">Online only (1)</option>
+<option value="slip">Reading slips (2)</option>
+<option value="author">Author search (3)</option>
+</select></label>
+<button type="button" id="clear" class="fbtn px">Clear</button>
+<output for="q witness" aria-live="polite" id="count">57 of 57</output>
+</div>
+<p hidden id="empty">No matches. Try a shorter phrase or clear the filters.</p>
+<section aria-label="Quotations" class="citations">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+<article id="{{r.id}}" data-witness="{{r.witness}}" data-author="{{r.author_search}}">
+<div><a class="px page-number" href="{{r.anchor}}" aria-label="Link to {{r.word}}, {{r.reference}}">{{r.reference}}</a><span class="tag">{{r.label}}</span></div>
+<div>
+<h2>{{r.word}}</h2>
+<blockquote>{{r.quotation}}</blockquote>
+<sc-if value="{{r.note}}" hint-placeholder-val="{{ false }}"><p class="gloss">{{r.note}}</p></sc-if>
+</div>
+<div class="source">
+<div>{{r.locator}}</div>
+<div class="links"><a href="{{r.source}}">{{r.linkText}}</a>
+<sc-if value="{{r.online_entry}}" hint-placeholder-val="{{ true }}"><a href="{{r.online_entry}}">OED entry</a></sc-if></div>
+<sc-if value="{{r.authorHit}}" hint-placeholder-val="{{ false }}"><div>Found by author</div></sc-if>
+</div>
+</article>
+</sc-for>
+</section>
+<p class="back"><a href="Leads.dc.html">Explore the leads</a><a href="Contribute.dc.html">Share a source or correction</a></p>
+</main>

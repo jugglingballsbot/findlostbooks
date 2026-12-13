@@ -1,0 +1,15 @@
+{
+  "id": "D-83",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-07",
+  "searched_for": "A separately described copy of Meanderings of Memory among mid-century poems bound together at the National Library of Scotland.",
+  "where": "NLS public catalogue, Edinburgh, 3.67(1-20), 3.68(1-17) and 3.69(1-12), host records 99115724033804341, 99115724553804341 and 99115724483804341. Example https://nls.alma.exlibrisgroup.com/view/sru/44NLS_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id%3D%2299115724033804341%22&startRecord=1&maximumRecords=50&recordSchema=marcxml",
+  "how": "Started from the handwritten 3/67.3 beside “Night thoughts” repeated at dawn in the Advocates’ catalogue, vol. V, p. 281. Followed all 40 MARC 774 title links across three host records, then searched local field 955 and permanent shelfmarks, checking AVA holdings. The 47 records compared yielded no matching title or author. Host links alone undercount possible constituents. For example, Steere’s The year 1851, London 1852, 84 pages, has its own record at 3.67(20), outside the host’s 15 links. One record, Hades, has two numbers. At 3.68, two records point to position 3 in different forms. At 3.69, ten titles are linked to a host numbered 1–12. Neither differences in counts nor unnumbered records establish missing pieces. These are comparison volumes with 1852 verse, with no known provenance link to Nightlark. See also L-10 for the search for works bound together.",
+  "unread": "Only catalogue metadata seen. Physical bindings, contents leaves and unindexed texts remain unchecked.",
+  "result": "not found so far",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-13",
+  "posted_from": "from the project’s research notes of 12 December 2026"
+}

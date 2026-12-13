@@ -4,6 +4,7 @@
   "slug": "oed-quotations",
   "title": "The OED quotations",
   "status": "open",
+  "concordance": true,
   "why": "More than fifty quotations survive in the dictionary. Together they are the only text of the book we have: its words, its subjects, perhaps its page numbers.",
   "opened": "2026-12",
   "related": [
@@ -13,13 +14,19 @@
     {
       "n": 1,
       "title": "List every OED quotation from the book",
-      "detail": "Online search · with each word and date",
-      "state": "open"
+      "detail": "Public search of 12 December 2026 collated with 54 print citations. The concordance records all 44 results for the work title.",
+      "state": "done"
     },
     {
       "n": 2,
       "title": "Look for the original reading slip for “tribunalled”, if it is preserved",
       "detail": "Compare its exact punctuation and any omitted text with the dictionary quotation.",
+      "state": "open"
+    },
+    {
+      "n": 3,
+      "title": "Check the eleven unmatched print citations against the full OED entries",
+      "detail": "Use the print-only filter in the concordance. Check the page for revirginize independently.",
       "state": "open"
     }
   ],
@@ -27,6 +34,10 @@
     {
       "date": "2026-12-12",
       "text": "Checked the dictionary scan under Inscriptionless: it reads 1852, I.71, where the machine text reads 1851. No evidence of an edition dated 1851."
+    },
+    {
+      "date": "2026-12-13",
+      "text": "The working concordance lists 55 dictionary references and two parallel reading slips. Eleven printed citations were absent from the public title results on 12 December."
     }
   ]
 }

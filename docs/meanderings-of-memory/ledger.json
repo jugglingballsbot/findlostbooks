@@ -345,6 +345,10 @@
       "searched_for": "A single volume of John Murray's one-volume Byron with 1846 on one title and 1847 on the other, to reconcile Peacock's citation (1846) with the 1920 auction description (1847).",
       "where": "Scans of Murray's one-volume Byron of 1837, https://archive.org/details/bub_gb_0zzZOnyDDbgC/page/n10/mode/1up , and of 1855, https://archive.org/details/poeticalworksofl00byrouoft/page/n8/mode/1up ; volume IX of Murray's seventeen-volume edition of 1847, https://archive.org/details/workslordbyronw09byrogoog/page/n7/mode/1up ; Appleton's single volume of 1850, https://archive.org/details/poeticalworkslo20byrogoog/page/n13/mode/1up ; the Iași library list, Murray 1846, III 2671, https://bjiasi.ro/wp-content/uploads/2023/10/Poezie-engleza-si-irlandeza-bibliografie.pdf#page=3",
       "how": "Page images were compared. In the 1837 and 1855 Murray volumes the Knolles remark stands at p. 62, in note 1 to The Giaour, so the page number identifies a recurring layout and cannot fix a year or a copy. In the 1855 volume the engraved title reads Byron's Works, Complete in One Volume, and the printed title reads The Poetical Works of Lord Byron: both forms of the title can describe the same binding. The date on that engraved title is too faint for a secure reading. In the 1847 seventeen-volume edition and in Appleton 1850 the remark is not at p. 62. The Iași county library lists a Murray 1846 copy in one volume, viii + 843 pp.; its plates and p. 62 were not seen. No 1846–47 date pair was verified on the two titles of a single volume.",
+      "editorial_note": {
+        "date": "2026-12-13",
+        "text": "For a comparison of the engraved and printed titles of the Harvard copy, see https://findlostbooks.com/meanderings-of-memory/ledger/F-27/"
+      },
       "result": "not found so far",
       "unread": "The 1846 copy listed at Iași; no 1846 or 1847 one-volume Murray copy was seen.",
       "by": "an agent",
@@ -383,6 +387,10 @@
       "searched_for": "A sign of Edward Peacock's ownership in digitised copies of the books named in lot 343 of the Puttick & Simpson sale of 22 January 1920: Byron 1847, Shelley 1847, and Webster edited by Dyce, 1857.",
       "where": "Scanned copies from Harvard, the Library of Congress, the University of California, the University of Virginia, Illinois and Michigan, on Google Books and the Internet Archive, for example https://books.google.com/books?id=q4QR8v_hOigC&printsec=frontcover and https://archive.org/details/poeticalworksofp00shel4/page/n12/mode/1up",
       "how": "Bookplates, stamps, labels and title pages were read on the scans. The Harvard Byron (Murray, 1847) has a Charles Sumner bookplate and an entry dated April 1874. The three Harvard Shelley volumes (Moxon, 1847) carry the March Bequest dated 9 September 1889. The Library of Congress Shelley (Philadelphia, 1847) is stamped as a gift of 1906. The Virginia Shelley has a Holliday bookplate. The Harvard Byron (Appleton, 1847) shows no visible Peacock link. Several 1857 Websters proved to be the edition by William Hazlitt, not Dyce. The Michigan copy of Dyce's Webster matches by description only: its covers and provenance were not examined. Other sets remain possible. Nothing in the printed entry for lot 343 expressly identifies a composite volume.",
+      "editorial_note": {
+        "date": "2026-12-13",
+        "text": "For a comparison of the engraved and printed titles of the Harvard copy, see https://findlostbooks.com/meanderings-of-memory/ledger/F-27/"
+      },
       "result": "not found so far",
       "unread": "Covers and provenance of the Michigan copy of Dyce's Webster (Moxon, 1857).",
       "by": "an agent",
@@ -762,6 +770,10 @@
       "searched_for": "A notice of the book, or a quotation from it: the title and its spelling variants, Nightlark, Nighthawk, Wanderings of Memory, the Latin epigraph, and word sequences from the known quotations.",
       "where": "OCR text at the Internet Archive of The Athenaeum (39 issues, 3 April to 25 December 1852), The Literary Gazette (39 issues, 3 April to 25 December 1852), The Examiner (37 issues, 17 April to 25 December 1852) and The Publishers' Circular (24 issues, 1 January to 16 December 1853).",
       "how": "A machine search of 115 dated OCR files from the three 1852 periodicals, plus 24 issues of The Publishers' Circular from 1853. Each weekly has a file for every Saturday within its range. The search terms included 238 distinct four-word sequences and 55 joined sequences drawn from 57 transcriptions held by the project. No identifiable quotation from Nightlark and no independent notice of the title was produced. The hits were coincidental: the word meanderings in a critique in the Athenaeum of 2 October 1852; the four words 'the sculptor of the' in the Athenaeum of 29 May, 18 September and 25 December 1852; and Meander in The Publishers' Circular, about a ship and the geography of Asia Minor. The text is OCR, so faulty readings and omissions remain possible.",
+      "editorial_note": {
+        "date": "2026-12-13",
+        "text": "The gaps listed here were searched separately. See the follow-up on all 41 issues and the distinction between OCR and page inspection at https://findlostbooks.com/meanderings-of-memory/ledger/D-69/"
+      },
       "result": "not found so far",
       "unread": "January to March 1852, and The Examiner of 3 and 10 April 1852.",
       "by": "an agent",

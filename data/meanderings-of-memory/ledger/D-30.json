@@ -10,5 +10,9 @@
   "unread": "Covers and provenance of the Michigan copy of Dyce's Webster (Moxon, 1857).",
   "by": "an agent",
   "posted": "2026-12-12",
-  "posted_from": "from the project’s research notes"
+  "posted_from": "from the project’s research notes",
+  "editorial_note": {
+    "date": "2026-12-13",
+    "text": "For a comparison of the engraved and printed titles of the Harvard copy, see https://findlostbooks.com/meanderings-of-memory/ledger/F-27/"
+  }
 }

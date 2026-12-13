@@ -1,0 +1,15 @@
+{
+  "id": "D-74",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-01",
+  "searched_for": "The book title, Nightlark, forms of the name with spaces or hyphens, and evidence of Peacock consulting or quoting the book in periodical correspondence.",
+  "where": "Internet Archive OCR from 171 scan identifiers, including The Antiquary (95), Lincolnshire Notes & Queries (13), The Genealogist (43) and The Reliquary and related titles (20). Examples are https://archive.org/details/antiquary11slsniala and https://archive.org/details/lincolnshirenote1188unse and https://archive.org/details/genealogist17lond and https://archive.org/details/reliquaryandill07unkngoog",
+  "how": "D-28 covered Notes and Queries. This search covers four other groups of periodicals. Lowercased OCR, joined hyphenated and broken words by retaining only letters a to z, and tested 310 strings including meanderingsofmemory, meandringsofmemory, nightlark, project fragments and controls. Selected OCR confusions were tested separately. No title or pseudonym match emerged. Short overlaps including “the sculptor of the” occur in unrelated contexts. One apparent match for “Gancia” occurs inside a longer Latin word. Peacock’s letter on British Museum duplicates was checked against the printed page. Counts are scans, with overlaps between copies and gaps in coverage. A complete identifier and term list is retained with the working notes.",
+  "unread": "Only selected page images verified. OCR gaps, manuscript notes and unscanned issues remain unchecked.",
+  "result": "not found so far",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-13",
+  "posted_from": "from the project’s research notes of 12 December 2026"
+}

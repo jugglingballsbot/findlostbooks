@@ -74,6 +74,17 @@ const home = view.homePage(data, ctx);
 // Every page of the site: the screen it is drawn from, its address, and the values that fill it.
 // A page with "js" changes on screen (the lead filters, the form), so it also carries its template and a script.
 const leadsView = view.leadsPage(book, ctx), joinView = view.joinPage(book, ctx);
+const citations = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'static', book.slug, 'concordance', 'concordance.json'), 'utf8'));
+const witness = { both: 'Print and online', print: 'Print only', online: 'Online only', slip: 'Reading slip' };
+const rows = citations.map(c => {
+  if (!witness[c.witness] || !/^[a-z0-9-]+$/.test(c.id) || !/^https:\/\//.test(c.source) ||
+      (c.online_entry && !/^https:\/\//.test(c.online_entry))) throw new Error('Invalid citation ' + c.id);
+  return {
+    ...c, anchor: '#' + c.id, label: witness[c.witness], authorHit: c.author_search === 'yes',
+    reference: c.page ? c.volume + '.' + c.page + (c.page_basis === 'print' || c.witness === 'slip' ? '' : '?') : 'No page',
+    linkText: c.witness === 'slip' ? 'Read slip' : c.witness === 'online' ? 'Title search' : 'Read scan'
+  };
+});
 const PAGES = [
   // the site
   { src: 'Main', route: '/', title: SITE + ': open searches for books of which no copy is known', vals: home,
@@ -83,6 +94,8 @@ const PAGES = [
   // one book
   { src: 'Book', route: B, title: BOOK + ', by ' + book.book.author + ' (' + book.book.published + ') · ' + SITE, vals: view.bookPage(book, ctx),
     desc: 'An open search for ' + BOOK + ', by ' + book.book.author + ', published in ' + book.book.published + '. No copy is known. Anyone can help, by hand or with an AI agent.' },
+  { src: 'Concordance', route: B + 'concordance/', vals: { rows }, title: 'Quotation concordance' + UNDER,
+    desc: 'Search 55 dictionary references and two reading slips for Meanderings of Memory by page, headword and wording.' },
   { src: 'Leads', route: routes.leads(book.slug), js: 'leads', pageData: leadsView.data, ...under(leadsView) },
   ...book.leads.map(l => { const v = view.leadPage(book, l, ctx); return { src: 'Lead', route: routes.lead(book.slug, l.slug), vals: v, ...under(v) }; }),
   { src: 'Ledger', route: routes.ledger(book.slug), vals: view.ledgerPage(book, ctx), ...under(view.ledgerPage(book, ctx)) },
@@ -98,7 +111,7 @@ const PAGES = [
 const CHECK_ON = !!joinView.data.checkKey;
 // Where a link written by hand in a screen leads: "Lead.dc.html" is the first lead, "Entry.dc.html" the first entry.
 const first = (src, or) => (PAGES.find(p => p.src === src) || { route: or }).route;
-const ROUTE = { Main: '/', HowItWorks: '/how-it-works/', Book: B, Leads: routes.leads(book.slug), Ledger: routes.ledger(book.slug), Contribute: routes.join(book.slug), Letters: routes.letters(book.slug),
+const ROUTE = { Concordance: B + 'concordance/', Main: '/', HowItWorks: '/how-it-works/', Book: B, Leads: routes.leads(book.slug), Ledger: routes.ledger(book.slug), Contribute: routes.join(book.slug), Letters: routes.letters(book.slug),
   Lead: first('Lead', routes.leads(book.slug)), Entry: first('Entry', routes.ledger(book.slug)), Letter: first('Letter', routes.letters(book.slug)) };
 
 const usedImg = new Set(['books.svg']);
@@ -192,6 +205,7 @@ ${checked ? '<script src="' + attr(CHECK_SCRIPT) + '" defer></script>\n' : ''}`;
     write(`assets/pages/${p.js}.js`, `/* ${p.title.split(' · ')[0]}: what changes on this page, and when. Read by /assets/app.js. */\nwindow.pageLogic = function (DCLogic) {\n${logic}\nreturn Component;\n};\n`);
   } else {
     page += html + '\n';
+    if (p.src === 'Concordance') page += '<script src="/assets/concordance.js" defer></script>\n';
     if (/\sdata-copy[\s>]/.test(html)) page += '<script src="/assets/app.js" defer></script>\n';
   }
   page += '</body>\n</html>\n';
