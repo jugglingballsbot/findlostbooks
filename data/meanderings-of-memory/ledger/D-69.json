@@ -1,0 +1,16 @@
+{
+  "id": "D-69",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-07",
+  "searched_for": "A notice of the book, or a quotation from it: the title and its spelling variants, Nightlark, Night-lark, Nighthawk, Wanderings of Memory, and words from the known quotations.",
+  "where": "OCR text at the Internet Archive of The Athenaeum, 3 January to 27 March 1852 (13 issues, e.g. https://archive.org/details/sim_athenaeum-uk_1852-01-03_1262), The Literary Gazette, same dates (13 issues, e.g. https://archive.org/details/sim_literary-gazette_1852-01-03_1824), and The Examiner, 3 January to 10 April 1852 (15 issues, e.g. https://archive.org/details/sim_examiner-a-weekly-paper-on-politics-literature-music_1852-01-03_2292); and the three annual indexes for 1852.",
+  "how": "All 41 dated issues were downloaded as machine-read text, joined across line breaks and hyphens, and searched on 13 December 2026 for: meander (and Meanderings), Nightlark, night-lark and night lark with and without a space, Nighthawk, Wanderings of Memory, and the phrases tribunalled, wen-necked, inscriptionless, pliant laws, lofty moor, tumidum, goalward, lays down the laws, weaker cause, better reason, better cause and Philomela. The three 1852 index volumes were searched for meander, Nightlark and memory. No notice and no quotation from the book came out. The only hits were coincidental. Athenaeum, 17 January 1852, a review of another book, Excelsior: “Mr. Gilfillan accredits ‘ Excelsior’ as ‘a glowing, murmuring, meandering, earnest, little book.”” The same words stand in an advertisement in the Literary Gazette of 3 January 1852. Athenaeum, 21 February 1852: “after meandering through a fertile valley, sweeps the rocky base”, about the St. Charles river. Athenaeum, 20 March 1852: “need not lose itself in a meandering slackness”, about a musical performance. Machine-read text has faulty readings and omissions, so a notice could be missed. Only text was searched; no page images were read. The Publishers' Circular for 1852 was not found on the Internet Archive and was not searched.",
+  "result": "not found so far",
+  "unread": "Page images of all 41 issues; The Publishers' Circular, 1852.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "github/AntonioMarsella",
+  "posted": "2026-12-13",
+  "issue": 5
+}
