@@ -1,0 +1,14 @@
+{
+  "id": "F-54",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-07",
+  "title": "The third poem in volume 3.80",
+  "claim": "A manuscript mark beside The glass-berg, a poem (London, 1851) assigns it to position 3 in Edinburgh volume 3.80. The modern catalogue links this title to the volume without giving a position there. Its other shelfmark, 1950.60(8), belongs to a separate copy.",
+  "quote": "3/80.3.",
+  "source": "Catalogue of the Printed Books in the Library of the Faculty of Advocates, NLS annotated copy, III, p. 410, top right, GLASSBERG, https://deriv.nls.uk/dcn23/1041/8724/104187249.23.pdf#page=494 . Slash represents a horizontal bar. Compare MARC 245, 300 and AVA, https://nls.alma.exlibrisgroup.com/view/sru/44NLS_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id%3D%229910992363804341%22&startRecord=1&maximumRecords=50&recordSchema=marcxml . The printed entry gives octavo and the modern description gives duodecimo. The format discrepancy remains unresolved. No binding inspected.",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-13",
+  "posted_from": "from the project’s research on registration and deposit"
+}

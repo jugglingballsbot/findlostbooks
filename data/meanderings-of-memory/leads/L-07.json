@@ -14,6 +14,10 @@
     {
       "date": "2026-12-13",
       "text": "D-69 covers the 41 issues left out of D-60. Its project note records which page images were inspected separately. W-06 is a draft enquiry about F.R.316 in Edinburgh."
+    },
+    {
+      "date": "2026-12-13",
+      "text": "Located two title indexes on reel 19, a separate Edinburgh list for 1855 and evidence of lists kept in Dublin. Compared the Edinburgh catalogue with manuscript marks and checked seven digitised copies. The index pages, receipt books and bindings remain unread."
     }
   ],
   "tasks": [
@@ -26,11 +30,345 @@
     {
       "n": 2,
       "title": "Check the Stationers’ Company register COPY 3/6",
-      "detail": "Check the 1852 register for the title and pseudonym. The alphabetical list in Edinburgh, F.R.316, is a separate source.",
+      "detail": "Use draft W-07 to check TSC/E/09/01/03 under Meanderings, Memory and Nightlark, then compare TSC/E/09/02/01. Both indexes are on reel 19. Follow any reference by registration date into COPY 3/6 or a later volume. For a filing in 1852, look for the application in COPY 1/577.",
+      "state": "open"
+    },
+    {
+      "n": 3,
+      "title": "Follow a receipt into the Edinburgh binder’s book",
+      "detail": "See W-06 for F.R.316 (1849–1854). Check the separate F.R.322g for 1855 and compare any late match with the publishers’ book F.R.304. Follow a dated receipt into F.R.311. A publisher could also deliver directly.",
+      "state": "open"
+    },
+    {
+      "n": 4,
+      "title": "Trace the separate lists mentioned by J. H. Todd in Dublin",
+      "detail": "Establish whether the lists for books stored in boxes survive. Also check the 1872 catalogue images around Meadows and Mechi (M500–M502) and Nightingale and Nilsson (N076–N078), then vol. IX, pp. 219–290. The first two ranges are inferred from adjacent records.",
       "state": "open"
     }
   ],
   "related": [
     "L-10"
+  ],
+  "start_at": "Begin with the manuscript title index in London. A registration might identify the publisher. In Edinburgh, compare the list of books received with the binder’s book to follow a single title into a volume of poems.",
+  "collations": [
+    {
+      "mark": "3.68",
+      "summary": "The handwritten numbers separate two titles filed under 3 in the modern records. Items 1 and 7 are missing from the volume’s list of linked titles.",
+      "rows": [
+        {
+          "number": 1,
+          "title": "A vision; or, The Romish interpretation of \"Be ye converted.\" [Verse.]",
+          "mms": "9932888363804341",
+          "linked": false,
+          "modern": "3.68(1)",
+          "reading": "3/68.1.",
+          "scan": "1041/7643/104176430.23.pdf#page=88"
+        },
+        {
+          "number": 2,
+          "title": "Miscellaneous poems and Stanzas in Ottava Rima, etc. Cantos I II III.",
+          "mms": "9931119263804341",
+          "linked": true,
+          "modern": "3.68(3)",
+          "reading": "3/68.2.",
+          "scan": "1039/0016/103900165.23.pdf#page=336"
+        },
+        {
+          "number": 3,
+          "title": "The glory of England, etc. Fragments in rhyme.",
+          "mms": "9910444513804341",
+          "linked": true,
+          "modern": "3/68.3",
+          "reading": "3/68.3.",
+          "scan": "1041/8724/104187243.23.pdf#page=163"
+        },
+        {
+          "number": 4,
+          "title": "Thoughts in the night; a poem ...",
+          "mms": "9931996743804341",
+          "linked": true,
+          "modern": "3/68.4",
+          "reading": "3/68.4.",
+          "scan": "1041/7643/104176438.23.pdf#page=552"
+        },
+        {
+          "number": 5,
+          "title": "The titans of to-day, and other poems",
+          "mms": "9932006213804341",
+          "linked": true,
+          "modern": "3.68(5)",
+          "reading": "3/68.5.",
+          "scan": "1041/7643/104176430.23.pdf#page=257"
+        },
+        {
+          "number": 6,
+          "title": "An idea of a Christian. [Verse.]",
+          "mms": "9931042363804341",
+          "linked": true,
+          "modern": "3/68.6",
+          "reading": "3/68.6.",
+          "scan": "1039/0016/103900165.23.pdf#page=204"
+        },
+        {
+          "number": 7,
+          "title": "The horse shoe. The true legend of St. Dunstan and the devil; showing how the horse shoe came to be a charm against witchcraft",
+          "mms": "9933160023804341",
+          "linked": false,
+          "modern": "3.68(7)",
+          "reading": "3/68.7.",
+          "scan": "1041/8724/104187249.23.pdf#page=275"
+        },
+        {
+          "number": 8,
+          "title": "The patriot. A poem, etc.",
+          "mms": "9911429053804341",
+          "linked": true,
+          "modern": "3.68(8)",
+          "reading": "3/68.8.",
+          "scan": "1041/8724/104187240.23.pdf#page=622"
+        },
+        {
+          "number": 9,
+          "title": "A charge (extravagant) to be delivered by the Archdeacon of Virginstone at the approaching visitation of his clergy",
+          "mms": "9910700003804341",
+          "linked": true,
+          "modern": "3/68.9",
+          "reading": "3/68.9.",
+          "scan": "1041/8724/104187243.23.pdf#page=640"
+        },
+        {
+          "number": 10,
+          "title": "A reminiscence of the Great Exhibition of 1851. [Verse.]",
+          "mms": "9930425943804341",
+          "linked": true,
+          "modern": "3.68(10)",
+          "reading": "3/68.10.",
+          "scan": "1041/8724/104187249.23.pdf#page=170"
+        },
+        {
+          "number": 11,
+          "title": "The lay of the palace.",
+          "mms": "9930410523804341",
+          "linked": true,
+          "modern": "3/68.11",
+          "reading": "3/6[?].11.",
+          "scan": "1039/0016/103900165.23.pdf#page=10"
+        },
+        {
+          "number": 12,
+          "title": "A metrical epitome of the history of England, prior to the reign of George the First",
+          "mms": "9910360143804341",
+          "linked": true,
+          "modern": "3/68.12",
+          "reading": "3/68.12.",
+          "scan": "1039/0016/103900168.23.pdf#page=810"
+        },
+        {
+          "number": 13,
+          "title": "Thoughts on nature; a poem.",
+          "mms": "9931244223804341",
+          "linked": true,
+          "modern": "3/68.13",
+          "reading": "3/68.13.",
+          "scan": "1039/0016/103900165.23.pdf#page=576"
+        },
+        {
+          "number": 14,
+          "title": "Mevagissey. [A poem.]",
+          "mms": "9930333373804341",
+          "linked": true,
+          "modern": "3/68.14",
+          "reading": "3/68.14.",
+          "scan": "1038/3086/103830863.23.pdf#page=509"
+        },
+        {
+          "number": 15,
+          "title": "Patriotism: an ancient lyrico-epic poem",
+          "mms": "9931048113804341",
+          "linked": true,
+          "modern": "3.68(15)",
+          "reading": "",
+          "scan": "",
+          "checked": true
+        },
+        {
+          "number": 16,
+          "title": "Ode commemorative of Her Majesty's visit to the great international exhibition in Dublin",
+          "mms": "9930326753804341",
+          "linked": true,
+          "modern": "3.68(16)",
+          "reading": "3/68.1[?].",
+          "scan": "1041/7643/104176438.23.pdf#page=357"
+        },
+        {
+          "number": 17,
+          "title": "Ernest de Vere; a poem.",
+          "mms": "9931166623804341",
+          "linked": true,
+          "modern": "3/68.17",
+          "reading": "3/68.17.",
+          "scan": "1039/0016/103900165.23.pdf#page=440"
+        }
+      ]
+    },
+    {
+      "mark": "3.80",
+      "summary": "The mark beside The glass-berg supplies position 3. For Snowdon only the volume number is clear. Only a possible final 2 is visible beside Select poetical works. Items 1, 4 and 12 have individual records outside the volume’s list. An additional link to Daisy’s big adventure (2000) has no numbered position here and is excluded from this reconstruction.",
+      "rows": [
+        {
+          "number": 1,
+          "title": "Snowdon; an ode",
+          "mms": "9933132023804341",
+          "linked": false,
+          "modern": "3.80(1)",
+          "reading": "3/80.",
+          "scan": "1041/7643/104176438.23.pdf#page=298"
+        },
+        {
+          "number": 2,
+          "title": "Select poetical works.",
+          "mms": "999727093804341",
+          "linked": true,
+          "modern": "3.80(2)",
+          "reading": "[…].[2?].",
+          "scan": "1039/0016/103900168.23.pdf#page=94"
+        },
+        {
+          "number": 3,
+          "title": "The glass-berg, a poem [on the Great Exhibition of 1851.]",
+          "mms": "9910992363804341",
+          "linked": true,
+          "modern": "Volume only",
+          "reading": "3/80.3.",
+          "scan": "1041/8724/104187249.23.pdf#page=494"
+        },
+        {
+          "number": 4,
+          "title": "Quacks from the West. [Verse letters]",
+          "mms": "9932954133804341",
+          "linked": false,
+          "modern": "3.80(4)",
+          "reading": "3/80.4.",
+          "scan": "1039/0016/103900165.23.pdf#page=435"
+        },
+        {
+          "number": 5,
+          "title": "Themis; a satire",
+          "mms": "9931971663804341",
+          "linked": true,
+          "modern": "3.80(5)",
+          "reading": "3/80.5.",
+          "scan": "1041/7643/104176438.23.pdf#page=514"
+        },
+        {
+          "number": 6,
+          "title": "The Queene's Majestie's entertaynemente in Suffolke and Norffolke; with a description of many things then presently seene, devised by Thomas Churchyarde, gent., with divers shewes of his own inventione sette out at Norwich, and some rehearsal of Her Highnesse retourne from progresse.",
+          "mms": "9910473253804341",
+          "linked": true,
+          "modern": "3/80.6",
+          "reading": "3/80.6.",
+          "scan": "1041/8724/104187243.23.pdf#page=235"
+        },
+        {
+          "number": 7,
+          "title": "Thoughts about familiar things. Poems, for school and leisure hours",
+          "mms": "9910377423804341",
+          "linked": true,
+          "modern": "3.80(7)",
+          "reading": "3/80.7.",
+          "scan": "1041/8724/104187243.23.pdf#page=8"
+        },
+        {
+          "number": 8,
+          "title": "An ode to the critics ...",
+          "mms": "9930517433804341",
+          "linked": true,
+          "modern": "3/80.8",
+          "reading": "3/80.8.",
+          "scan": "1039/0016/103900165.23.pdf#page=99"
+        },
+        {
+          "number": 9,
+          "title": "The country parish: a poem",
+          "mms": "9910565653804341",
+          "linked": true,
+          "modern": "3.80(9)",
+          "reading": "3/80.9.",
+          "scan": "1039/0016/103900165.23.pdf#page=187"
+        },
+        {
+          "number": 10,
+          "title": "The book of poetical apophthegms ...",
+          "mms": "9931032093804341",
+          "linked": true,
+          "modern": "3/80.10",
+          "reading": "3/80.10.",
+          "scan": "1039/0016/103900165.23.pdf#page=188"
+        },
+        {
+          "number": 11,
+          "title": "The Morlas. A poem",
+          "mms": "9932056653804341",
+          "linked": true,
+          "modern": "3.80(11)",
+          "reading": "3/80.11.",
+          "scan": "1041/8724/104187243.23.pdf#page=278"
+        },
+        {
+          "number": 12,
+          "title": "Edith; a tale of Belle Isle, Windermere. In verse.",
+          "mms": "99115774983204341",
+          "linked": false,
+          "modern": "3/80.12",
+          "reading": "3/80.12.",
+          "scan": "1039/0016/103900165.23.pdf#page=574"
+        },
+        {
+          "number": 13,
+          "title": "The Gwyddonwyson wreath; a monody on the death of the Rev. David Rhys Stephen, and an ode to his memory.",
+          "mms": "9910828793804341",
+          "linked": true,
+          "modern": "3/80.13",
+          "reading": "3/80.13.",
+          "scan": "1041/8724/104187249.23.pdf#page=160"
+        },
+        {
+          "number": 14,
+          "title": "The city of gems : a poem.",
+          "mms": "9910477333804341",
+          "linked": true,
+          "modern": "3.80(14)",
+          "reading": "3/80.14.",
+          "scan": "1041/8724/104187249.23.pdf#page=438"
+        },
+        {
+          "number": 15,
+          "title": "Helig's warning. A Cymric legend of the seventh century.",
+          "mms": "9930285513804341",
+          "linked": true,
+          "modern": "3.80(15)",
+          "reading": "3/80.15.",
+          "scan": "1038/3086/103830863.23.pdf#page=414"
+        },
+        {
+          "number": 16,
+          "title": "Flirtation, or The way into the wilderness.",
+          "mms": "9910882353804341",
+          "linked": true,
+          "modern": "3/80.16",
+          "reading": "3/80.16.",
+          "scan": "1041/8724/104187249.23.pdf#page=273"
+        },
+        {
+          "number": 17,
+          "title": "The congress and banquet of the theological world. Dedicated to mamma's gems and pearls, the author's dear nieces. [Verse.]",
+          "mms": "9910531753804341",
+          "linked": true,
+          "modern": "3/80.17",
+          "reading": "3/80.17.",
+          "scan": "1041/8724/104187243.23.pdf#page=346"
+        }
+      ]
+    }
   ]
 }

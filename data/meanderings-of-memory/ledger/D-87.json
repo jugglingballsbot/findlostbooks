@@ -1,0 +1,15 @@
+{
+  "id": "D-87",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-07",
+  "searched_for": "Nightlark, title variants or distinctive phrases from the surviving quotations anywhere in the NLS catalogue records returned for 1852, including notes and contents.",
+  "where": "National Library of Scotland public SRU service, MARCXML, 13 December 2026. Year query https://nls.alma.exlibrisgroup.com/view/sru/44NLS_INST?version=1.2&operation=searchRetrieve&query=alma.date_of_publication%3D%221852%22&startRecord=1&maximumRecords=50&recordSchema=marcxml . Separate search for collected volumes https://nls.alma.exlibrisgroup.com/view/sru/44NLS_INST?version=1.2&operation=searchRetrieve&query=alma.PermanentCallNumber%3D%223%22+and+alma.title%3D%22host+bibliographic+record%22&startRecord=1&maximumRecords=50&recordSchema=marcxml .",
+  "how": "Retrieved all 164 batches of the year query, 8,195 distinct record identifiers. Separately checked the 252 numbered 3.x host records among 256 results of the second query, including 3,103 links to individual titles. The sets can overlap. Searched the text of the returned fields with case, accents, spaces and punctuation normalised. Tests included Nightlark, Nitelark, Meandring, Meanderings, Wanderings of Memory, “cur potius”, “tibi mi philomela” and 290 distinct normalised sequences from the project’s transcription set. No match. MARC fields may omit constituent titles. The year query can miss undated or differently dated copies.",
+  "unread": "Metadata only. Unindexed text and the physical books remain unchecked.",
+  "result": "not found so far",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-13",
+  "posted_from": "from the project’s research on registration and deposit"
+}

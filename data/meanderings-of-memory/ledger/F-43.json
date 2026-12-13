@@ -1,0 +1,14 @@
+{
+  "id": "F-43",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-07",
+  "title": "The register spanning 1852 at Kew",
+  "claim": "The National Archives describes COPY 3/6 as volume 5 for 1 March 1851 to 17 March 1853. Although its caption includes “Foreign”, the parent description includes this volume in the general series for literary and commercial books.",
+  "source": "The National Archives, Kew, COPY 3, Books Literary and Commercial, note field, https://discovery.nationalarchives.gov.uk/API/records/v1/details/C60432 . Piece COPY 3/6, former IND 1/5796, coveringDates and scopeContent, https://discovery.nationalarchives.gov.uk/API/records/v1/details/C3001191 . COPY 3/7 starts on 18 March 1853, https://discovery.nationalarchives.gov.uk/API/records/v1/details/C3001192 . Check the date of registration, which could differ from the year on a title page. The volumes were not inspected.",
+  "quote": "the Books Literary and Books Commercial are grouped together in the General Series of Registry Books (COPY 3/1-29)",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-13",
+  "posted_from": "from the project’s research on registration and deposit"
+}

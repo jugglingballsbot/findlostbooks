@@ -1,0 +1,15 @@
+{
+  "id": "D-88",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-07",
+  "searched_for": "An entry for Nightlark or Meanderings of Memory in eleven more Edinburgh volumes of collected works, 3.70 through 3.80.",
+  "where": "NLS public catalogue. Compare https://nls.alma.exlibrisgroup.com/view/sru/44NLS_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id%3D%2299115724883804341%22&startRecord=1&maximumRecords=50&recordSchema=marcxml and the full list at https://findlostbooks.com/meanderings-of-memory/edinburgh-1852/volumes.csv . Example outside the linked titles, The parliamentary critique, annotated Advocates’ catalogue VI, p. 847, VERBER A. WHIP, https://deriv.nls.uk/dcn23/1041/7643/104176430.23.pdf#page=213 .",
+  "how": "Extended D-83 to the next eleven volumes. Resolved 162 MARC 774 links and compared permanent shelfmarks, field 955 and AVA holdings, adding 13 associations. The resulting 175 rows represent 174 distinct title records because Lay of the Crimea is linked to both 3.77 and 3.78. Searched the records for title, pseudonym, variants and quotations. No matching record. Checked selected marks in the annotated catalogue, including 3/70.6. for The parliamentary critique. The same position sometimes occurs twice, and one unnumbered link points to a book published in 2000. None of the totals is a count of physical items or proof of a missing book.",
+  "unread": "Selected annotations only. Contents leaves, bindings and unlisted works remain unexamined.",
+  "result": "not found so far",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-13",
+  "posted_from": "from the project’s research on registration and deposit"
+}

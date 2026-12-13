@@ -1,0 +1,15 @@
+{
+  "id": "D-86",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-07",
+  "searched_for": "Meanderings of Memory and Nightlark among books catalogued at Trinity College Dublin, a library that claimed books through Stationers’ Hall.",
+  "where": "The Library of Trinity College Dublin, Vega, All, 13 December 2026. https://tcd.eu.iiivega.com/search?query=%22Meanderings%20of%20Memory%22&searchType=everything&pageSize=10 and https://tcd.eu.iiivega.com/search?query=Nightlark&searchType=everything&pageSize=10 . Unquoted search https://tcd.eu.iiivega.com/search?query=Meanderings%20of%20Memory&searchType=everything&pageSize=30 . 1872 catalogue set record, expand “more”, https://tcd.eu.iiivega.com/search/card?id=e5fe6129-267a-5260-a34c-4a7cc0e245d1&entityType=FormatGroup",
+  "how": "The set record says Vega searches the transcribed and updated index of the 1872 printed catalogue. The quoted title and Nightlark each returned zero. I read all 15 results for the unquoted title. Their displayed dates ran from 1995 to 2025. A separate search for Meanderings, sorted by ascending publication date, returned 270 results. The first three displayed dates were 1790, 1813 and 1928. This only tests titles with sortable dates. “Meanderings of the memory”, “Night-lark”, “Night lark” and “Meanderings” combined with 1852 also gave zero. Three positive controls were 1852 printed books with links to the 1872 catalogue. The records for the odes on the death of the Duke of Wellington by Braithwaite and Tennyson pointed respectively to B428 and T048. The record for Empedocles on Etna, and other poems, by A., indexed under Matthew Arnold, pointed to A076 in the supplement. These were catalogue links only. The library announced a service disruption. The page links failed to resolve and the digitised set required a manual check for access. This search cannot exclude uncatalogued pieces, works bound with other titles, or the separately listed books mentioned by Todd. For a manual check, the source links for Meadows (M500) and Mechi (M502) suggest pp. 500–502 for the title. Nightingale (N076) and Nilsson (N078) suggest pp. 76–78 for the pseudonym. These are inferred ranges only. Also check vol. IX, Addenda et Corrigenda, pp. 219–290.",
+  "unread": "The separate 1872 catalogue scans, later accessions, manuscript lists and physical volumes were not inspected.",
+  "result": "not found so far",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-13",
+  "posted_from": "from the project’s research on registration and deposit"
+}

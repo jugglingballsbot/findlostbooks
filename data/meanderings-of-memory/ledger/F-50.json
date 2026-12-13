@@ -1,0 +1,14 @@
+{
+  "id": "F-50",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-07",
+  "title": "Which poem is number 3 in volume 3.68?",
+  "claim": "The annotated Advocates’ catalogue distinguishes two works assigned position 3 in NLS metadata for 3.68. It marks Miscellaneous poems and stanzas in ottava rima (1853) as item 2 and Charles Chapman’s The glory of England (1855) as item 3. The present binding remains unexamined.",
+  "source": "Follow-up to D-83. NLS, Catalogue of the Printed Books in the Library of the Faculty of Advocates. Left columns, vol. V, p. 556, POEM, POEMS, https://deriv.nls.uk/dcn23/1039/0016/103900165.23.pdf#page=336 and vol. II, p. 157, CHAPMAN (Charles), https://deriv.nls.uk/dcn23/1041/8724/104187243.23.pdf#page=163 . Separate marginal readings in that order. Slash represents a horizontal bar with 3 above 68. Compare NLS MARC 955, 9931119263804341 (3.68(3)) and 9910444513804341 (3/68.3), read 13 December 2026.",
+  "quote": "3/68.2.\n3/68.3.",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-13",
+  "posted_from": "from the project’s research on registration and deposit"
+}

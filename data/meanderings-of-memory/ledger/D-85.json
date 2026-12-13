@@ -1,0 +1,15 @@
+{
+  "id": "D-85",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-07",
+  "searched_for": "A public online facsimile of the Faculty of Advocates Library Stationers’ Hall list F.R.316 or binder’s book F.R.311, to inspect the original entries for Nightlark and Meanderings of Memory.",
+  "where": "National Library of Scotland, Archives and Manuscripts Catalogue, https://manuscripts.nls.uk/repositories/2/archival_objects/62464 and https://manuscripts.nls.uk/repositories/2/archival_objects/62440 . NLS main catalogue, for example https://nls.alma.exlibrisgroup.com/view/sru/44NLS_INST?version=1.2&operation=searchRetrieve&query=alma.PermanentCallNumber%3D%22F.R.316%22&startRecord=1&maximumRecords=50&recordSchema=marcxml . Internet Archive advanced search, https://archive.org/advancedsearch.php",
+  "how": "On 13 December 2026, checked both NLS archival descriptions in indexed text. Each describes one volume. Neither showed a digitisation link in that text. Direct access to these descriptions was restricted. The Internet Archive availability service returned no saved page for either catalogue URL. In the NLS main catalogue, the permanent call number searches for F.R.316 and F.R.311 and searches by the archival titles returned zero. As a control the printed catalogue of the Faculty was retrieved. Compared 412 distinct title records from wider searches for Faculty of Advocates (174) and Stationers (238), including 47 with field 856 links. The search for Faculty of Advocates in Internet Archive titles combined with received, binders or Stationers found no record. No facsimile of the registers was identified. The archived PDF cited in F-40 is the inventory. It does not reproduce the books listed in the registers.",
+  "unread": "Neither register was inspected. Catalogue searches can miss a scan under another description.",
+  "result": "not found so far",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-13",
+  "posted_from": "from the project’s research on registration and deposit"
+}

@@ -191,6 +191,16 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 .lead-detail .t{font-size:15px}
 @media(min-width:941px){.lead-detail .t td:not(:last-child){padding-right:10px}}
 .lead-detail .t .chip{font-size:15px;letter-spacing:.02em}
+
+.collations{scroll-margin-top:32px}
+.collations h2{font-size:30px;line-height:1.15;margin:0 0 12px}
+.collations p{margin:0 0 14px}
+.collations details{border-top:1px solid var(--edge)}
+.collations details:last-of-type{border-bottom:1px solid var(--edge)}
+.collations summary{cursor:pointer;padding:15px 0;font-size:21px;color:var(--gold)}
+.collations summary:hover{text-decoration:underline}
+.collations .separate{color:var(--muted);font-style:italic;margin-top:4px}
+.collations .files{margin:16px 0 0;font-size:17px}
 </style>
 </helmet>
 <div>
@@ -249,6 +259,35 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 <p style="margin: 16px 0 0"><a class="px" style="font-size: 20px" href="Concordance.dc.html">Search the quotation concordance &rarr;</a><br>55 dictionary references, two reading slips and the sources for each.</p>
 </sc-if><sc-if value="{{startAt}}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; overflow-wrap: anywhere"><span class="px" style="font-size: 16px; color: var(--muted)">Where to start</span>&ensp;<sc-for list="{{startAt}}" as="p"><sc-if value="{{p.s}}">{{p.t}}</sc-if><sc-if value="{{p.a}}"><a href="{{p.a}}" rel="nofollow noopener">{{p.t}}</a></sc-if><sc-if value="{{p.em}}"><em>{{p.t}}</em></sc-if></sc-for></p></sc-if>
 </section>
+
+<sc-if value="{{hasCollations}}" hint-placeholder-val="{{ false }}">
+<section class="collations" id="edinburgh">
+<h2>Inside two Edinburgh volumes</h2>
+<p>These provisional tables compare the National Library of Scotland records with handwritten numbers in the Advocates’ catalogue. Neither binding has been examined. No title has been identified as <i>Meanderings of Memory</i>.</p>
+<p>Open a title for its catalogue record or a handwritten number for the scanned page (PDF). A slash represents a horizontal bar. Square brackets mark uncertain digits. “Listed separately” means the title is absent from the volume’s list of links.</p>
+<sc-for list="{{collations}}" as="vol" hint-placeholder-count="2">
+<details>
+<summary class="px">Volume {{vol.mark}} &middot; 17 positions</summary>
+<p>{{vol.summary}}</p>
+<div class="table-wrap">
+<table class="t" aria-label="Proposed order for volume {{vol.mark}}">
+<thead><tr><th class="px" scope="col" style="width:52%">Position and title</th><th class="px" scope="col" style="width:24%">Catalogue</th><th class="px" scope="col" style="width:24%">Handwritten</th></tr></thead>
+<tbody>
+<sc-for list="{{vol.rows}}" as="item" hint-placeholder-count="3">
+<tr>
+<th scope="row" class="rowh"><b>{{item.number}}.</b> <a href="{{item.recordHref}}">{{item.title}}</a><sc-if value="{{item.unlinked}}" hint-placeholder-val="{{ false }}"><div class="separate">Listed separately</div></sc-if></th>
+<td data-label="Catalogue">{{item.modern}}</td>
+<td data-label="Handwritten"><sc-if value="{{item.reading}}" hint-placeholder-val="{{ true }}"><a href="{{item.scanHref}}">{{item.reading}}</a></sc-if><sc-if value="{{item.noReading}}" hint-placeholder-val="{{ false }}">{{item.missing}}</sc-if></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</details>
+</sc-for>
+<p class="files"><span class="px">Download CSV</span> &ensp;<a href="/meanderings-of-memory/edinburgh-1852/positions.csv">34 positions and notes</a> &middot; <a href="/meanderings-of-memory/edinburgh-1852/volumes.csv">Volumes 3.70–3.80</a> &middot; <a href="/meanderings-of-memory/edinburgh-1852/copies.csv">Seven digitised copies</a></p>
+</section>
+</sc-if>
 
 <sc-if value="{{hasKnown}}" hint-placeholder-val="{{ true }}">
 <section>

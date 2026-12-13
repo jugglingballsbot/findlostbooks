@@ -1,0 +1,14 @@
+{
+  "id": "F-56",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-07",
+  "title": "A modern book linked to an older volume",
+  "claim": "The catalogue for 3.80(1–17) also links to Jonathan R. Harford’s Daisy’s big adventure, published in 2000. The record gives a separate shelfmark, WP1.200.3031. This link alone cannot establish that the book is physically bound with the nineteenth-century poems.",
+  "quote": "Daisy's big adventure /",
+  "source": "National Library of Scotland, MARC 774 title and linked identifier in https://nls.alma.exlibrisgroup.com/view/sru/44NLS_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id%3D%2299115724883804341%22&startRecord=1&maximumRecords=50&recordSchema=marcxml . Compare title, imprint and AVA in https://nls.alma.exlibrisgroup.com/view/sru/44NLS_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id%3D%229930243083804341%22&startRecord=1&maximumRecords=50&recordSchema=marcxml . The record has no individual position within 3.80. The cause of this association has not been established.",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-13",
+  "posted_from": "from the project’s research on registration and deposit"
+}
