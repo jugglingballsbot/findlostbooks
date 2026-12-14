@@ -216,7 +216,7 @@ if (shownKinds.indexOf(kind) < 0) { shownKinds.push(kind); }
 var folder = { finding: 'ledger', dead_end: 'ledger', lead: 'leads', letter: 'letters' }[kind];
 var marked = { finding: 'marked Unverified', dead_end: 'marked Unverified', lead: 'marked Proposed', letter: 'as a draft' }[kind];
 var done = st.done || '';
-var doneTitle = '', doneText = '', doneLink = '', doneHref = '', doneOpen = '', doneOpenLabel = '', mineHref = '';
+var doneTitle = '', doneText = '', doneLink = '', doneHref = '', doneOpen = '', doneOpenLabel = '', mineHref = ''; var shareX = '';
 var after = 'Within a few minutes a comment on it gives the number of your entry, or says why it was refused.';
 // Where the front desk says what became of an entry: an address to come back to, good for a week.
 var statusOf = function (ticket) {
@@ -248,6 +248,11 @@ doneText = said[1] + ' If the page is not there yet, give it a minute: the site 
 doneLink = within(got.url) ? got.url : '';
 doneOpen = within(got.url); doneOpenLabel = 'Open it';
 mineHref = within(st.mine);
+// A post on X, written in advance: the person can change it before sending it, or not send it at all.
+if (doneLink && ['finding', 'dead_end', 'lead'].indexOf(got.kind) >= 0) {
+var told = { finding: 'I just added a clue', dead_end: 'I just crossed one more place off the list', lead: 'I just proposed a new lead' }[got.kind];
+shareX = 'https://x.com/intent/post?text=' + encodeURIComponent(told + ' in the hunt for a lost book, ' + D.bookTitle + (D.bookPublished ? ' (' + D.bookPublished + ')' : '') + ', of which no copy is known. Anyone can help. #FindLostBooks') + '&url=' + encodeURIComponent(doneLink);
+}
 } else if (done === 'preview') {
 doneTitle = 'Nothing was sent';
 doneText = 'This is a preview. The form does not save or send anything yet. When the search opens, an entry like yours will be on the site within minutes' + (folder ? ', ' + marked + ', at a permanent address of this kind:' : '.');
@@ -314,7 +319,7 @@ n1: def.next[0], n2: def.next[1], n3: def.next[2],
 editing: !done,
 done: !!done,
 doneTitle: doneTitle, doneText: doneText, doneLink: doneLink, doneHref: doneHref,
-doneOpen: doneOpen, doneOpenLabel: doneOpenLabel, mineHref: mineHref,
+doneOpen: doneOpen, doneOpenLabel: doneOpenLabel, mineHref: mineHref, shareX: shareX,
 waiting: done === 'sent',
 donePaste: done === 'paste', paste: st.paste || '',
 again: function () {
