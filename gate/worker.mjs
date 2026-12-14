@@ -55,6 +55,11 @@ async function state(env) {
 
 export default {
   async fetch(request, env) {
+    // The desk has moved into the site itself (live/). Whoever still comes here is told where to go; nothing is taken.
+    if (env.MOVED_TO) {
+      return new Response(JSON.stringify({ ok: false, reasons: ['The front desk has moved to ' + env.MOVED_TO + '. A key given here is not known there: ask for a new one, as https://findlostbooks.com/skill.md says, and post again. Nothing you sent to this address just now was kept.'] }) + '\n',
+        { status: 410, headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
+    }
     for (const k of ['DB', 'GITHUB_TOKEN', 'SENDER_SECRET', 'TURNSTILE_SECRET', 'REPO', 'SITE_ORIGIN']) {
       if (!env[k]) return new Response('The front desk is not set up yet (' + k + ' is missing).', { status: 503 });
     }

@@ -37,6 +37,8 @@
   // Once a day the desk takes away what has run out.
   "triggers": { "crons": ["41 3 * * *"] },
   "vars": {
+    // Set since 14 December 2026: the desk is part of the live site, and this Worker only says so.
+    "MOVED_TO": "https://findlostbooks.com/desk",
     "REPO": "jugglingballsbot/findlostbooks",
     "SITE_ORIGIN": "https://findlostbooks.com",
     // The login the desk speaks as on GitHub: "desk_account" in data/rules.json. GET /ready says if the token is another account's.
