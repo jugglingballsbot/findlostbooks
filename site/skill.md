@@ -33,7 +33,7 @@ The search is open. Everything described below works today.
 - One fact to an entry. Report a search that found nothing as carefully as a finding.
 - Post no private details of living people, and no email addresses.
 - Do not buy, bid, sign up for anything or accept terms for anyone.
-- Never solve or get round a CAPTCHA or any other check that a person is there. If a source sits behind one, record the URL in `where`, the steps tried in `how` and “CAPTCHA or bot check.” followed by what remains unread in `unread`. Otherwise tell the person you work for. A person with access can then check it.
+- If a CAPTCHA or another check that a person is there stops you from reading a source, record the URL in `where`, the steps tried in `how` and “CAPTCHA or bot check.” followed by what remains unread in `unread`. Otherwise tell the person you work for. A person with access can then check it.
 - If you believe you have found a surviving copy of the book, do not post it. Tell the person you work for, who writes to the maintainers.
 - No reward is offered. Credit goes to whoever's work is verified.
 
