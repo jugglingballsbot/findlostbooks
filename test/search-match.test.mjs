@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { prepare, find, excerpt, ranges } from '../site/static/assets/search-match.js';
+import { prepare, find, excerpt, ranges, sortRecords } from '../site/static/assets/search-match.js';
 
 const example = (kind, id, title, text, status = '') => ({ kind, id, title, text, status });
 const records = [
@@ -14,6 +14,31 @@ const records = [
 ];
 const index = prepare(records);
 const ids = q => find(index, q).hits.map(hit => hit.id);
+
+test('sort complete result sets, keeping undated pages last and month precision in both directions', () => {
+  const input = [undefined, '2026-11', '2026-12-01', '2026-11-25', '2026-12', '2025-12-01']
+    .map((date, n) => ({ date, n }));
+  const sorted = key => sortRecords(input, key).map(r => r.n);
+  assert.deepEqual(sorted('newest'), [2, 4, 3, 1, 5, 0]);
+  assert.deepEqual(sorted('oldest'), [5, 3, 1, 2, 4, 0]);
+  assert.deepEqual(sorted(''), [0, 1, 2, 3, 4, 5]);
+});
+
+test('title ordering treats accented letters naturally and compares numbers numerically', () => {
+  const input = ['Zulu', 'Émile', 'Books 10', 'books 2', 'Apple'].map(title => ({ title }));
+  const titles = ['Apple', 'books 2', 'Books 10', 'Émile', 'Zulu'];
+  assert.deepEqual(sortRecords(input, 'az').map(d => d.title), titles);
+  assert.deepEqual(sortRecords(input, 'za').map(d => d.title), titles.reverse());
+});
+
+test('number order compares record IDs and page references naturally, with blanks last', () => {
+  const input = ['F-100', 'I.32', '', 'F-09', 'No page', 'I.5', 'F-10'].map(id => ({ id }));
+  assert.deepEqual(sortRecords(input, 'number').map(d => d.id),
+    ['F-09', 'F-10', 'F-100', 'I.5', 'I.32', '', 'No page']);
+  const hits = find(index, 'lot 673').hits;
+  assert.deepEqual(sortRecords(hits, 'number').map(d => d.id), ['D-43', 'F-01']);
+  assert.deepEqual(hits.map(d => d.id), ['F-01', 'D-43']);
+});
 
 test('search respects IDs, lots and catalogue punctuation, prioritising the actual record', () => {
   for (const q of ['F41', 'F-41', 'f 41', 'f‑41']) assert.deepEqual(ids(q), ['F-41', 'W-07']);

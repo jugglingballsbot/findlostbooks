@@ -6,6 +6,37 @@ function normal(value) {
 }
 const fold = value => normal(value).trim();
 
+const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true, ignorePunctuation: true });
+const byTitle = (a, b) => collator.compare(a.title, b.title);
+function byNumber(a, b) {
+  const left = /\d/.test(a.id) ? a.id : '';
+  const right = /\d/.test(b.id) ? b.id : '';
+  if (!left || !right) return Number(!!right) - Number(!!left);
+  return collator.compare(left, right);
+}
+
+function byDate(a, b, direction) {
+  // Undated pages always go last. Within one month, put partial dates after known days.
+  if (!a.date || !b.date) return Number(!!b.date) - Number(!!a.date);
+  const month = a.date.slice(0, 7).localeCompare(b.date.slice(0, 7));
+  if (month) return direction * month;
+  return b.date.length - a.date.length || direction * a.date.localeCompare(b.date);
+}
+
+// Sort the complete filtered list before showing the first batch. Stable ties preserve relevance.
+export function sortRecords(records, order) {
+  let compare;
+  switch (order) {
+    case 'newest': compare = (a, b) => byDate(a, b, -1); break;
+    case 'oldest': compare = (a, b) => byDate(a, b, 1); break;
+    case 'az': compare = byTitle; break;
+    case 'za': compare = (a, b) => byTitle(b, a); break;
+    case 'number': compare = byNumber; break;
+    default: return records;
+  }
+  return [...records].sort(compare);
+}
+
 export function prepare(records) {
   return records.map(record => {
     const { id, title, status, text } = record;

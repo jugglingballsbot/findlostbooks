@@ -43,6 +43,24 @@ test('the search preserves witnesses, page uncertainty and the Edinburgh shelfma
   assert.match(volumes.text, /A vision · 3\.68\(1\) · 3\/68\.1\./);
 });
 
+test('dates describe the archive action and retain the precision of the public record', () => {
+  const book = fixture();
+  book.leads[0].opened = '2026-11';
+  book.leads[1].opened = null;
+  book.leads[1].posted = '2026-12-02';
+  const docs = searchIndex(book, [{
+    reference: 'I.5', anchor: '#unshooned', word: 'Un-', label: 'Print only',
+    checked: '2026-12-12', work_year: 1852
+  }]);
+  assert.equal(get(docs, book.leads[0].id).date, '2026-11');
+  assert.equal(get(docs, book.leads[0].id).dateLabel, 'Opened Nov 2026');
+  assert.equal(get(docs, book.leads[1].id).dateLabel, 'Proposed 2 Dec 2026');
+  assert.equal(get(docs, 'F-01').dateLabel, 'Posted 10 Dec 2026');
+  assert.equal(get(docs, 'W-01').dateLabel, 'Written 10 Dec 2026');
+  assert.equal(get(docs, 'I.5').dateLabel, 'Checked 12 Dec 2026');
+  assert.equal(get(docs, '').date, undefined);
+});
+
 test('new notes, disputes and corrections appear without leaking unrelated fields or private replies', () => {
   const b = fixture();
   const e = b.entries.find(e => e.id === 'F-01');

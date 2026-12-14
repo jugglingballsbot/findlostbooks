@@ -23,17 +23,28 @@
 <noscript>Enable JavaScript to search across these collections.</noscript>
 <button id="retry" type="button" class="fbtn px" hidden>Try again</button>
 </div>
+<div role="group" aria-label="Filter by type" id="search-types" hidden></div>
+<div class="archive-row" id="search-toolbar" hidden>
+<h2 id="browse-heading">Browse <span id="total"></span></h2>
+<h2 id="result-count" tabindex="-1" hidden></h2>
+<label class="order-label" for="search-sort"><span class="px">Sort by</span>
+<select id="search-sort" aria-controls="hits">
+<option value="">Record type</option>
+<option value="newest">Newest first</option>
+<option value="oldest">Oldest first</option>
+<option value="az">Title A–Z</option>
+<option value="za">Title Z–A</option>
+<option value="number">Record number</option>
+</select>
+</label>
+<button type="button" class="text-button" id="copy-results" hidden>Copy search link</button>
+</div>
 <section id="browse" aria-labelledby="browse-heading" hidden>
-<div class="archive-row"><h2 id="browse-heading">Browse by type</h2><span class="px" id="total"></span></div>
 <div id="collections"></div>
 <p class="hint">Use quotation marks to find a phrase. Press <kbd>/</kbd> to return to the search box.</p>
 </section>
 <section id="matches" aria-label="Search results" hidden>
-<div role="group" aria-label="Filter by type" id="search-types"></div>
-<div class="archive-row">
-<h2 id="result-count" tabindex="-1"></h2>
-<button type="button" class="text-button" id="copy-results">Copy search link</button>
-</div>
+<p id="date-note" hidden></p>
 <input id="link-fallback" aria-label="Select and copy this search link" readonly hidden>
 <div id="no-match" hidden>
 <p id="advice"></p>

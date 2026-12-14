@@ -10,7 +10,9 @@ The first search is for *Meanderings of Memory*, by "Nightlark" (London, 1852): 
 
 Open [Search](https://findlostbooks.com/search/) or press `/` outside a text field. Search by name, shelfmark, record number or wording. Use double quotes for phrases, narrow the results by type and use **Copy search link** to share the same view. Each result opens the corresponding record or passage.
 
-The browser downloads `/search.json` on the search page. The query and type stay in the URL fragment. The static build and live site generate the index from the same public fields in [lib/search-index.mjs](lib/search-index.mjs) and the site guides. New entries appear when the live record changes. The search does not crawl external sources.
+Use **Sort by** to browse all records, a category or a set of matches by archive date, title or record number. Dates refer to posting a ledger entry, opening or proposing a lead, writing a letter or checking a quotation. Month-only dates follow known days in that month. Undated pages come last. Number order uses each quotation’s page reference.
+
+The browser downloads `/search.json` on the search page. The query, type and sort order stay in the URL fragment. The static build and live site generate the index from the same public fields in [lib/search-index.mjs](lib/search-index.mjs) and the site guides. New entries appear when the live record changes. The search does not crawl external sources.
 
 ## Status: open
 
