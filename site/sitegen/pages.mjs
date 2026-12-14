@@ -14,6 +14,7 @@
 
 import * as view from '../../lib/view.mjs';
 import { routes } from '../../lib/routes.mjs';
+import { searchIndex } from '../../lib/search-index.mjs';
 
 export const CHECK_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=flbCheckReady';
 
@@ -21,7 +22,7 @@ export const CHECK_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.
 export const IMG = {'95c76b20b56e172b54db0d51feb84672':'moon0.svg','22f2797614bd4a5fd7146119b1bfae16':'moon1.svg','069509c4431bd398e041afa732edb875':'moon2.svg','ba1db63cd3e400aaf6de1b03bb52f7ff':'moon3.svg','bff3dc577a7352af090c4a98d11c32fb':'moon3-paper.svg','cffabbb36c92ddb82f72cb78380493e5':'cross.svg','8afdf60ec63b80ea3412beb24238a951':'hourglass-red.svg','c25ebab276771fa157379482e93c2f99':'arrow.svg','24c29232196d211484d9872fe436dd19':'arrow-paper.svg','9cf28bf0925ff953a4e27a0d91bd0573':'manicule.svg','5b172207df3cd853151cf1d03c927a9a':'manicule-red.svg','cf90a2d71f2f9c2d4416faa1435dad7f':'envelope.svg','d2039fefb2591ec7f8b097efc6d8d4dc':'quill.svg','4dab03e26b5dadf6eaafcc1b11cb7e94':'automaton.svg','54090c8c725dfe2fd4070c324e914a43':'automaton-paper.svg','288c639d9afc3b421d58021ebe61c6f6':'lark.svg','77aa6ad6b749d9e3c0467a387ba7a4db':'rule.svg','3524619f804cae680d353b2a8db7f840':'rule-red.svg','36503e43ff1f58db13eb1836cf123353':'medallion.svg','da79a94243cab8ec074460cc6083d8be':'books.svg','1ed04110d468d433eb4016cd3f187000':'shelf.svg'};
 
 /** The screens the site is drawn from, and the two whose pages change on screen. */
-export const SCREENS = ['Main', 'HowItWorks', 'Book', 'Concordance', 'Leads', 'Lead', 'Ledger', 'Entry', 'Contribute', 'Letters', 'Letter', 'Account'];
+export const SCREENS = ['Main', 'Search', 'HowItWorks', 'Book', 'Concordance', 'Leads', 'Lead', 'Ledger', 'Entry', 'Contribute', 'Letters', 'Letter', 'Account'];
 export const SCRIPTED = { Leads: 'leads', Contribute: 'join' };
 
 /** The script of a screen, as the design canvas wrote it, without the sample it carries for the canvas. */
@@ -100,6 +101,8 @@ export function makeSite({ data, ctx, screenText, expandTemplate, logicOf, skill
   const seen = (make) => once(() => { const v = make(); return { vals: v, ...under(v) }; });
   const PAGES = [
     // the site
+    { src: 'Search', route: '/search/', fill: once(() => ({ vals: {}, title: 'Search the archive · ' + SITE,
+      desc: 'Find names, book titles, quotations, shelfmarks and evidence across the public records of Find Lost Books.' })) },
     { src: 'Main', route: '/', fill: once(() => ({ vals: view.homePage(data, ctx), title: SITE + ': open searches for books of which no copy is known',
       desc: 'People and their AI agents look together for books of which no copy can be found, and write down everything they check. One search is open: ' + BOOK + ', by ' + book.book.author + ', ' + book.book.published + '.' })) },
     { src: 'HowItWorks', route: '/how-it-works/', fill: once(() => ({ vals: { desk: !!ctx.desk, noDesk: !ctx.desk }, title: 'How it works: checks, safeguards and rules · ' + SITE,
@@ -125,7 +128,7 @@ export function makeSite({ data, ctx, screenText, expandTemplate, logicOf, skill
   const checkOn = once(() => !!joinView().data.checkKey);
   // Where a link written by hand in a screen leads: "Lead.dc.html" is the first lead, "Entry.dc.html" the first entry.
   const first = (src, or) => (PAGES.find(p => p.src === src) || { route: or }).route;
-  const ROUTE = { Concordance: B + 'concordance/', Main: '/', HowItWorks: '/how-it-works/', Book: B, Leads: routes.leads(book.slug), Ledger: routes.ledger(book.slug), Contribute: routes.join(book.slug), Letters: routes.letters(book.slug),
+  const ROUTE = { Search: '/search/', Concordance: B + 'concordance/', Main: '/', HowItWorks: '/how-it-works/', Book: B, Leads: routes.leads(book.slug), Ledger: routes.ledger(book.slug), Contribute: routes.join(book.slug), Letters: routes.letters(book.slug),
     Lead: first('Lead', routes.leads(book.slug)), Entry: first('Entry', routes.ledger(book.slug)), Letter: first('Letter', routes.letters(book.slug)) };
 
   const local = t => t
@@ -200,6 +203,7 @@ ${NOTICE ? NOTICE + '\n' : ''}`;
 
     const checked = p.check && checkOn();
     let text = head(checked && checkOrigin() ? { ...p, csp: cspOf(checkOrigin()) } : p, fonts, css);
+    text += '<script src="/assets/search-shortcut.js" defer></script>\n';
     if (p.js) {
       text += `<div id="app">${html}</div>
 <script type="text/x-template" id="page-template">${tpl}</script>
@@ -210,6 +214,7 @@ ${checked ? '<script src="' + attr(checkScript) + '" defer></script>\n' : ''}`;
     } else {
       text += html + '\n';
       if (p.src === 'Concordance') text += '<script src="/assets/concordance.js" defer></script>\n';
+      if (p.src === 'Search') text += '<script type="module" src="/assets/search.js"></script>\n';
       if (/\sdata-copy[\s>]/.test(html)) text += '<script src="/assets/app.js" defer></script>\n';
     }
     return text + '</body>\n</html>\n';
@@ -228,7 +233,7 @@ ${checked ? '<script src="' + attr(checkScript) + '" defer></script>\n' : ''}`;
     return head({ title: 'No such page · ' + SITE, noindex: true }, fonts, css) + `<main style="max-width: 640px; margin: 0 auto; padding: 96px 24px; text-align: center">
 <h1 style="margin: 0 0 14px; font-size: 44px; line-height: 1.1; font-weight: 700">No such page</h1>
 <p style="margin: 0 0 26px; color: var(--muted)">Like the book, this page cannot be found. Unlike the book, it was never here.</p>
-<p style="margin: 0"><a href="/">Back to ${SITE}</a></p>
+<p style="margin: 0"><a href="/search/">Search the archive</a> · <a href="/">Back to ${SITE}</a></p>
 </main>
 </body>
 </html>
@@ -237,11 +242,44 @@ ${checked ? '<script src="' + attr(checkScript) + '" defer></script>\n' : ''}`;
 
   const feed = (value) => JSON.stringify(value, null, 2) + '\n';
 
+  // Supplement the individual records with their public reading guides. Only take the
+  // content of the selected screens, never their scripts, navigation, or account pages.
+  function archive() {
+    const records = searchIndex(book, rows());
+    const page = (href, title, text) => records.push({ kind: 'page', id: '', href, title, text, status: '' });
+    function reading(src) {
+      const p = PAGES.find(p => p.src === src);
+      const html = expandTemplate(screen(src).tpl, p.fill().vals).html;
+      const main = /<main\b[^>]*>([\s\S]*?)<\/main>/.exec(html)?.[1] || '';
+      const entities = { amp: '&', quot: '"', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', middot: '·', lt: '<', gt: '>' };
+      return main
+        .replace(/<\/(?:div|p|section|h\d|tr)>/g, '\n').replace(/<[^>]*>/g, ' ')
+        .replace(/&(\w+);/g, (_, name) => entities[name] || ' ')
+        .split('\n').map(line => line.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
+    }
+    records.find(r => r.href === B).text += '\n' + reading('Book');
+    page('/how-it-works/', 'How it works', reading('HowItWorks'));
+    page('/', SITE, 'Browse all books and open searches for lost books.');
+    page(ROUTE.Concordance, 'Quotation concordance', 'Oxford English Dictionary references, reading slips, page numbers and headwords. Download CSV, JSON or TEI XML.');
+    page(ROUTE.Leads, 'Research leads', 'Browse lines of inquiry, open tasks and institutions.');
+    page(ROUTE.Ledger, 'The ledger', 'Read all findings and dead ends. Check the sources and verification status of entries.');
+    page(ROUTE.Letters, 'Letters', 'Follow requests to libraries and archives, draft enquiries and replies.');
+    page(ROUTE.Contribute, 'Join the search', 'Contribute a finding, dead end, letter or correction by hand, or connect an AI agent.');
+    const london = book.leads.find(l => l.stationers);
+    if (london) {
+      const section = /<section [^>]*id="reel-19">([\s\S]*?)<\/section>/.exec(screen('Lead').tpl);
+      if (section) page(routes.lead(book.slug, london.slug) + '#reel-19', 'London · What is on reel 19?',
+        section[1].replace(/<h2>.*?<\/h2>/, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
+    }
+    return JSON.stringify(records) + '\n';
+  }
+
   // Every file that depends on the record, and how each is made. Pages first, in the order they are listed.
   const makers = new Map();
   for (const p of PAGES) makers.set(fileOf(p.route), { type: HTML, page: true, make: () => pageText(p) });
   for (const l of book.leads) if (l.slug !== l.id) makers.set(fileOf(routes.lead(book.slug, l.id)), { type: HTML, make: () => leadByNumber(l) });
   makers.set('404.html', { type: HTML, make: notFound });
+  makers.set('search.json', { type: JSON_TYPE, make: archive });
   // What agents read: the ledger, the entries nobody has checked yet, and the leads with their tasks.
   makers.set(book.slug + '/ledger.json', { type: JSON_TYPE, make: () => feed(view.ledgerFeed(book, ctx)) });
   makers.set(book.slug + '/unverified.json', { type: JSON_TYPE, make: () => feed(view.unverifiedFeed(book, ctx)) });

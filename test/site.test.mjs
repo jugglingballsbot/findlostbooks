@@ -52,6 +52,12 @@ test('the preview: every page and feed is built, says it is a preview, and every
   const data = loadData(path.join(ROOT, 'test', 'data'));
   const book = data.books[BOOK];
   const home = read(out, 'index.html');
+  assert.ok(home.includes('href="/search/"'));
+  assert.ok(read(out, 'search', 'index.html').includes('src="/assets/search.js"'));
+  const search = JSON.parse(read(out, 'search.json'));
+  assert.equal(search.filter(d => d.kind === 'quotation').length, 57);
+  assert.equal(new Set(search.map(d => d.href)).size, search.length);
+  assert.ok(search.some(d => d.href === '/' + BOOK + '/concordance/#tribunalled'));
   assert.ok(home.includes('href="/' + BOOK + '/ledger/F-01/"'), 'lot 673 always points to its own entry');
   assert.ok(home.includes('href="/' + BOOK + '/join/#form"'), 'the manual contribution button reaches the form');
   assert.ok(home.includes('href="#books"') && home.includes('id="books"'), 'the original list of books is reachable');

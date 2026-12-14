@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://findlostbooks.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Search the archive · Find Lost Books</title>
+<meta name="description" content="Find names, book titles, quotations, shelfmarks and evidence across the public records of Find Lost Books.">
+<link rel="icon" type="image/svg+xml" href="/assets/img/books.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Jacquard+24&amp;family=Jersey+15&amp;display=swap" rel="stylesheet">
+<style>
+/* Notturna. Shared by the static pages and the interactive templates. */
+:root{
+  color-scheme:dark;
+  --night:#08091b;
+  --panel:#11132c;
+  --raised:#1d1d3e;
+  --line:#413953;
+  --edge:#665e7e;
+  --gold:#ffcf79;
+  --ivory:#fff2d3;
+  --text:#e5e0ed;
+  --muted:#bdb9d1;
+  --ink:#21172a;
+  --title:'Jacquard 24',Georgia,serif;
+  --pixel:'Jersey 15','Courier New',monospace;
+  --seal:grayscale(1) contrast(1.17) invert(1) brightness(.74) sepia(1) saturate(2.4) hue-rotate(-9deg);
+  --gild:brightness(0) saturate(100%) invert(89%) sepia(63%) saturate(820%) hue-rotate(310deg) brightness(104%);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--text);font:17px/1.55 'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--ivory)}
+:focus-visible{outline:3px solid #b9adff;outline-offset:4px}
+:target{scroll-margin-block:20px}
+::selection{color:var(--ink);background:var(--gold)}
+h1,h2,h3,h4{color:var(--ivory);letter-spacing:-.026em;text-wrap:balance}
+h1,h2,h3,h4,main{overflow-wrap:anywhere}
+h1{margin:0;font-size:clamp(32px,5.4vw,46px);line-height:1.1}
+h1.bl{font-size:clamp(48px,8vw,76px);line-height:1}
+h2 a,h3 a{color:var(--ivory);text-decoration:none}
+h2 a:hover,h3 a:hover{color:var(--gold);text-decoration:underline}
+.bl{font-family:var(--title);font-weight:400;letter-spacing:normal}
+.px{font-family:var(--pixel);font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.24}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.wrap,.page{width:min(86%,1280px);margin-inline:auto}
+.page{max-width:1100px}
+.intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding:clamp(32px,5vw,56px) 0 36px}
+.intro>div{flex:1 1 520px;min-width:0}
+.intro p,.record>p{margin:14px 0 0;max-width:680px;font-size:clamp(17px,2vw,20px)}
+.record{padding-top:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px}
+.record>p{margin:0;max-width:760px}
+.record>.px:first-child{color:var(--muted);font-size:18px}
+.permalink{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}
+.permalink .mono{font-size:14px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);overflow-wrap:anywhere}
+.section-title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-bottom:28px}
+.section-title h2{margin:0;font-size:clamp(30px,4vw,40px);line-height:1.1}
+.section-title p{margin:0;max-width:640px;color:var(--muted)}
+.spaced{padding-top:clamp(52px,7vw,88px)}
+/* Shared navigation */
+header{background:#090a1c;border-bottom:1px solid var(--line)}
+nav,.brand,.links,.foot,.foot .px{display:flex;align-items:center}
+nav a{padding:11px 0;color:var(--ivory);text-decoration:none}
+nav a:hover,nav [aria-current]{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+.nav{min-height:82px;justify-content:space-between;gap:20px}
+.brand{font-size:40px;line-height:.96;gap:14px}
+.brand:hover{text-decoration:none}
+.brand .lark{width:41px;height:34px}
+.links{gap:clamp(20px,2.6vw,38px);font-size:20px;line-height:1}
+.links .guide{padding:11px 17px;color:var(--gold);border:1px solid #a48659}
+.links .guide:hover,.links .guide[aria-current]{color:var(--ink);background:var(--gold);text-decoration:none}
+.links .site-search{display:flex;align-items:center;gap:8px;color:var(--gold)}
+.i.magnifier{background-image:url(/assets/img/magnifier.svg)}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top nav{gap:24px;font-size:16px}
+.top a{color:var(--muted)}
+.top a:first-child{margin-right:auto}
+footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:var(--muted)}
+.foot{flex-wrap:wrap;justify-content:space-between;gap:18px 40px;padding:30px 0 42px;font-size:14px}
+.foot>div:first-child{flex:1 1 360px;max-width:660px}
+.foot .px{flex-wrap:wrap;gap:4px 24px;font-size:17px}
+.foot .px a{color:var(--ivory);padding:10px 0}
+.foot a:hover{color:var(--gold)}
+/* Buttons, filters, status labels and panels */
+.btn,.btn2,.sbtn{
+  --fill:var(--gold);--base:#c37a34;
+  display:inline-block;margin:4px;border:0;background:var(--fill);color:var(--ink);text-decoration:none;cursor:pointer;
+  box-shadow:0 4px var(--base),0 -4px var(--fill),4px 0 var(--fill),-4px 0 var(--fill);
+}
+.btn:hover,.btn2:hover,.sbtn:hover:not(:disabled){--fill:#ffe6ab;color:var(--ink)}
+.btn2{--fill:var(--ivory);--base:#ac8f78}
+.fbtn,.cbtn{display:inline-flex;align-items:center;justify-content:center;font-size:18px;min-height:44px;margin:2px;padding:6px 14px;border:1px solid var(--edge);background:var(--panel);color:var(--ivory);cursor:pointer;text-decoration:none}
+.fbtn:hover,.cbtn:hover{border-color:var(--gold);color:var(--gold);background:var(--raised)}
+.fbtn.on,.fbtn[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.fbtn:disabled,.cbtn:disabled{cursor:not-allowed;opacity:.65}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;font-size:16px;line-height:20px;max-width:100%;background:var(--panel);border:1px solid var(--edge);color:var(--ivory)}
+.chip.inv{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.chip.red{color:var(--gold);border-color:#b48d52;background:#271e2c}
+.chip.dim{color:var(--muted);background:var(--night)}
+.chip.shade{background:var(--raised)}
+.chip.won{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.box,.boxr{background:var(--panel);border:1px solid var(--line)}
+.boxr{border-color:#a48659}
+.gone,.gone a{color:var(--muted);text-decoration:line-through}
+.i{display:inline-block;flex:none;width:18px;height:18px;background:no-repeat center/contain;image-rendering:pixelated;filter:var(--gild)}
+.i.big{width:36px;height:36px}
+.i.flowarr{flex:0 0 26px;width:26px;height:26px;align-self:center}
+.inv .i,.won .i,.btn .i,.btn2 .i,.fbtn.on .i{filter:brightness(0)}
+.m0{background-image:url(/assets/img/moon0.svg)}
+.m1{background-image:url(/assets/img/moon1.svg)}
+.m2{background-image:url(/assets/img/moon2.svg)}
+.m3{background-image:url(/assets/img/moon3.svg)}
+.m3p{background-image:url(/assets/img/moon3-paper.svg)}
+.x{background-image:url(/assets/img/cross.svg)}
+.hg{background-image:url(/assets/img/hourglass-red.svg)}
+.arr{background-image:url(/assets/img/arrow.svg)}
+.auto{background-image:url(/assets/img/automaton.svg)}
+.qu{background-image:url(/assets/img/quill.svg)}
+.i.env{width:48px;height:33px;background-image:url(/assets/img/envelope.svg)}
+.i.hand{width:52px;height:26px;background-image:url(/assets/img/manicule.svg)}
+.i.quill{width:64px;height:56px;background-image:url(/assets/img/quill.svg)}
+.i.autop{width:64px;height:64px;background-image:url(/assets/img/automaton-paper.svg)}
+.i.lark{width:48px;height:36px;background-image:url(/assets/img/lark.svg)}
+.i.rule{width:244px;height:20px;background-image:url(/assets/img/rule.svg)}
+.i.books{width:48px;height:36px;background-image:url(/assets/img/books.svg)}
+/* Keep the table headers in the accessibility tree on small displays. */
+.t{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.t th{text-align:left}
+.t thead th{font-size:18px;color:var(--muted);padding:12px 14px 12px 0;border-bottom:1px solid var(--edge)}
+.t tbody :is(td,th){font-weight:400;padding:20px 16px 20px 0;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.t tr>:last-child{padding-right:0}
+.t tr:last-child :is(td,th[scope=row]){border-bottom:0}
+.t tbody tr:hover,.t tbody tr:focus-within{background:var(--panel)}
+.t tbody th{color:var(--ivory)}
+@media(max-width:1110px){
+  .wrap,.page{width:90%}
+  .brand{font-size:34px;gap:10px}
+  .links{gap:20px;font-size:18px}
+}
+@media(max-width:940px){
+  .nav{flex-direction:column;gap:0;align-items:stretch;padding-bottom:4px}
+  .brand{align-self:center;padding:16px 0}
+  .links{justify-content:space-between;gap:4px;flex-wrap:wrap;border-top:1px solid var(--line)}
+  .links .guide{padding:9px 0;border:none}
+  .links .guide:hover,.links .guide[aria-current]{color:var(--gold);background:none;text-decoration:underline}
+  .t,.t tbody,.t tr,.t tbody :is(td,th){display:block;width:100%}
+  .t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .t tbody tr{padding:20px 0;border-bottom:1px solid var(--line)}
+  .t tbody :is(th,td){border:none;padding:0}
+  .t tbody td{margin-top:10px}
+  .t tbody td:empty{display:none}
+  .t td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font:16px/1.3 var(--pixel);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+  .t tbody th{font-size:20px}
+}
+@media(max-width:700px){
+  .wrap,.page{width:calc(100% - 42px)}
+  body{font-size:16px}
+  .brand{font-size:29px;gap:8px}
+  .brand .lark{width:29px;height:25px}
+  .top nav{gap:12px;font-size:15px;letter-spacing:.025em}
+  .site-nav{position:relative}
+  .site-nav .brand{align-self:flex-start;max-width:calc(100% - 104px);padding:18px 0;overflow-wrap:anywhere}
+  .site-nav .guide{position:absolute;right:0;top:13px;max-width:98px;padding:10px 0;text-align:right}
+  .links{font-size:17px;letter-spacing:.025em}
+  .links a{padding:13px 0}
+  .intro{padding-bottom:26px}
+  .foot{font-size:14px;gap:12px}
+  .foot .px{gap:2px 20px}
+  .fbtn,.cbtn{font-size:17px;padding-inline:10px}
+}
+@media(max-width:380px){
+  .wrap,.page{width:calc(100% - 32px)}
+  .brand{font-size:25px}
+  .site-nav .brand{max-width:calc(100% - 88px)}
+  .site-nav .guide{max-width:84px}
+  .book-nav .brand{font-size:26px}
+  .top nav,.links{font-size:15px}
+  .top nav{gap:8px}
+}
+@media(min-width:941px) and (max-width:1350px){
+  .site-nav .links{font-size:18px;gap:clamp(12px,9vw - 79px,28px)}
+  .site-nav .brand{font-size:34px}
+}
+@media(min-width:941px) and (max-width:1110px){
+  .site-nav .join span{display:none}
+}
+@media(max-width:700px){
+  .site-nav .site-search{position:absolute;right:0;top:8px;min-height:44px}
+  .site-nav .guide{position:static;max-width:none;padding:13px 0}
+  .site-nav .join span,.book-nav .guide span{display:none}
+  .links .site-search{gap:5px}
+  .links .magnifier{width:15px;height:15px}
+}
+.flow{display:flex;align-items:stretch;gap:12px}
+.correspondence{padding:clamp(18px,3vw,32px);border-top:2px solid var(--gold)}
+.letter-text{display:flex;flex-direction:column;gap:14px;max-width:72ch;margin-top:22px;line-height:1.7}
+@media(max-width:980px){
+  .flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow .flowarr{display:none}
+}
+@media(max-width:550px){
+  .flow{grid-template-columns:1fr}
+}
+.archive [hidden]{display:none!important}
+.archive{min-height:68vh}
+.archive .page{max-width:1020px}
+.archive-head{
+  background:linear-gradient(0deg,var(--night),transparent 48%),
+    linear-gradient(90deg,var(--night) 6%,rgba(8,9,27,.95) 25%,rgba(8,9,27,.74) 53%,rgba(8,9,27,.08) 90%),
+    var(--night) url(/assets/img/notturna.webp) center 29% / cover no-repeat;
+  padding:clamp(40px,4.4vw,62px) 0 28px;
+}
+.archive h1{font-size:clamp(50px,6vw,80px);text-shadow:0 3px #15101e}
+.archive button,.archive input{border-radius:0}
+.archive button{cursor:pointer}
+.archive-form,.search-field,#suggestions,.archive-row,.hit-meta,.collection{display:flex;align-items:center}
+.archive-form{max-width:780px;gap:16px;margin:26px 0 12px}
+.archive-form .btn{padding:0 24px;font-size:22px;height:50px;flex:none;white-space:nowrap}
+.search-field{flex:auto;background:var(--panel);border:1px solid var(--edge);padding:0 8px 0 18px;gap:14px;min-width:0}
+.search-field:focus-within{border-color:var(--gold);box-shadow:0 0 0 2px #ffcf7926}
+.search-field .magnifier{width:22px;height:22px}
+.search-field input{display:block;min-width:0;width:100%;height:56px;border:none;padding:0;background:transparent;font:inherit;font-size:18px;color:var(--ivory);appearance:none;outline:none}
+.search-field input::placeholder{color:var(--muted);opacity:1}
+.search-field input::-webkit-search-cancel-button{display:none}
+#erase{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:none;border:0}
+#erase i{width:14px;height:14px}
+#erase:hover{background:var(--raised)}
+#suggestions{gap:0 20px;flex-wrap:wrap;color:var(--muted);min-height:38px}
+#suggestions button,.text-button{font:inherit;font-size:15px;background:none;border:0;color:var(--gold);text-decoration:underline;text-underline-offset:4px;padding:9px 0}
+#suggestions button:hover,.text-button:hover{color:var(--ivory)}
+.archive-row{justify-content:space-between;gap:6px 18px;flex-wrap:wrap;padding:12px 0 18px}
+.archive-row h2{margin:0;font-size:clamp(22px,3vw,28px);line-height:1.25}
+.archive-row .px,.hint,#no-match p{color:var(--muted)}
+#archive-state:not(.warning){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#collections{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px}
+.collection{min-width:0;padding:22px 2px;gap:18px;text-align:left;color:var(--ivory);background:none;border:0;border-top:1px solid var(--line);font:inherit}
+.collection:hover{color:var(--gold);border-color:var(--gold)}
+.collection .i{width:36px;height:32px}
+.collection .x{background-size:24px}
+.collection .px{font-size:23px}
+.collection small{display:block;color:var(--muted);font-size:15px}
+.hint{font-size:15px;border-top:1px solid var(--line);margin:0;padding:24px 0}
+.hint kbd{display:inline-block;padding:0 7px;margin:0 1px;background:var(--panel);border:1px solid var(--edge);color:var(--ivory)}
+#search-types{display:flex;flex-wrap:wrap;gap:3px 25px;border-bottom:1px solid var(--line);margin:0 0 13px}
+#search-types button{background:none;color:var(--muted);border:0;border-bottom:3px solid transparent;padding:11px 0;min-height:44px;font-size:19px}
+#search-types button:hover,#search-types [aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+#search-types span{margin-left:6px;color:inherit;font:14px 'DM Sans',Arial,sans-serif}
+#hits{list-style:none;padding:0;margin:0}
+#hits li{border-top:1px solid var(--line)}
+.hit{display:block;position:relative;padding:22px 36px 23px 0;text-decoration:none;color:var(--text);overflow-wrap:anywhere}
+.hit .arr{position:absolute;right:4px;top:32px}
+.hit:hover,.hit:focus-visible{color:var(--text);background:var(--panel)}
+.hit-meta{font-size:17px;gap:6px 12px;color:var(--gold);flex-wrap:wrap}
+.hit-meta .state{color:var(--muted);border-left:1px solid var(--edge);padding-left:12px}
+.hit-meta .ref{font:600 14px/1.5 ui-monospace,Menlo,monospace;background:var(--raised);padding:1px 6px;color:var(--ivory)}
+.hit h3{font-size:clamp(19px,2vw,23px);line-height:1.32;margin:8px 0 5px}
+.hit:hover h3,.hit:focus-visible h3{color:var(--gold);text-decoration:underline}
+.hit p{max-width:90ch;margin:0;font-size:16px}
+.hit.struck h3{text-decoration:line-through}
+.hit.struck .state{color:#ffaeae}
+.hit mark{background:#59432c;color:#ffe5a9;box-shadow:0 0 0 1px #59432c}
+#link-fallback{width:100%;padding:10px;font:inherit}
+#more{margin:24px auto;display:block}
+@media(max-width:940px){
+  #collections{grid-template-columns:repeat(2,1fr)}
+  .archive-head{background-position:65% 26%}
+  #search-types{column-gap:19px}
+}
+@media(max-width:620px){
+  .archive-head{padding:32px 0 18px;background-size:auto,auto,auto 145%;background-position:0 0,0 0,50% 26%}
+  .archive h1{font-size:clamp(42px,12vw,54px)}
+  .archive-form{gap:12px;margin:22px 0 10px}
+  .archive-form .btn{padding:0 10px;height:42px;font-size:18px}
+  .search-field{padding:0 2px 0 10px;gap:8px}
+  .search-field input{height:48px;font-size:16px}
+  .search-field .magnifier{width:16px;height:16px}
+  #suggestions{gap:0 12px}
+  #suggestions button,.text-button{font-size:14px}
+  #collections{column-gap:16px}
+  .collection{gap:9px;padding:16px 0}
+  .collection .i{width:24px;height:22px}
+  .collection .x{background-size:18px}
+  .collection .px{font-size:18px;letter-spacing:.025em}
+  .collection small{font-size:13px}
+  #search-types{gap:0 16px}
+  #search-types button{font-size:16px;letter-spacing:.025em}
+  #search-types span{font-size:13px;margin-left:4px}
+  .hit{padding:18px 0}
+  .hit .arr{display:none}
+  .hit-meta{gap:5px 8px;font-size:15px}
+  .hit .state{padding-left:8px}
+  .hint{font-size:14px}
+}
+@media(max-width:365px){
+  #suggestions{gap:0 9px}
+  #suggestions button{font-size:13px}
+}
+</style>
+</head>
+<body>
+<script src="/assets/search-shortcut.js" defer></script>
+<div>
+
+<header>
+
+<nav class="wrap nav site-nav" aria-label="Main">
+<a href="/" class="brand bl"><i class="i lark" aria-hidden="true"></i>Find Lost Books</a>
+<div class="links px">
+<a href="/#books">Books</a>
+<a href="/meanderings-of-memory/leads/">Leads</a>
+<a href="/meanderings-of-memory/ledger/">Ledger</a>
+<a href="/meanderings-of-memory/letters/">Letters</a>
+<a href="/search/" class="site-search" aria-current="page" aria-keyshortcuts="/" title="Search the archive (/)"><i class="i magnifier" aria-hidden="true"></i>Search</a>
+<a href="/meanderings-of-memory/join/" class="join">Join<span> a search</span></a>
+<a href="/how-it-works/" class="guide">How it works</a>
+</div>
+</nav>
+</header>
+
+<main class="archive">
+<section class="archive-head" aria-labelledby="search-heading">
+<div class="page">
+<h1 class="bl" id="search-heading">Search the archive</h1>
+<form role="search" class="archive-form" aria-label="Archive" hidden>
+<div class="search-field">
+<i class="i magnifier" aria-hidden="true"></i>
+<input id="archive-query" type="search" aria-label="Search the archive" placeholder="Name, quotation, shelfmark or record number" maxlength="240" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+<button id="erase" type="button" aria-label="Clear search" hidden><i class="i x" aria-hidden="true"></i></button>
+</div>
+<button class="btn px" type="submit">Search</button>
+</form>
+<div id="suggestions" hidden>
+<span class="px">Try</span>
+<button type="button">Reel 19</button><button type="button">Lot 673</button><button type="button">F-41</button><button type="button">“weaker cause”</button>
+</div>
+</div>
+</section>
+<div class="page">
+<div id="archive-state" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="archive-fallback">
+<p>Browse the <a href="/meanderings-of-memory/ledger/">ledger</a>, <a href="/meanderings-of-memory/leads/">leads</a>, <a href="/meanderings-of-memory/letters/">letters</a> or <a href="/meanderings-of-memory/concordance/">quotation concordance</a>.</p>
+<noscript>Enable JavaScript to search across these collections.</noscript>
+<button id="retry" type="button" class="fbtn px" hidden>Try again</button>
+</div>
+<section id="browse" aria-labelledby="browse-heading" hidden>
+<div class="archive-row"><h2 id="browse-heading">Browse by type</h2><span class="px" id="total"></span></div>
+<div id="collections"></div>
+<p class="hint">Use quotation marks to find a phrase. Press <kbd>/</kbd> to return to the search box.</p>
+</section>
+<section id="matches" aria-label="Search results" hidden>
+<div role="group" aria-label="Filter by type" id="search-types"></div>
+<div class="archive-row">
+<h2 id="result-count" tabindex="-1"></h2>
+<button type="button" class="text-button" id="copy-results">Copy search link</button>
+</div>
+<input id="link-fallback" aria-label="Select and copy this search link" readonly hidden>
+<div id="no-match" hidden>
+<p id="advice"></p>
+<button type="button" id="reset" class="fbtn px">Clear search</button>
+</div>
+<ol id="hits"></ol>
+<button type="button" class="fbtn px" id="more" hidden></button>
+</section>
+</div>
+</main>
+
+<footer>
+<div class="wrap foot">
+<div>Find Lost Books is a volunteer project by <a href="/how-it-works/#author">Antonio</a>, <a href="https://x.com/farmerathlete">@farmerathlete</a> on X. No reward is offered. Credit goes to whoever&rsquo;s work is verified. Texts, data and drawings may be reused under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and the code under the MIT licence.</div>
+<div class="px"><a href="/how-it-works/">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks">History on GitHub</a><a href="mailto:antonio@findlostbooks.com">antonio@findlostbooks.com</a></div>
+</div>
+</footer>
+
+</div>
+<script type="module" src="/assets/search.js"></script>
+</body>
+</html>

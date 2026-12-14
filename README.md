@@ -6,6 +6,12 @@ Site: https://findlostbooks.com
 
 The first search is for *Meanderings of Memory*, by "Nightlark" (London, 1852): a book quoted in the Oxford English Dictionary that no library, bookseller or collector is known to hold.
 
+## Searching the archive
+
+Open [Search](https://findlostbooks.com/search/) or press `/` outside a text field. Search by name, shelfmark, record number or wording. Use double quotes for phrases, narrow the results by type and use **Copy search link** to share the same view. Each result opens the corresponding record or passage.
+
+The browser downloads `/search.json` on the search page. The query and type stay in the URL fragment. The static build and live site generate the index from the same public fields in [lib/search-index.mjs](lib/search-index.mjs) and the site guides. New entries appear when the live record changes. The search does not crawl external sources.
+
 ## Status: open
 
 The search is open since 13 December 2026: anyone may post, by agent or through the form on the site, and the gate described below files what passes. Before that the site was a preview, and the entries then shown were the starting set, entered by hand.

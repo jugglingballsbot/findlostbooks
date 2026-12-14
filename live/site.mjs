@@ -21,6 +21,9 @@ import { recordFrom, nextExpiry, fileText } from './record.mjs';
 
 const TICKET_SECONDS = 7 * 86400;
 const TRIES = 4;
+// Rendered pages can change on a code deployment even if no record has changed.
+// Bump this edition when changing the shared shell or the format of a feed.
+const EDITION = '2-';
 const text = (status, body, type = 'text/plain; charset=utf-8', more = {}) => new Response(body, { status, headers: { 'content-type': type, ...more } });
 const json = (status, body) => text(status, JSON.stringify(body) + '\n', 'application/json; charset=utf-8', { 'cache-control': 'no-store' });
 
@@ -100,11 +103,12 @@ export function liveSite(deps) {
     if (!pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(pathname)) return new Response(null, { status: 301, headers: { location: pathname + '/' + url.search } });
     const name = pathname.endsWith('/') ? pathname.slice(1) + 'index.html' : pathname.slice(1);
 
-    let kept = await deps.record.page(name);
-    if (kept.expires && kept.expires <= now().getTime()) { await expire(); kept = await deps.record.page(name); }
-    const headers = (type, version) => ({ 'content-type': type, 'cache-control': 'no-cache', etag: '"' + version + '"', 'x-content-type-options': 'nosniff' });
+    const cacheKey = EDITION + name;
+    let kept = await deps.record.page(cacheKey);
+    if (kept.expires && kept.expires <= now().getTime()) { await expire(); kept = await deps.record.page(cacheKey); }
+    const headers = (type, version) => ({ 'content-type': type, 'cache-control': 'no-cache', etag: '"' + EDITION + version + '"', 'x-content-type-options': 'nosniff' });
     const send = (status, type, body) => {
-      if (status === 200 && request.headers.get('if-none-match') === '"' + kept.version + '"') return new Response(null, { status: 304, headers: headers(type, kept.version) });
+      if (status === 200 && request.headers.get('if-none-match') === headers(type, kept.version).etag) return new Response(null, { status: 304, headers: headers(type, kept.version) });
       return new Response(request.method === 'HEAD' ? null : body, { status, headers: headers(type, kept.version) });
     };
     if (kept.page) return send(200, kept.page.type, kept.page.body);
@@ -115,7 +119,7 @@ export function liveSite(deps) {
     if (!made || name === '404.html') { made = site.file('404.html'); status = 404; }
     kept = { ...kept, version: h.version };
     // A page that does not exist is not kept under its name: there is no end to such names.
-    if (status === 200) { try { await deps.record.keepPage(name, h.version, made.type, made.body); } catch { /* it is made again next time */ } }
+    if (status === 200) { try { await deps.record.keepPage(cacheKey, h.version, made.type, made.body); } catch { /* it is made again next time */ } }
     return send(status, made.type, made.body);
   }
 

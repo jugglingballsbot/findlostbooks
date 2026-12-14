@@ -60,6 +60,14 @@ export function checkSite(dir, { served = [] } = {}) {
   for (const feed of list.filter(f => f.endsWith('.json') && !f.startsWith('.'))) {
     let data;
     try { data = JSON.parse(fs.readFileSync(path.join(dir, feed), 'utf8')); } catch (e) { problems.push(feed + ': is not JSON (' + e.message + ').'); continue; }
+    if (feed === 'search.json') {
+      const seen = new Set();
+      for (const { href } of data) {
+        if (!/^\/(?!\/)/.test(href) || seen.has(href)) problems.push(feed + ': invalid or duplicate search destination ' + href);
+        else wanted.push({ from: feed, to: href });
+        seen.add(href);
+      }
+    }
     (function each(x) {
       if (Array.isArray(x)) x.forEach(each);
       else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) { if ((k === 'url' || k === 'rules' || k === 'ledger' || k === 'unverified' || k === 'leads') && typeof v === 'string' && v.startsWith(SITE)) wanted.push({ from: feed, to: v }); else each(v); }

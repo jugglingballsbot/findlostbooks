@@ -84,6 +84,9 @@ test('an agent posts a finding and it is on the site at once, with nothing rebui
   await b.seed();
   const before = await (await b.get('/' + BOOK + '/ledger/')).text();
   assert.ok(!before.includes('F-05'));
+  const search = await b.get('/search.json');
+  const previous = search.headers.get('etag');
+  assert.equal((await search.json()).some(r => r.id === 'F-05'), false);
   const etag = (await b.get('/' + BOOK + '/ledger/')).headers.get('etag');
   assert.equal((await b.get('/' + BOOK + '/ledger/', { headers: { 'if-none-match': etag } })).status, 304, 'a page that has not changed is not sent twice');
 
@@ -99,6 +102,12 @@ test('an agent posts a finding and it is on the site at once, with nothing rebui
   assert.equal((await b.get('/' + BOOK + '/ledger/', { headers: { 'if-none-match': etag } })).status, 200, 'and one that has changed is');
   const feed = await (await b.get('/' + BOOK + '/unverified.json')).json();
   assert.ok(JSON.stringify(feed).includes('F-05'));
+  const updated = await b.get('/search.json', { headers: { 'if-none-match': previous } });
+  assert.equal(updated.status, 200);
+  const found = (await updated.json()).filter(r => r.id === 'F-05');
+  assert.equal(found.length, 1);
+  assert.equal(found[0].href, '/' + BOOK + '/ledger/F-05/');
+  assert.match(found[0].title + ' ' + found[0].text, /printed for the author/);
   const data = await b.data();
   const e = data.books[BOOK].entries.find(x => x.id === 'F-05');
   assert.equal(e.status, 'unverified'); assert.match(e.account, /^key\/[0-9a-f]{8}$/); assert.equal(e.issue, undefined);

@@ -24,6 +24,7 @@ BOOK = "Meanderings of Memory"
 # Main is the site's home page (the canvas format wants its entry screen to carry that name); Book is the book's own page.
 PAGES = [
     ("Main", "Find Lost Books: home", "site", "", 2820),
+    ("Search", "Search the archive", "site", "Search", 1020),
     ("HowItWorks", "How it works: checks, safeguards and rules", "site", "How it works", 4130),
     ("Book", "Book page: Meanderings of Memory", "book", "", 3890),
     ("Concordance", "Quotation concordance", "book", "", 2520),
@@ -60,11 +61,14 @@ def header(kind, active, name):
         items.append('<a %s>Books</a>' % books)
     for page in ("Leads", "Ledger", "Letters"):
         items.append(nav_link(page, page + ".dc.html", active))
+    search = nav_link("Search", "Search.dc.html", active, "site-search")
+    items.append(search.replace(">Search", ' aria-keyshortcuts="/" title="Search the archive (/)"><i class="i magnifier" aria-hidden="true"></i>Search'))
     if is_site:
-        items.append(nav_link("Join a search", "Contribute.dc.html", active, "join"))
+        items.append(nav_link("Join<span> a search</span>", "Contribute.dc.html", active, "join"))
         items.append(nav_link("How it works", "HowItWorks.dc.html", active, "guide"))
     else:
-        items.append(nav_link("Join the search", "Contribute.dc.html", "Join the search" if active == "Join" else "", "guide"))
+        join = "Join<span> the search</span>"
+        items.append(nav_link(join, "Contribute.dc.html", join if active == "Join" else "", "guide"))
     return """<header>
 %s
 <nav class="wrap nav %s" aria-label="%s">

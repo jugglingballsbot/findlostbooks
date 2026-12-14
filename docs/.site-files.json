@@ -13,6 +13,7 @@
  "assets/img/envelope.svg",
  "assets/img/hourglass-red.svg",
  "assets/img/lark.svg",
+ "assets/img/magnifier.svg",
  "assets/img/manicule-red.svg",
  "assets/img/manicule.svg",
  "assets/img/medallion.svg",
@@ -29,6 +30,9 @@
  "assets/lib/text.js",
  "assets/pages/join.js",
  "assets/pages/leads.js",
+ "assets/search-match.js",
+ "assets/search-shortcut.js",
+ "assets/search.js",
  "by/github/AntonioMarsella/index.html",
  "how-it-works/index.html",
  "index.html",
@@ -237,6 +241,8 @@
  "meanderings-of-memory/stationers/copies.csv",
  "meanderings-of-memory/stationers/readings.csv",
  "meanderings-of-memory/unverified.json",
+ "search.json",
+ "search/index.html",
  "skill.md",
  "state.json"
 ]

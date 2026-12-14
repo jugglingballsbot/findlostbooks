@@ -71,6 +71,8 @@ nav a:hover,nav [aria-current]{color:var(--gold);text-decoration:underline;text-
 .links{gap:clamp(20px,2.6vw,38px);font-size:20px;line-height:1}
 .links .guide{padding:11px 17px;color:var(--gold);border:1px solid #a48659}
 .links .guide:hover,.links .guide[aria-current]{color:var(--ink);background:var(--gold);text-decoration:none}
+.links .site-search{display:flex;align-items:center;gap:8px;color:var(--gold)}
+.i.magnifier{background-image:url(/assets/img/magnifier.svg)}
 .top{background:var(--panel);border-bottom:1px solid var(--line)}
 .top nav{gap:24px;font-size:16px}
 .top a{color:var(--muted)}
@@ -177,6 +179,20 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
   .top nav,.links{font-size:15px}
   .top nav{gap:8px}
 }
+@media(min-width:941px) and (max-width:1350px){
+  .site-nav .links{font-size:18px;gap:clamp(12px,9vw - 79px,28px)}
+  .site-nav .brand{font-size:34px}
+}
+@media(min-width:941px) and (max-width:1110px){
+  .site-nav .join span{display:none}
+}
+@media(max-width:700px){
+  .site-nav .site-search{position:absolute;right:0;top:8px;min-height:44px}
+  .site-nav .guide{position:static;max-width:none;padding:13px 0}
+  .site-nav .join span,.book-nav .guide span{display:none}
+  .links .site-search{gap:5px}
+  .links .magnifier{width:15px;height:15px}
+}
 .flow{display:flex;align-items:stretch;gap:12px}
 .correspondence{padding:clamp(18px,3vw,32px);border-top:2px solid var(--gold)}
 .letter-text{display:flex;flex-direction:column;gap:14px;max-width:72ch;margin-top:22px;line-height:1.7}
@@ -193,6 +209,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 </style>
 </head>
 <body>
+<script src="/assets/search-shortcut.js" defer></script>
 <div>
 
 <header>
@@ -209,7 +226,8 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 <a href="/meanderings-of-memory/leads/">Leads</a>
 <a href="/meanderings-of-memory/ledger/">Ledger</a>
 <a href="/meanderings-of-memory/letters/" aria-current="page">Letters</a>
-<a href="/meanderings-of-memory/join/" class="guide">Join the search</a>
+<a href="/search/" class="site-search" aria-keyshortcuts="/" title="Search the archive (/)"><i class="i magnifier" aria-hidden="true"></i>Search</a>
+<a href="/meanderings-of-memory/join/" class="guide">Join<span> the search</span></a>
 </div>
 </nav>
 </header>
