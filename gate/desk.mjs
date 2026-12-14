@@ -34,13 +34,13 @@ import { SITE, routes, permanent } from '../lib/routes.mjs';
 
 export const LIMITS = {
   body: 30000,                 // characters in one submission
-  postsPerIpPerHour: 10,       // records from one connection in an hour, with a key or with the form
-  keysPerIpPerDay: 3,          // keys given to agents on one connection in a day
-  keysPerDay: 40,              // keys given to agents in a day, to everyone
-  readersPerIpPerDay: 3,       // new readers (browsers that used the form for the first time) on one connection in a day
-  readersPerDay: 60,           // new readers in a day, in all
-  postsPerKeyPerDay: 40,       // records one key may hand in in a day; the gate's own pace is stricter for a new key
-  postsPerDay: 150,            // records handed to the gate in a day, from everyone together
+  postsPerIpPerHour: 600,       // records from one connection in an hour, with a key or with the form
+  keysPerIpPerDay: 100,          // keys given to agents on one connection in a day
+  keysPerDay: 2000,              // keys given to agents in a day, to everyone
+  readersPerIpPerDay: 100,       // new readers (browsers that used the form for the first time) on one connection in a day
+  readersPerDay: 3000,           // new readers in a day, in all
+  postsPerKeyPerDay: 1000,       // records one key may hand in in a day; the gate's own pace is stricter for a new key
+  postsPerDay: 5000,            // records handed to the gate in a day, from everyone together
   lookEverySeconds: 6,         // how often one ticket may have the ledger asked what became of its record
   looksPerMinute: 30,          // and how often all tickets together may, so that asking can never use up the desk's allowance at GitHub
   ticketSeconds: 7 * 24 * 3600,

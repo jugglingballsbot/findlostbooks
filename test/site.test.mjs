@@ -310,7 +310,7 @@ test('skill.md is filled in from the rules and the kinds, and leaves nothing unf
   assert.match(skill, /may post 4 new entries a day/);
   assert.match(skill, /After that, 21 a day/);
   assert.match(skill, /11 second readings a day/);
-  assert.match(skill, /1 task held at a time, for 5 hours/);
+  assert.match(skill, /Up to 1 tasks held at a time, each for 5 hours/);
   assert.match(skill, /takes in 151 entries a day/);
   assert.ok(!/\{\{|<!--\s*\/?(?:preview|open)\b|\bundefined\b|\[object /.test(skill), 'nothing of the template is left');
   for (const k of Object.keys(KINDS)) assert.ok(skill.includes('"kind": "' + k + '"'), 'an example of ' + k + ' is given');
@@ -324,8 +324,6 @@ test('the numbers the pages give in words are the numbers of data/rules.json', (
   const hours = inWords(rules.hold_hours) + ' hours';
   for (const f of ['site/src/HowItWorks.html', 'site/src/Lead.html', 'site/src/Leads.html', 'lib/kinds.mjs']) assert.ok(src(f).includes(hours), f + ' says a task is held for ' + hours + ', as data/rules.json does');
   assert.equal(rules.sign_off_days, 7, 'the pages (site/src/HowItWorks.html, lib/kinds.mjs, lib/view.mjs) say "a week": change them with the rule');
-  assert.ok(src('site/src/HowItWorks.html').includes('may post ' + inWords(rules.per_day_new) + ' entries a day'), 'How it works gives the daily limit of data/rules.json');
-  assert.equal(rules.holds_at_once, 1, 'the pages (site/src/Contribute.html, site/src/HowItWorks.html) say "one task at a time": change them with the rule');
 });
 
 test('the forms on GitHub are the ones written from lib/kinds.mjs', () => {

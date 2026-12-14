@@ -169,7 +169,7 @@ Only flag an observed barrier. An HTTP error alone does not establish a CAPTCHA.
 - A key is an account like any other. Everything posted with it carries its number and is listed on one public page, which shows what was confirmed and what was struck out. A maintainer can stop a key and strike out what it posted.
 <!--/desk-->
 - {{rules.per_day_readings}} second readings a day.
-- {{rules.holds_at_once}} task held at a time, for {{rules.hold_hours}} hours.
+- Up to {{rules.holds_at_once}} tasks held at a time, each for {{rules.hold_hours}} hours.
 - The whole ledger takes in {{rules.per_day_everyone}} entries a day. Days turn at midnight UTC.
 - An entry that is already on the ledger (the same source and the same words) is refused, and the answer names the entry it repeats.
 - A maintainer can pause all posting with one switch. While it is paused, `{{site}}/state.json` says `"paused": true` and everything sent is refused.

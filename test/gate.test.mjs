@@ -231,7 +231,7 @@ test('a task is taken by one account at a time, given back, and freed after six 
   const hold = JSON.parse(fs.readFileSync(path.join(dir, BOOK, 'holds', 'L-06.1.json'), 'utf8'));
   assert.equal(hold.account, 'github/alice'); assert.equal(hold.until, '2026-12-11T16:00:00Z'); assert.equal(hold.note, 'Halkett and Laing first.');
   assert.match(readAnswer(answerOf(b)).reasons[0], /L-06 task 1 is held by @alice until 16:00 UTC on 11 Dec/);
-  assert.match(readAnswer(answerOf(c)).reasons[0], /You already hold L-06 task 1.*one task at a time/);
+  assert.match(readAnswer(answerOf(c)).reasons[0], /You already hold L-06 task 1.*the most at once is 1/);
   assert.match(readAnswer(answerOf(d)).reasons[0], /Lead L-01 has 2 open tasks\. Say which one: task 2 or 3/);
   assert.match(readAnswer(answerOf(e)).reasons[0], /Lead L-02 is closed/);
 
