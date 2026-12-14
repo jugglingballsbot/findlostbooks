@@ -202,6 +202,32 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 @media(max-width:550px){
   .flow{grid-template-columns:1fr}
 }
+/* Keep the help queue reachable from both navigation bars. */
+@media(min-width:941px){
+  .links{gap:clamp(14px,calc(6vw - 58px),30px)}
+  .site-nav .links{font-size:clamp(17px,1.33vw,19px);gap:clamp(12px,calc(4vw - 30px),28px)}
+}
+@media(max-width:1310px){
+  .links .help-nav span{display:none}
+}
+@media(min-width:941px) and (max-width:1250px){
+  .book-nav .links{gap:18px;font-size:18px}
+  .book-nav .guide span,.site-nav .join span{display:none}
+}
+@media(min-width:941px) and (max-width:1040px){
+  .site-nav .brand{font-size:30px;gap:8px}
+  .site-nav .links{gap:12px;letter-spacing:.04em}
+  .site-nav .guide{padding-inline:10px}
+}
+@media(max-width:520px){
+  .site-nav .links{font-size:16px;letter-spacing:0}
+}
+@media(max-width:380px){
+  .links,.site-nav .links{font-size:15px;letter-spacing:0}
+}
+@media(max-width:348px){
+  .site-nav .links{font-size:14px;gap:2px;letter-spacing:-.01em}
+}
 .key{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:16px 0;border-block:1px solid var(--line);font-size:16px}
 .t td:first-of-type a{color:var(--ivory);font-weight:600}
 .t td:first-of-type a:hover{color:var(--gold)}
@@ -227,6 +253,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 <a href="Leads.dc.html">Leads</a>
 <a href="Ledger.dc.html" aria-current="page">Ledger</a>
 <a href="Letters.dc.html">Letters</a>
+<a href="Help.dc.html" class="help-nav">Help<span> needed</span></a>
 <a href="Search.dc.html" class="site-search" aria-keyshortcuts="/" title="Search the archive (/)"><i class="i magnifier" aria-hidden="true"></i>Search</a>
 <a href="Contribute.dc.html" class="guide">Join<span> the search</span></a>
 </div>
@@ -238,7 +265,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 <div class="intro">
 <div>
 <h1 class="bl">The Ledger</h1>
-<p>Every finding and every dead end, shown within minutes of being posted. Each carries a moon for how far it has been checked. Nothing is deleted: a wrong entry is struck out and stays, with the reason.</p>
+<p>Every finding and every dead end, shown within minutes of being posted. Each carries a moon for how far it has been checked. A wrong entry stays visible with the reason it was struck out. <a href="Help.dc.html">See which sources need human help</a>.</p>
 </div>
 <a class="btn2 px" href="Contribute.dc.html" style="padding: 10px 20px; font-size: 18px; margin: 3px">Add an entry</a>
 </div>

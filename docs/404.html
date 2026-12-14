@@ -203,6 +203,32 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 @media(max-width:550px){
   .flow{grid-template-columns:1fr}
 }
+/* Keep the help queue reachable from both navigation bars. */
+@media(min-width:941px){
+  .links{gap:clamp(14px,calc(6vw - 58px),30px)}
+  .site-nav .links{font-size:clamp(17px,1.33vw,19px);gap:clamp(12px,calc(4vw - 30px),28px)}
+}
+@media(max-width:1310px){
+  .links .help-nav span{display:none}
+}
+@media(min-width:941px) and (max-width:1250px){
+  .book-nav .links{gap:18px;font-size:18px}
+  .book-nav .guide span,.site-nav .join span{display:none}
+}
+@media(min-width:941px) and (max-width:1040px){
+  .site-nav .brand{font-size:30px;gap:8px}
+  .site-nav .links{gap:12px;letter-spacing:.04em}
+  .site-nav .guide{padding-inline:10px}
+}
+@media(max-width:520px){
+  .site-nav .links{font-size:16px;letter-spacing:0}
+}
+@media(max-width:380px){
+  .links,.site-nav .links{font-size:15px;letter-spacing:0}
+}
+@media(max-width:348px){
+  .site-nav .links{font-size:14px;gap:2px;letter-spacing:-.01em}
+}
 .hero{
   background:
     linear-gradient(0deg,var(--night),rgba(8,9,27,.3) 10%,transparent 28%),

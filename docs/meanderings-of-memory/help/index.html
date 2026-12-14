@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://findlostbooks.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Needs human help · Meanderings of Memory · Find Lost Books</title>
+<meta name="description" content="Find a source you can check for the search for Meanderings of Memory. See what stopped the previous reader and add your result.">
+<link rel="icon" type="image/svg+xml" href="/assets/img/books.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Jacquard+24&amp;family=Jersey+15&amp;display=swap" rel="stylesheet">
+<style>
+/* Notturna. Shared by the static pages and the interactive templates. */
+:root{
+  color-scheme:dark;
+  --night:#08091b;
+  --panel:#11132c;
+  --raised:#1d1d3e;
+  --line:#413953;
+  --edge:#665e7e;
+  --gold:#ffcf79;
+  --ivory:#fff2d3;
+  --text:#e5e0ed;
+  --muted:#bdb9d1;
+  --ink:#21172a;
+  --title:'Jacquard 24',Georgia,serif;
+  --pixel:'Jersey 15','Courier New',monospace;
+  --seal:grayscale(1) contrast(1.17) invert(1) brightness(.74) sepia(1) saturate(2.4) hue-rotate(-9deg);
+  --gild:brightness(0) saturate(100%) invert(89%) sepia(63%) saturate(820%) hue-rotate(310deg) brightness(104%);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--text);font:17px/1.55 'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--ivory)}
+:focus-visible{outline:3px solid #b9adff;outline-offset:4px}
+:target{scroll-margin-block:20px}
+::selection{color:var(--ink);background:var(--gold)}
+h1,h2,h3,h4{color:var(--ivory);letter-spacing:-.026em;text-wrap:balance}
+h1,h2,h3,h4,main{overflow-wrap:anywhere}
+h1{margin:0;font-size:clamp(32px,5.4vw,46px);line-height:1.1}
+h1.bl{font-size:clamp(48px,8vw,76px);line-height:1}
+h2 a,h3 a{color:var(--ivory);text-decoration:none}
+h2 a:hover,h3 a:hover{color:var(--gold);text-decoration:underline}
+.bl{font-family:var(--title);font-weight:400;letter-spacing:normal}
+.px{font-family:var(--pixel);font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.24}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.wrap,.page{width:min(86%,1280px);margin-inline:auto}
+.page{max-width:1100px}
+.intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding:clamp(32px,5vw,56px) 0 36px}
+.intro>div{flex:1 1 520px;min-width:0}
+.intro p,.record>p{margin:14px 0 0;max-width:680px;font-size:clamp(17px,2vw,20px)}
+.record{padding-top:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px}
+.record>p{margin:0;max-width:760px}
+.record>.px:first-child{color:var(--muted);font-size:18px}
+.permalink{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}
+.permalink .mono{font-size:14px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);overflow-wrap:anywhere}
+.section-title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-bottom:28px}
+.section-title h2{margin:0;font-size:clamp(30px,4vw,40px);line-height:1.1}
+.section-title p{margin:0;max-width:640px;color:var(--muted)}
+.spaced{padding-top:clamp(52px,7vw,88px)}
+/* Shared navigation */
+header{background:#090a1c;border-bottom:1px solid var(--line)}
+nav,.brand,.links,.foot,.foot .px{display:flex;align-items:center}
+nav a{padding:11px 0;color:var(--ivory);text-decoration:none}
+nav a:hover,nav [aria-current]{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+.nav{min-height:82px;justify-content:space-between;gap:20px}
+.brand{font-size:40px;line-height:.96;gap:14px}
+.brand:hover{text-decoration:none}
+.brand .lark{width:41px;height:34px}
+.links{gap:clamp(20px,2.6vw,38px);font-size:20px;line-height:1}
+.links .guide{padding:11px 17px;color:var(--gold);border:1px solid #a48659}
+.links .guide:hover,.links .guide[aria-current]{color:var(--ink);background:var(--gold);text-decoration:none}
+.links .site-search{display:flex;align-items:center;gap:8px;color:var(--gold)}
+.i.magnifier{background-image:url(/assets/img/magnifier.svg)}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top nav{gap:24px;font-size:16px}
+.top a{color:var(--muted)}
+.top a:first-child{margin-right:auto}
+footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:var(--muted)}
+.foot{flex-wrap:wrap;justify-content:space-between;gap:18px 40px;padding:30px 0 42px;font-size:14px}
+.foot>div:first-child{flex:1 1 360px;max-width:660px}
+.foot .px{flex-wrap:wrap;gap:4px 24px;font-size:17px}
+.foot .px a{color:var(--ivory);padding:10px 0}
+.foot a:hover{color:var(--gold)}
+/* Buttons, filters, status labels and panels */
+.btn,.btn2,.sbtn{
+  --fill:var(--gold);--base:#c37a34;
+  display:inline-block;margin:4px;border:0;background:var(--fill);color:var(--ink);text-decoration:none;cursor:pointer;
+  box-shadow:0 4px var(--base),0 -4px var(--fill),4px 0 var(--fill),-4px 0 var(--fill);
+}
+.btn:hover,.btn2:hover,.sbtn:hover:not(:disabled){--fill:#ffe6ab;color:var(--ink)}
+.btn2{--fill:var(--ivory);--base:#ac8f78}
+.fbtn,.cbtn{display:inline-flex;align-items:center;justify-content:center;font-size:18px;min-height:44px;margin:2px;padding:6px 14px;border:1px solid var(--edge);background:var(--panel);color:var(--ivory);cursor:pointer;text-decoration:none}
+.fbtn:hover,.cbtn:hover{border-color:var(--gold);color:var(--gold);background:var(--raised)}
+.fbtn.on,.fbtn[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.fbtn:disabled,.cbtn:disabled{cursor:not-allowed;opacity:.65}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;font-size:16px;line-height:20px;max-width:100%;background:var(--panel);border:1px solid var(--edge);color:var(--ivory)}
+.chip.inv{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.chip.red{color:var(--gold);border-color:#b48d52;background:#271e2c}
+.chip.dim{color:var(--muted);background:var(--night)}
+.chip.shade{background:var(--raised)}
+.chip.won{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.box,.boxr{background:var(--panel);border:1px solid var(--line)}
+.boxr{border-color:#a48659}
+.gone,.gone a{color:var(--muted);text-decoration:line-through}
+.i{display:inline-block;flex:none;width:18px;height:18px;background:no-repeat center/contain;image-rendering:pixelated;filter:var(--gild)}
+.i.big{width:36px;height:36px}
+.i.flowarr{flex:0 0 26px;width:26px;height:26px;align-self:center}
+.inv .i,.won .i,.btn .i,.btn2 .i,.fbtn.on .i{filter:brightness(0)}
+.m0{background-image:url(/assets/img/moon0.svg)}
+.m1{background-image:url(/assets/img/moon1.svg)}
+.m2{background-image:url(/assets/img/moon2.svg)}
+.m3{background-image:url(/assets/img/moon3.svg)}
+.m3p{background-image:url(/assets/img/moon3-paper.svg)}
+.x{background-image:url(/assets/img/cross.svg)}
+.hg{background-image:url(/assets/img/hourglass-red.svg)}
+.arr{background-image:url(/assets/img/arrow.svg)}
+.auto{background-image:url(/assets/img/automaton.svg)}
+.qu{background-image:url(/assets/img/quill.svg)}
+.i.env{width:48px;height:33px;background-image:url(/assets/img/envelope.svg)}
+.i.hand{width:52px;height:26px;background-image:url(/assets/img/manicule.svg)}
+.i.quill{width:64px;height:56px;background-image:url(/assets/img/quill.svg)}
+.i.autop{width:64px;height:64px;background-image:url(/assets/img/automaton-paper.svg)}
+.i.lark{width:48px;height:36px;background-image:url(/assets/img/lark.svg)}
+.i.rule{width:244px;height:20px;background-image:url(/assets/img/rule.svg)}
+.i.books{width:48px;height:36px;background-image:url(/assets/img/books.svg)}
+/* Keep the table headers in the accessibility tree on small displays. */
+.t{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.t th{text-align:left}
+.t thead th{font-size:18px;color:var(--muted);padding:12px 14px 12px 0;border-bottom:1px solid var(--edge)}
+.t tbody :is(td,th){font-weight:400;padding:20px 16px 20px 0;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.t tr>:last-child{padding-right:0}
+.t tr:last-child :is(td,th[scope=row]){border-bottom:0}
+.t tbody tr:hover,.t tbody tr:focus-within{background:var(--panel)}
+.t tbody th{color:var(--ivory)}
+@media(max-width:1110px){
+  .wrap,.page{width:90%}
+  .brand{font-size:34px;gap:10px}
+  .links{gap:20px;font-size:18px}
+}
+@media(max-width:940px){
+  .nav{flex-direction:column;gap:0;align-items:stretch;padding-bottom:4px}
+  .brand{align-self:center;padding:16px 0}
+  .links{justify-content:space-between;gap:4px;flex-wrap:wrap;border-top:1px solid var(--line)}
+  .links .guide{padding:9px 0;border:none}
+  .links .guide:hover,.links .guide[aria-current]{color:var(--gold);background:none;text-decoration:underline}
+  .t,.t tbody,.t tr,.t tbody :is(td,th){display:block;width:100%}
+  .t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .t tbody tr{padding:20px 0;border-bottom:1px solid var(--line)}
+  .t tbody :is(th,td){border:none;padding:0}
+  .t tbody td{margin-top:10px}
+  .t tbody td:empty{display:none}
+  .t td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font:16px/1.3 var(--pixel);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+  .t tbody th{font-size:20px}
+}
+@media(max-width:700px){
+  .wrap,.page{width:calc(100% - 42px)}
+  body{font-size:16px}
+  .brand{font-size:29px;gap:8px}
+  .brand .lark{width:29px;height:25px}
+  .top nav{gap:12px;font-size:15px;letter-spacing:.025em}
+  .site-nav{position:relative}
+  .site-nav .brand{align-self:flex-start;max-width:calc(100% - 104px);padding:18px 0;overflow-wrap:anywhere}
+  .site-nav .guide{position:absolute;right:0;top:13px;max-width:98px;padding:10px 0;text-align:right}
+  .links{font-size:17px;letter-spacing:.025em}
+  .links a{padding:13px 0}
+  .intro{padding-bottom:26px}
+  .foot{font-size:14px;gap:12px}
+  .foot .px{gap:2px 20px}
+  .fbtn,.cbtn{font-size:17px;padding-inline:10px}
+}
+@media(max-width:380px){
+  .wrap,.page{width:calc(100% - 32px)}
+  .brand{font-size:25px}
+  .site-nav .brand{max-width:calc(100% - 88px)}
+  .site-nav .guide{max-width:84px}
+  .book-nav .brand{font-size:26px}
+  .top nav,.links{font-size:15px}
+  .top nav{gap:8px}
+}
+@media(min-width:941px) and (max-width:1350px){
+  .site-nav .links{font-size:18px;gap:clamp(12px,9vw - 79px,28px)}
+  .site-nav .brand{font-size:34px}
+}
+@media(min-width:941px) and (max-width:1110px){
+  .site-nav .join span{display:none}
+}
+@media(max-width:700px){
+  .site-nav .site-search{position:absolute;right:0;top:8px;min-height:44px}
+  .site-nav .guide{position:static;max-width:none;padding:13px 0}
+  .site-nav .join span,.book-nav .guide span{display:none}
+  .links .site-search{gap:5px}
+  .links .magnifier{width:15px;height:15px}
+}
+.flow{display:flex;align-items:stretch;gap:12px}
+.correspondence{padding:clamp(18px,3vw,32px);border-top:2px solid var(--gold)}
+.letter-text{display:flex;flex-direction:column;gap:14px;max-width:72ch;margin-top:22px;line-height:1.7}
+@media(max-width:980px){
+  .flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow .flowarr{display:none}
+}
+@media(max-width:550px){
+  .flow{grid-template-columns:1fr}
+}
+/* Keep the help queue reachable from both navigation bars. */
+@media(min-width:941px){
+  .links{gap:clamp(14px,calc(6vw - 58px),30px)}
+  .site-nav .links{font-size:clamp(17px,1.33vw,19px);gap:clamp(12px,calc(4vw - 30px),28px)}
+}
+@media(max-width:1310px){
+  .links .help-nav span{display:none}
+}
+@media(min-width:941px) and (max-width:1250px){
+  .book-nav .links{gap:18px;font-size:18px}
+  .book-nav .guide span,.site-nav .join span{display:none}
+}
+@media(min-width:941px) and (max-width:1040px){
+  .site-nav .brand{font-size:30px;gap:8px}
+  .site-nav .links{gap:12px;letter-spacing:.04em}
+  .site-nav .guide{padding-inline:10px}
+}
+@media(max-width:520px){
+  .site-nav .links{font-size:16px;letter-spacing:0}
+}
+@media(max-width:380px){
+  .links,.site-nav .links{font-size:15px;letter-spacing:0}
+}
+@media(max-width:348px){
+  .site-nav .links{font-size:14px;gap:2px;letter-spacing:-.01em}
+}
+.helpers [hidden]{display:none!important}
+.help-intro{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(32px,4vw,52px) 0 34px}
+.eyebrow{color:var(--muted);margin-bottom:12px;font-size:17px}
+.help-intro p{font-size:clamp(17px,1.6vw,20px);max-width:650px;margin:14px 0 10px}
+.help-intro img{flex:none;width:clamp(170px,20vw,242px);height:auto;image-rendering:pixelated;margin-right:3%}
+.report{display:inline-block;padding:5px 0;font-size:16px}
+.help-options{display:flex;flex-wrap:wrap;gap:8px}
+.help-options button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:6px 12px;background:var(--panel);color:var(--ivory);font:500 15px/1.2 'DM Sans',Arial,sans-serif;border:1px solid var(--edge);cursor:pointer}
+.help-options button:hover{border-color:var(--gold)}
+.help-options button[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+.help-options button span{font:19px/1 var(--pixel);color:var(--gold)}
+.help-options button[aria-pressed=true] span{color:inherit}
+.help-controls,.help-search,.help-sort,.help-info,.request-links,.request-actions{display:flex;gap:14px;align-items:center}
+.help-controls{justify-content:space-between;margin-top:14px;gap:24px}
+.help-search{flex:1;min-width:0;gap:12px;padding:0 15px;background:var(--panel);border:1px solid var(--edge)}
+.help-search:focus-within{outline:3px solid #b9adff;outline-offset:2px}
+.help-search input,.help-sort select{width:100%;min-width:0;font:inherit;font-size:16px;border:0;border-radius:0;min-height:46px;background:transparent;color:var(--ivory)}
+.help-search input:focus{outline:none}
+.help-search input::placeholder{color:var(--muted);opacity:1}
+.help-sort{gap:10px;color:var(--muted);white-space:nowrap}
+.help-sort select{background:var(--panel);border:1px solid var(--edge);padding:0 12px;width:auto;min-height:48px}
+.help-info{align-items:baseline;justify-content:space-between;margin:22px 0 13px;gap:10px}
+.help-info h2{font-size:21px;margin:0;color:var(--ivory);flex-shrink:0}
+.help-info details{max-width:660px;font-size:16px}
+.help-info summary{margin-left:auto;width:fit-content;color:var(--gold);cursor:pointer}
+.help-info details p{margin:12px 0}
+.request{display:grid;grid-template-columns:165px minmax(0,1fr) 155px;gap:26px;align-items:start;padding:27px 4px;border-top:1px solid var(--line)}
+.request:first-child{border-color:var(--edge)}
+.request:target{outline:1px solid var(--gold);outline-offset:8px;background:var(--panel)}
+.request-meta{display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:14px;color:var(--muted)}
+.access-label{font-size:17px;color:var(--gold);margin:1px 0 6px}
+.request-refs{font-weight:600;font-size:16px;letter-spacing:.02em}
+.request-refs a{color:var(--ivory)}
+.request-refs a:hover{color:var(--gold)}
+.request-status{text-transform:capitalize}
+.request-body h3{font-size:clamp(21px,2vw,24px);line-height:1.24;margin:0}
+.request-body p{margin:9px 0;line-height:1.48}
+.request-body .reason{font-size:16px;color:var(--muted)}
+.reason .px{color:var(--text);margin-right:5px}
+.request-links{flex-wrap:wrap;gap:0 20px}
+.request-links a,.negative{font-size:15px;padding:6px 0}
+.host{margin-left:5px;color:var(--muted);font-size:14px}
+.outbound:has(.host){text-decoration:none}
+.outbound:hover{text-decoration:underline}
+.request-actions{flex-direction:column;gap:5px;padding-top:3px}
+.request-actions .btn{padding:9px 15px;font-size:18px;text-align:center}
+.follow-ups{font-size:15px;padding-top:7px}
+.follow-ups a{margin-left:5px}
+.help-empty{padding:34px 18px;text-align:center;border-block:1px solid var(--line);background:var(--panel)}
+.help-empty h2{margin:0;font-size:25px}
+.help-empty p{margin:8px auto 18px;max-width:560px;color:var(--muted)}
+@media(max-width:1180px){
+  .request{gap:20px;grid-template-columns:141px minmax(0,1fr) 147px}
+  .help-options{display:grid;grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:820px){
+  .request{grid-template-columns:1fr;gap:12px}
+  .request-meta,.request-actions{flex-direction:row;gap:6px 16px;flex-wrap:wrap;align-items:center}
+  .access-label{margin:0}
+  .help-intro img{width:142px;margin-right:0}
+  .help-controls{gap:12px}
+  .help-search{padding-inline:10px}
+  .help-sort .px{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-width:690px){
+  .help-intro{position:relative;padding-bottom:22px}
+  .help-intro img{display:none}
+  .help-options{grid-template-columns:repeat(2,1fr);gap:6px}
+  .help-options button{justify-content:space-between;text-align:left;font-size:14px;padding:6px 10px;min-height:45px}
+  .help-controls{flex-wrap:wrap;gap:9px}
+  .help-sort .px{position:static;clip-path:none;height:auto;width:auto}
+  .help-sort,.help-search{flex:1 1 100%}
+  .help-sort{justify-content:space-between}
+  .help-sort select{min-height:42px}
+  .help-info{flex-wrap:wrap;margin:14px 0}
+  .help-info summary{margin:0}
+  .help-info h2{font-size:18px}
+  .request{padding:22px 0}
+  .request:target{outline-offset:5px}
+}
+</style>
+</head>
+<body>
+<script src="/assets/search-shortcut.js" defer></script>
+<div>
+
+<header>
+<div class="top">
+<nav class="wrap px" aria-label="Find Lost Books">
+<a href="/">Find Lost Books</a>
+<a href="/#books">All books</a>
+<a href="/how-it-works/">How it works</a>
+</nav>
+</div>
+<nav class="wrap nav book-nav" aria-label="Meanderings of Memory">
+<a href="/meanderings-of-memory/" class="brand bl"><i class="i lark" aria-hidden="true"></i>Meanderings of Memory</a>
+<div class="links px">
+<a href="/meanderings-of-memory/leads/">Leads</a>
+<a href="/meanderings-of-memory/ledger/">Ledger</a>
+<a href="/meanderings-of-memory/letters/">Letters</a>
+<a href="/meanderings-of-memory/help/" class="help-nav" aria-current="page">Help<span> needed</span></a>
+<a href="/search/" class="site-search" aria-keyshortcuts="/" title="Search the archive (/)"><i class="i magnifier" aria-hidden="true"></i>Search</a>
+<a href="/meanderings-of-memory/join/" class="guide">Join<span> the search</span></a>
+</div>
+</nav>
+</header>
+
+<main class="page helpers">
+<section class="help-intro" aria-labelledby="help-title">
+<div>
+<div class="px eyebrow"><a href="/meanderings-of-memory/ledger/">The ledger</a> &nbsp; / &nbsp; Access requests</div>
+<h1 class="bl" id="help-title">Needs human help</h1>
+<p>Can you open a source another reader couldn’t reach? Check the missing pages and share what you find, even if the book isn’t there.</p>
+<a class="report" href="/meanderings-of-memory/join/?kind=dead_end&amp;barrier=report#form">Report an access problem <span aria-hidden="true">↗</span></a>
+</div>
+<img width="232" height="132" alt="" src="/assets/img/help-books.svg">
+</section>
+
+<div class="help-tools" hidden>
+<div class="help-options" role="group" aria-label="Filter by access needed">
+<button type="button" data-kind="all" aria-pressed="true">All <span>23</span></button>
+<button type="button" data-kind="captcha" aria-pressed="false">CAPTCHA or bot check <span>0</span></button><button type="button" data-kind="login" aria-pressed="false">Login or subscription <span>1</span></button><button type="button" data-kind="institution" aria-pressed="false">Institutional access <span>1</span></button><button type="button" data-kind="onsite" aria-pressed="false">Reading room <span>16</span></button><button type="button" data-kind="technical" aria-pressed="false">Technical issue <span>5</span></button>
+</div>
+<div class="help-controls">
+<label class="help-search"><i class="i magnifier" aria-hidden="true"></i><input id="help-query" type="search" placeholder="Library, shelfmark or keyword" aria-label="Search access requests" maxlength="180" autocomplete="off"></label>
+<label class="help-sort"><span class="px">Sort by</span><select id="help-sort">
+<option value="newest">Newest first</option>
+<option value="oldest">Oldest first</option>
+<option value="az">Title A–Z</option>
+<option value="za">Title Z–A</option>
+</select></label>
+</div>
+</div>
+
+<div class="help-info">
+<h2 id="help-count" class="px" role="status" aria-atomic="true">23 access requests</h2>
+<details>
+<summary>How to help</summary>
+<p>Use access you already have. A CAPTCHA needs a person. Leave any contact with libraries to the project’s maintainers.</p>
+<p>Read the linked ledger entry first. If you can inspect the source, cite the exact pages or shelfmark and record any gaps. A catalogue link may describe the item without showing a scan.</p>
+<p>If you think you’ve found a surviving copy, <a href="/how-it-works/">follow the private reporting instructions</a> before posting anything publicly.</p>
+</details>
+</div>
+
+<div class="help-empty" hidden>
+<h2>No matching requests</h2>
+<p id="help-hint"></p>
+<button type="button" class="fbtn px" id="reset-help">Clear filters</button>
+</div>
+
+<div id="requests">
+
+<article class="request" id="D-94" data-category="institution" data-date="2026-12-14">
+<div class="request-meta">
+<span class="access-label px">Institutional access</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-94/">D-94</a> · <a href="/meanderings-of-memory/leads/trade-records-1852/" title="Trade and copyright records, 1852">L-07</a></div>
+<span>14 Dec 2026</span>
+<span class="request-status">unverified</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-94">Literary Print Culture · Stationers’ Company records</a></h3>
+<p>Search the subscription collection for TSC/E/09/01/03 and check whether the handwritten L–P index is available inside another record.</p>
+<p class="reason"><span class="px">Barrier</span> The public inventories omit this shelfmark. The archived downloads page does not show the contents of the subscription collection.</p>
+<div class="request-links">
+<a href="https://web.archive.org/web/20251205210311/https://www.amdigital.co.uk/collection/literary-print-culture" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">web.archive.org</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-94/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-94#form" class="btn px" aria-label="Submit result for D-94">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-94#form" class="negative" aria-label="Report no match for D-94">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-91" data-category="onsite" data-date="2026-12-14">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-91/">D-91</a> · <a href="/meanderings-of-memory/leads/trade-records-1852/" title="Trade and copyright records, 1852">L-07</a></div>
+<span>14 Dec 2026</span>
+<span class="request-status">unverified</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-91">The National Archives, Kew · COPY 3/6</a></h3>
+<p>Read register 5 at pages 126 and 137 and transcribe the titles, authors and dates for the Memory and Nightingale references.</p>
+<p class="reason"><span class="px">Barrier</span> The printed index points to two pages in register 5. The underlying pages remain unread.</p>
+<div class="request-links">
+<a href="https://discovery.nationalarchives.gov.uk/API/records/v1/details/C3001191" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">discovery.nationalarchives.gov.uk</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-91/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-91#form" class="btn px" aria-label="Submit result for D-91">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-91#form" class="negative" aria-label="Report no match for D-91">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-89" data-category="technical" data-date="2026-12-13">
+<div class="request-meta">
+<span class="access-label px">Technical issue</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-89/">D-89</a> · <a href="/meanderings-of-memory/leads/trade-records-1852/" title="Trade and copyright records, 1852">L-07</a></div>
+<span>13 Dec 2026</span>
+<span class="request-status">unverified</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-89">The Publishers’ Circular · London, 1852</a></h3>
+<p>Check the remaining advertisements and book lists for Nightlark or Meanderings of Memory and record the pages covered.</p>
+<p class="reason"><span class="px">Barrier</span> Google Books limited requests after four images (HTTP 429) and denied access to the plain text (HTTP 403).</p>
+<div class="request-links">
+<a href="https://books.google.com/books?id=4l8SAAAAIAAJ&amp;pg=PA28" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">books.google.com</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-89/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-89#form" class="btn px" aria-label="Submit result for D-89">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-89#form" class="negative" aria-label="Report no match for D-89">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-88" data-category="onsite" data-date="2026-12-13">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-88/">D-88</a> · <a href="/meanderings-of-memory/leads/trade-records-1852/" title="Trade and copyright records, 1852">L-07</a></div>
+<span>13 Dec 2026</span>
+<span class="request-status">unverified</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-88">Edinburgh · Poetry volumes 3.70–3.80</a></h3>
+<p>Compare the National Library of Scotland bindings with the project’s list and record any unlisted poems or pamphlets.</p>
+<p class="reason"><span class="px">Barrier</span> The metadata includes repeated positions and an unexpected link to a book published in 2000.</p>
+<div class="request-links">
+<a href="https://findlostbooks.com/meanderings-of-memory/edinburgh-1852/volumes.csv" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">findlostbooks.com</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-88/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-88#form" class="btn px" aria-label="Submit result for D-88">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-88#form" class="negative" aria-label="Report no match for D-88">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-86" data-category="technical" data-date="2026-12-13">
+<div class="request-meta">
+<span class="access-label px">Technical issue</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-86/">D-86</a> · <a href="/meanderings-of-memory/leads/trade-records-1852/" title="Trade and copyright records, 1852">L-07</a></div>
+<span>13 Dec 2026</span>
+<span class="request-status">unverified</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-86">Trinity College Dublin · 1872 catalogue</a></h3>
+<p>Try the scans around M500–M502 and N076–N078 for the title and pseudonym, then check volume IX, pp. 219–290.</p>
+<p class="reason"><span class="px">Barrier</span> Links to individual pages failed during a reported service outage.</p>
+<div class="request-links">
+<a href="https://tcd.eu.iiivega.com/search/card?id=e5fe6129-267a-5260-a34c-4a7cc0e245d1&amp;entityType=FormatGroup" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">tcd.eu.iiivega.com</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-86/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-86#form" class="btn px" aria-label="Submit result for D-86">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-86#form" class="negative" aria-label="Report no match for D-86">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-85" data-category="onsite" data-date="2026-12-13">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-85/">D-85</a> · <a href="/meanderings-of-memory/leads/trade-records-1852/" title="Trade and copyright records, 1852">L-07</a></div>
+<span>13 Dec 2026</span>
+<span class="request-status">unverified</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-85">Edinburgh · Stationers’ Hall list F.R.316</a></h3>
+<p>Check the M and N sections of the 1849–1854 list for the title or Nightlark and trace any receipt in binder’s book F.R.311.</p>
+<p class="reason"><span class="px">Barrier</span> Access to the National Library of Scotland descriptions was restricted and no scan of either register was located.</p>
+<div class="request-links">
+<a href="https://manuscripts.nls.uk/repositories/2/archival_objects/62464" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">manuscripts.nls.uk</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-85/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-85#form" class="btn px" aria-label="Submit result for D-85">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-85#form" class="negative" aria-label="Report no match for D-85">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-84" data-category="onsite" data-date="2026-12-13">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-84/">D-84</a> · <a href="/meanderings-of-memory/leads/trade-records-1852/" title="Trade and copyright records, 1852">L-07</a></div>
+<span>13 Dec 2026</span>
+<span class="request-status">unverified</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-84">Stationers’ Hall · Reel 19, handwritten index</a></h3>
+<p>Read the L–P manuscript frames under Meanderings, Memory and Nightlark and record any register and page numbers.</p>
+<p class="reason"><span class="px">Barrier</span> Kyoto Sangyo University lists reel 19 as 023.33||MYE||19 without a film viewer.</p>
+<div class="request-links">
+<a href="https://ksucat2.kyoto-su.ac.jp/webopac/ufirdi.do?ufi_target=ctlsrh&amp;ncid=BA13580541" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">ksucat2.kyoto-su.ac.jp</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-84/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-84#form" class="btn px" aria-label="Submit result for D-84">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-84#form" class="negative" aria-label="Report no match for D-84">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-83" data-category="onsite" data-date="2026-12-13">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-83/">D-83</a> · <a href="/meanderings-of-memory/leads/trade-records-1852/" title="Trade and copyright records, 1852">L-07</a></div>
+<span>13 Dec 2026</span>
+<span class="request-status">unverified</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-83">Edinburgh · Poetry volumes 3.67–3.69</a></h3>
+<p>Compare each binding and contents leaf with its catalogue entries and record any unlisted title or opening line.</p>
+<p class="reason"><span class="px">Barrier</span> The National Library of Scotland catalogue omits some component links and cannot show the complete bindings.</p>
+<div class="request-links">
+<a href="https://nls.alma.exlibrisgroup.com/view/sru/44NLS_INST?version=1.2&amp;operation=searchRetrieve&amp;query=alma.mms_id%3D%2299115724033804341%22&amp;startRecord=1&amp;maximumRecords=50&amp;recordSchema=marcxml" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">nls.alma.exlibrisgroup.com</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-83/">Read original entry</a>
+</div>
+<div class="follow-ups">Check previous results <a href="/meanderings-of-memory/ledger/F-50/">F-50 (unverified)</a> </div>
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-83#form" class="btn px" aria-label="Submit result for D-83">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-83#form" class="negative" aria-label="Report no match for D-83">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-77" data-category="onsite" data-date="2026-12-13">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-77/">D-77</a> · <a href="/meanderings-of-memory/leads/holmes/" title="Who was “Holmes”?">L-03</a></div>
+<span>13 Dec 2026</span>
+<span class="request-status">unverified</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-77">British Library · Quaritch day books, June 1890</a></h3>
+<p>Check Add MS 64132–64157 around 9 June for the 1603 Lyon Silius, Sullivan lot 5837, and identify any client.</p>
+<p class="reason"><span class="px">Barrier</span> The catalogue gives the dates of the entire series without identifying the June volume or a buyer.</p>
+<div class="request-links">
+<a href="https://searcharchives.bl.uk/catalog/037-001997538" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">searcharchives.bl.uk</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-77/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-77#form" class="btn px" aria-label="Submit result for D-77">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-77#form" class="negative" aria-label="Report no match for D-77">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-73" data-category="onsite" data-date="2026-12-13">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-73/">D-73</a> · <a href="/meanderings-of-memory/leads/peacock-papers/" title="Edward Peacock’s papers and library">L-01</a></div>
+<span>13 Dec 2026</span>
+<span class="request-status">unverified</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-73">Society of Antiquaries, London · PHO/01/21/08</a></h3>
+<p>Check whether Peacock’s letter to Watson of 10 June 1878 continues on another leaf and record any books it mentions.</p>
+<p class="reason"><span class="px">Barrier</span> One of the two published images stops mid-sentence and it is unclear whether another leaf survives.</p>
+<div class="request-links">
+<a href="https://collections.sal.org.uk/pho.01.21.08" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">collections.sal.org.uk</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-73/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-73#form" class="btn px" aria-label="Submit result for D-73">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-73#form" class="negative" aria-label="Report no match for D-73">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-71" data-category="technical" data-date="2026-12-13">
+<div class="request-meta">
+<span class="access-label px">Technical issue</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-71/">D-71</a> · <a href="/meanderings-of-memory/leads/nightlark/" title="Who was Nightlark?">L-06</a></div>
+<span>13 Dec 2026</span>
+<span class="request-status">unverified</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-71">Google Books · Ngram results for 1819</a></h3>
+<p>Open the 1819 source lists for the two phrases and check whether either contains the full sequence “as he lays down the laws”.</p>
+<p class="reason"><span class="px">Barrier</span> Google Books did not return the list of volumes behind the 1819 counts.</p>
+<div class="request-links">
+<a href="https://books.google.com/ngrams/graph?content=as+he+lays+down+the%2Che+lays+down+the+laws&amp;year_start=1816&amp;year_end=1824&amp;corpus=en-GB-2019&amp;smoothing=0" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">books.google.com</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-71/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-71#form" class="btn px" aria-label="Submit result for D-71">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-71#form" class="negative" aria-label="Report no match for D-71">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-70" data-category="login" data-date="2026-12-13">
+<div class="request-meta">
+<span class="access-label px">Login or subscription</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-70/">D-70</a> · <a href="/meanderings-of-memory/leads/oed-quotations/" title="The OED quotations">L-04</a></div>
+<span>13 Dec 2026</span>
+<span class="request-status">unverified</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-70">Oxford English Dictionary · Eleven quotations</a></h3>
+<p>Compare the eleven phrases in D-70 with the full dictionary entries and note which quotations still appear.</p>
+<p class="reason"><span class="px">Barrier</span> The public search missed these phrases and the subscription entries remain unchecked.</p>
+<div class="request-links">
+<a href="https://www.oed.com/search/advanced/Quotations?textTermText0=Meanderings+of+Memory&amp;textTermOpt0=QuotWork" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">oed.com</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-70/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-70#form" class="btn px" aria-label="Submit result for D-70">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-70#form" class="negative" aria-label="Report no match for D-70">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-66" data-category="onsite" data-date="2026-12-12">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-66/">D-66</a> · <a href="/meanderings-of-memory/leads/later-sales/" title="Unnamed volumes in later sales and bound collections">L-10</a></div>
+<span>12 Dec 2026</span>
+<span class="request-status">Original record</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-66">British Library · Quaritch day books, October 1893</a></h3>
+<p>Check Add MS 64132–64157 for the buyer of item 301 in Quaritch’s Derbyshire list 136 and record any additional titles.</p>
+<p class="reason"><span class="px">Barrier</span> The sale list leaves the date 1857 unexplained and the trade day books remain unread.</p>
+<div class="request-links">
+<a href="https://searcharchives.bl.uk/catalog/037-001997538" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">searcharchives.bl.uk</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-66/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-66#form" class="btn px" aria-label="Submit result for D-66">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-66#form" class="negative" aria-label="Report no match for D-66">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-62" data-category="onsite" data-date="2026-12-12">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-62/">D-62</a> · <a href="/meanderings-of-memory/leads/gancia-madrid/" title="Gancia’s books in Madrid: Gayangos and Usoz">L-09</a></div>
+<span>12 Dec 2026</span>
+<span class="request-status">Original record</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-62">Madrid · Biblioteca Nacional de España, 4/180092</a></h3>
+<p>Inspect the Gayangos volume or its microfilm for unnumbered works between the seven listed titles.</p>
+<p class="reason"><span class="px">Barrier</span> Both catalogue records list seven titles but neither reveals what sits between them.</p>
+<div class="request-links">
+
+
+<span class="host">Shelfmark only</span>
+<a href="/meanderings-of-memory/ledger/D-62/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-62#form" class="btn px" aria-label="Submit result for D-62">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-62#form" class="negative" aria-label="Report no match for D-62">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-52" data-category="technical" data-date="2026-12-12">
+<div class="request-meta">
+<span class="access-label px">Technical issue</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-52/">D-52</a> · <a href="/meanderings-of-memory/leads/nightlark/" title="Who was Nightlark?">L-06</a></div>
+<span>12 Dec 2026</span>
+<span class="request-status">Original record</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-52">Google Books · Verse before 1852</a></h3>
+<p>Search for “as he lays down the laws” before 1852 and record any source independent of Doctor Syntax.</p>
+<p class="reason"><span class="px">Barrier</span> Google Books limited the number of searches for the exact phrase.</p>
+<div class="request-links">
+
+<a href="https://github.com/laurel-corpus/laurel-corpus" target="_blank" rel="nofollow noopener noreferrer">Background source <span aria-hidden="true">↗</span></a>
+
+<a href="/meanderings-of-memory/ledger/D-52/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-52#form" class="btn px" aria-label="Submit result for D-52">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-52#form" class="negative" aria-label="Report no match for D-52">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-41" data-category="onsite" data-date="2026-12-12">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-41/">D-41</a> · <a href="/meanderings-of-memory/leads/john-rylands/" title="John Rylands Library, Manchester">L-05</a></div>
+<span>12 Dec 2026</span>
+<span class="request-status">Original record</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-41">John Rylands Library · Peacock accession registers</a></h3>
+<p>Identify R 40337, R 40339, R 40364 and R 40371 in the original registers and record any link to Peacock.</p>
+<p class="reason"><span class="px">Barrier</span> The printed lists leave four numbers near the Peacock manuscripts unidentified.</p>
+<div class="request-links">
+
+<a href="https://archive.org/details/bulletin-of-the-john-rylands-library_september-1917-january-1918_4_2/page/n182/mode/1up" target="_blank" rel="nofollow noopener noreferrer">Background source <span aria-hidden="true">↗</span></a>
+
+<a href="/meanderings-of-memory/ledger/D-41/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-41#form" class="btn px" aria-label="Submit result for D-41">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-41#form" class="negative" aria-label="Report no match for D-41">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-27" data-category="onsite" data-date="2026-12-12">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-27/">D-27</a> · <a href="/meanderings-of-memory/leads/peacock-sale-1920/" title="The 1920 sale of Peacock’s remaining library">L-08</a></div>
+<span>12 Dec 2026</span>
+<span class="request-status">Original record</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-27">Iași County Library · Murray’s Byron, III 2671</a></h3>
+<p>Compare the dates on the engraved and printed titles of this copy and check page 62 for the note about Knolles.</p>
+<p class="reason"><span class="px">Barrier</span> The library list dates the volume to 1846 but does not show the two title pages.</p>
+<div class="request-links">
+<a href="https://bjiasi.ro/wp-content/uploads/2023/10/Poezie-engleza-si-irlandeza-bibliografie.pdf#page=3" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">bjiasi.ro</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-27/">Read original entry</a>
+</div>
+<div class="follow-ups">Check previous results <a href="/meanderings-of-memory/ledger/F-27/">F-27 (unverified)</a> </div>
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-27#form" class="btn px" aria-label="Submit result for D-27">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-27#form" class="negative" aria-label="Report no match for D-27">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-26" data-category="technical" data-date="2026-12-12">
+<div class="request-meta">
+<span class="access-label px">Technical issue</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-26/">D-26</a> · <a href="/meanderings-of-memory/leads/peacock-sale-1920/" title="The 1920 sale of Peacock’s remaining library">L-08</a></div>
+<span>12 Dec 2026</span>
+<span class="request-status">Original record</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-26">Cambridgeshire Archives · Heffers deposit R100/070</a></h3>
+<p>Use the accession return to trace the Heffers records and check whether a purchase book survives for January 1920.</p>
+<p class="reason"><span class="px">Barrier</span> The county catalogue did not load. The accession list leaves it unclear whether a purchase book survives for 1920.</p>
+<div class="request-links">
+<a href="https://www.nationalarchives.gov.uk/accessions/2000/00returns/00ac10.htm" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">nationalarchives.gov.uk</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-26/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-26#form" class="btn px" aria-label="Submit result for D-26">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-26#form" class="negative" aria-label="Report no match for D-26">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-25" data-category="onsite" data-date="2026-12-12">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-25/">D-25</a> · <a href="/meanderings-of-memory/leads/peacock-sale-1920/" title="The 1920 sale of Peacock’s remaining library">L-08</a></div>
+<span>12 Dec 2026</span>
+<span class="request-status">Original record</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-25">British Library · Quaritch records, Add MS 64255</a></h3>
+<p>Check the alphabetical sheets for a Puttick &amp; Simpson account and any purchase linked to lot 343 on 22 January 1920.</p>
+<p class="reason"><span class="px">Barrier</span> The catalogue gives a date range but does not identify the accounts on the sheets.</p>
+<div class="request-links">
+<a href="https://searcharchives.bl.uk/catalog/040-001997677" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">searcharchives.bl.uk</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-25/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-25#form" class="btn px" aria-label="Submit result for D-25">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-25#form" class="negative" aria-label="Report no match for D-25">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-12" data-category="onsite" data-date="2026-12-12">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-12/">D-12</a> · <a href="/meanderings-of-memory/leads/peacock-sale-1920/" title="The 1920 sale of Peacock’s remaining library">L-08</a></div>
+<span>12 Dec 2026</span>
+<span class="request-status">Original record</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-12">Wellcome Collection · Monckton manuscripts, MSS.3596–3613</a></h3>
+<p>Look for the book lists advertised in Puttick &amp; Simpson lot 421 in January 1920 and check any lists for Nightlark.</p>
+<p class="reason"><span class="px">Barrier</span> None of the 18 catalogue descriptions identifies the advertised book lists.</p>
+<div class="request-links">
+<a href="https://wellcomecollection.org/works/t6c8vt2r" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">wellcomecollection.org</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-12/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-12#form" class="btn px" aria-label="Submit result for D-12">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-12#form" class="negative" aria-label="Report no match for D-12">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-09" data-category="onsite" data-date="2026-12-12">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-09/">D-09</a> · <a href="/meanderings-of-memory/leads/peacock-sale-1920/" title="The 1920 sale of Peacock’s remaining library">L-08</a></div>
+<span>12 Dec 2026</span>
+<span class="request-status">Original record</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-09">Hull History Centre · U DSL/60</a></h3>
+<p>Check the manuscript catalogue under volume 14 of the poetical and dramatic tracts, marked 124 o, for Nightlark or Meanderings of Memory.</p>
+<p class="reason"><span class="px">Barrier</span> The printed catalogue gives only scattered references to the contents of this volume.</p>
+<div class="request-links">
+
+<a href="https://archive.org/details/cataloguesubscr00librgoog/page/n617/mode/1up" target="_blank" rel="nofollow noopener noreferrer">Background source <span aria-hidden="true">↗</span></a>
+
+<a href="/meanderings-of-memory/ledger/D-09/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-09#form" class="btn px" aria-label="Submit result for D-09">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-09#form" class="negative" aria-label="Report no match for D-09">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-07" data-category="onsite" data-date="2026-12-12">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-07/">D-07</a> · <a href="/meanderings-of-memory/leads/peacock-papers/" title="Edward Peacock’s papers and library">L-01</a></div>
+<span>12 Dec 2026</span>
+<span class="request-status">Original record</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-07">Bottesford Manor sale at the V&amp;A · R.P. 4041/1892</a></h3>
+<p>Check the catalogue for 1 June 1892 for lots of books or papers, including any pages after lot 217.</p>
+<p class="reason"><span class="px">Barrier</span> The online records cover museum purchases and omit the pages of the sale catalogue.</p>
+<div class="request-links">
+
+<a href="https://collections.vam.ac.uk/item/O135283/" target="_blank" rel="nofollow noopener noreferrer">Background source <span aria-hidden="true">↗</span></a>
+
+<a href="/meanderings-of-memory/ledger/D-07/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-07#form" class="btn px" aria-label="Submit result for D-07">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-07#form" class="negative" aria-label="Report no match for D-07">Report no match</a>
+</div>
+
+</article>
+
+<article class="request" id="D-05" data-category="onsite" data-date="2026-12-12">
+<div class="request-meta">
+<span class="access-label px">Reading room</span>
+<div class="request-refs"><a href="/meanderings-of-memory/ledger/D-05/">D-05</a> · <a href="/meanderings-of-memory/leads/peacock-papers/" title="Edward Peacock’s papers and library">L-01</a></div>
+<span>12 Dec 2026</span>
+<span class="request-status">Original record</span>
+</div>
+<div class="request-body">
+<h3><a href="#D-05">Stonehouse at the Society of Antiquaries, London · 109 f</a></h3>
+<p>Check copy 109 f for a gift inscription from Edward Peacock, an accession mark or handwritten notes on interleaved sheets.</p>
+<p class="reason"><span class="px">Barrier</span> The catalogue cannot establish whether this is the copy Peacock gave in 1859.</p>
+<div class="request-links">
+<a href="https://library.sal.org.uk/cgi-bin/koha/opac-detail.pl?biblionumber=46435" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">library.sal.org.uk</span></a>
+
+
+<a href="/meanderings-of-memory/ledger/D-05/">Read original entry</a>
+</div>
+
+</div>
+
+<div class="request-actions">
+<a href="/meanderings-of-memory/join/?kind=finding&amp;help=D-05#form" class="btn px" aria-label="Submit result for D-05">Submit result</a>
+<a href="/meanderings-of-memory/join/?kind=dead_end&amp;help=D-05#form" class="negative" aria-label="Report no match for D-05">Report no match</a>
+</div>
+
+</article>
+
+</div>
+<noscript><p>All available requests are shown. Enable JavaScript to filter them or fill in the contribution form.</p></noscript>
+</main>
+
+<footer>
+<div class="wrap foot">
+<div>Find Lost Books is a volunteer project by <a href="/how-it-works/#author">Antonio</a>, <a href="https://x.com/farmerathlete">@farmerathlete</a> on X. No reward is offered. Credit goes to whoever&rsquo;s work is verified. Texts, data and drawings may be reused under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and the code under the MIT licence.</div>
+<div class="px"><a href="/how-it-works/">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks">History on GitHub</a><a href="mailto:antonio@findlostbooks.com">antonio@findlostbooks.com</a></div>
+</div>
+</footer>
+
+</div>
+<script src="/assets/help.js" defer></script>
+</body>
+</html>

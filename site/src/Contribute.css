@@ -14,3 +14,9 @@ select.f{appearance:auto;text-overflow:ellipsis}
 #form{scroll-margin-top:0}
 #form label{color:var(--ivory)}
 [data-check]{max-width:100%}
+.help-prompt{padding:18px;background:var(--panel);border-left:3px solid var(--gold);display:grid;gap:9px;overflow-wrap:anywhere}
+.help-prompt p{margin:0}
+.help-prompt label{font-weight:700;font-size:19px}
+.help-prompt .f{background:var(--night)}
+#access-hint,.help-prompt p:last-child{font-size:16px;color:var(--muted)}
+.help-prompt:has(strong){margin-bottom:22px}

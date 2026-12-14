@@ -25,7 +25,7 @@ const TICKET_SECONDS = 7 * 86400;
 const TRIES = 4;
 // Rendered pages can change on a code deployment even if no record has changed.
 // Bump this edition when changing the shared shell or the format of a feed.
-const EDITION = '3-';
+const EDITION = '4-';
 const text = (status, body, type = 'text/plain; charset=utf-8', more = {}) => new Response(body, { status, headers: { 'content-type': type, ...more } });
 const json = (status, body) => text(status, JSON.stringify(body) + '\n', 'application/json; charset=utf-8', { 'cache-control': 'no-store' });
 

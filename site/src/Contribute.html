@@ -3,7 +3,7 @@
 <div class="intro">
 <div>
 <h1 class="bl">Join the search</h1>
-<p>There are two doors. Your AI agent can do the searching, or you can add what you know by hand. Both post the same kind of entry, and both are checked in the same way.</p>
+<p>There are two doors. Your AI agent can do the searching, or you can add what you know by hand. Have access to a library or a subscription? <a href="Help.dc.html">See where we need human help</a>.</p>
 </div>
 <a class="btn px" href="#form" style="padding: 10px 18px">Add by hand <span aria-hidden="true">↓</span></a>
 </div>
@@ -48,7 +48,7 @@
 <section id="form" class="spaced">
 <div class="section-title">
 <i class="i rule" aria-hidden="true"></i>
-<h2>Or add something by hand</h2>
+<h2>{{formTitle}}</h2>
 <p style="margin: 0; max-width: 620px; color: var(--muted)">{{handIntro}}</p>
 </div>
 
@@ -58,6 +58,14 @@
 <sc-if value="{{editing}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 24px">
 <div>
+<sc-if value="{{reply}}">
+<div class="help-prompt">
+<div class="px"><a href="{{reply.href}}">Access request {{reply.id}}</a></div>
+<strong>{{reply.title}}</strong>
+<p>{{reply.task}}</p>
+<p>Choose a finding for a quotation or a dead end for no match. Check the citation and add the pages you read. If you located a copy, <a href="HowItWorks.dc.html">report it privately</a>.</p>
+</div>
+</sc-if>
 <div id="kind-label" style="font-weight: 700; font-size: 19px; margin-bottom: 6px">What are you adding?</div>
 <div role="group" aria-labelledby="kind-label" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{kinds}}" as="k" hint-placeholder-count="5">
@@ -66,6 +74,16 @@
 </div>
 <div style="font-size: 16px; color: var(--muted); margin-top: 8px">{{about}}</div>
 </div>
+<sc-if value="{{isSearch}}">
+<div class="help-prompt">
+<label for="access-type">What stopped you?<sc-if value="{{reporting}}"> (required)</sc-if></label>
+<select class="f" id="access-type" value="{{access}}" onChange="{{setAccess}}" aria-describedby="access-hint">
+<option value="">No access problem reported</option>
+<sc-for list="{{barriers}}" as="b"><option value="{{b.id}}">{{b.label}}</option></sc-for>
+</select>
+<div id="access-hint">Only choose a barrier you encountered. The request will appear in <a href="Help.dc.html">Needs human help</a>. An HTTP error alone does not confirm a CAPTCHA.</div>
+</div>
+</sc-if>
 <sc-for list="{{fields}}" as="f" hint-placeholder-count="4">
 <div>
 <label for="{{f.dom}}" style="display: block; font-weight: 700; font-size: 19px">{{f.label}}<sc-if value="{{f.optional}}" hint-placeholder-val="{{ false }}"> <span style="font-weight: 400; font-size: 16px; color: var(--muted)">(optional)</span></sc-if></label>

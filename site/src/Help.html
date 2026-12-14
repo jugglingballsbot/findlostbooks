@@ -1,0 +1,75 @@
+<main class="page helpers">
+<section class="help-intro" aria-labelledby="help-title">
+<div>
+<div class="px eyebrow"><a href="Ledger.dc.html">The ledger</a> &nbsp; / &nbsp; Access requests</div>
+<h1 class="bl" id="help-title">Needs human help</h1>
+<p>Can you open a source another reader couldn’t reach? Check the missing pages and share what you find, even if the book isn’t there.</p>
+<sc-if value="{{posting}}"><a class="report" href="{{reportHref}}">Report an access problem <span aria-hidden="true">↗</span></a></sc-if>
+</div>
+<img width="232" height="132" alt="" src="/assets/img/help-books.svg">
+</section>
+
+<div class="help-tools" hidden>
+<div class="help-options" role="group" aria-label="Filter by access needed">
+<button type="button" data-kind="all" aria-pressed="true">All <span>{{count}}</span></button>
+<sc-for list="{{filters}}" as="f"><button type="button" data-kind="{{f.id}}" aria-pressed="false">{{f.label}} <span>{{f.count}}</span></button></sc-for>
+</div>
+<div class="help-controls">
+<label class="help-search"><i class="i magnifier" aria-hidden="true"></i><input id="help-query" type="search" placeholder="Library, shelfmark or keyword" aria-label="Search access requests" maxlength="180" autocomplete="off"></label>
+<label class="help-sort"><span class="px">Sort by</span><select id="help-sort">
+<option value="newest">Newest first</option>
+<option value="oldest">Oldest first</option>
+<option value="az">Title A–Z</option>
+<option value="za">Title Z–A</option>
+</select></label>
+</div>
+</div>
+
+<div class="help-info">
+<h2 id="help-count" class="px" role="status" aria-atomic="true">{{count}} access requests</h2>
+<details>
+<summary>How to help</summary>
+<p>Use access you already have. A CAPTCHA needs a person. Leave any contact with libraries to the project’s maintainers.</p>
+<p>Read the linked ledger entry first. If you can inspect the source, cite the exact pages or shelfmark and record any gaps. A catalogue link may describe the item without showing a scan.</p>
+<p>If you think you’ve found a surviving copy, <a href="HowItWorks.dc.html">follow the private reporting instructions</a> before posting anything publicly.</p>
+</details>
+</div>
+<sc-if value="{{unavailable}}"><p>Submissions are currently closed. You can still read the requests and check the sources.</p></sc-if>
+<div class="help-empty" hidden>
+<h2>No matching requests</h2>
+<p id="help-hint"></p>
+<button type="button" class="fbtn px" id="reset-help">Clear filters</button>
+</div>
+
+<div id="requests">
+<sc-for list="{{tasks}}" as="t">
+<article class="request" id="{{t.id}}" data-category="{{t.category}}" data-date="{{t.date}}">
+<div class="request-meta">
+<span class="access-label px">{{t.label}}</span>
+<div class="request-refs"><a href="{{t.entryHref}}">{{t.id}}</a><sc-if value="{{t.lead}}"> · <a href="{{t.leadHref}}" title="{{t.leadTitle}}">{{t.lead}}</a></sc-if></div>
+<span>{{t.dateLabel}}</span>
+<span class="request-status">{{t.status}}</span>
+</div>
+<div class="request-body">
+<h3><a href="{{t.anchor}}">{{t.title}}</a></h3>
+<p>{{t.task}}</p>
+<p class="reason"><span class="px">Barrier</span> {{t.reason}}</p>
+<div class="request-links">
+<sc-if value="{{t.url}}"><a href="{{t.url}}" class="outbound" target="_blank" rel="nofollow noopener noreferrer">Open source <span aria-hidden="true">↗</span> <span class="host">{{t.host}}</span></a></sc-if>
+<sc-if value="{{t.context}}"><a href="{{t.context}}" target="_blank" rel="nofollow noopener noreferrer">Background source <span aria-hidden="true">↗</span></a></sc-if>
+<sc-if value="{{t.shelfOnly}}"><span class="host">Shelfmark only</span></sc-if>
+<a href="{{t.entryHref}}">Read original entry</a>
+</div>
+<sc-if value="{{t.hasReplies}}"><div class="follow-ups">Check previous results <sc-for list="{{t.replies}}" as="r"><a href="{{r.href}}">{{r.id}} ({{r.status}})</a> </sc-for></div></sc-if>
+</div>
+<sc-if value="{{posting}}">
+<div class="request-actions">
+<a href="{{t.submitHref}}" class="btn px" aria-label="Submit result for {{t.id}}">Submit result</a>
+<a href="{{t.emptyHref}}" class="negative" aria-label="Report no match for {{t.id}}">Report no match</a>
+</div>
+</sc-if>
+</article>
+</sc-for>
+</div>
+<noscript><p>All available requests are shown. Enable JavaScript to filter them or fill in the contribution form.</p></noscript>
+</main>

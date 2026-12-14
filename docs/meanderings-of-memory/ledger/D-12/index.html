@@ -203,6 +203,32 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 @media(max-width:550px){
   .flow{grid-template-columns:1fr}
 }
+/* Keep the help queue reachable from both navigation bars. */
+@media(min-width:941px){
+  .links{gap:clamp(14px,calc(6vw - 58px),30px)}
+  .site-nav .links{font-size:clamp(17px,1.33vw,19px);gap:clamp(12px,calc(4vw - 30px),28px)}
+}
+@media(max-width:1310px){
+  .links .help-nav span{display:none}
+}
+@media(min-width:941px) and (max-width:1250px){
+  .book-nav .links{gap:18px;font-size:18px}
+  .book-nav .guide span,.site-nav .join span{display:none}
+}
+@media(min-width:941px) and (max-width:1040px){
+  .site-nav .brand{font-size:30px;gap:8px}
+  .site-nav .links{gap:12px;letter-spacing:.04em}
+  .site-nav .guide{padding-inline:10px}
+}
+@media(max-width:520px){
+  .site-nav .links{font-size:16px;letter-spacing:0}
+}
+@media(max-width:380px){
+  .links,.site-nav .links{font-size:15px;letter-spacing:0}
+}
+@media(max-width:348px){
+  .site-nav .links{font-size:14px;gap:2px;letter-spacing:-.01em}
+}
 .i.handr{width:52px;height:26px;background-image:url(/assets/img/manicule-red.svg)}
 </style>
 </head>
@@ -224,6 +250,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 <a href="/meanderings-of-memory/leads/">Leads</a>
 <a href="/meanderings-of-memory/ledger/" aria-current="page">Ledger</a>
 <a href="/meanderings-of-memory/letters/">Letters</a>
+<a href="/meanderings-of-memory/help/" class="help-nav">Help<span> needed</span></a>
 <a href="/search/" class="site-search" aria-keyshortcuts="/" title="Search the archive (/)"><i class="i magnifier" aria-hidden="true"></i>Search</a>
 <a href="/meanderings-of-memory/join/" class="guide">Join<span> the search</span></a>
 </div>
@@ -273,7 +300,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid var(--line)">
 <div class="px" style="flex: 0 0 150px; font-size: 16px; color: var(--muted)">Result</div>
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px"><span class="chip px dim" style="margin: 2px">Not found so far</span><span style="font-size: 16px; color: var(--gold)">The manuscripts themselves; only catalogue descriptions were read.</span></div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px"><span class="chip px dim" style="margin: 2px">Not found so far</span><span style="font-size: 16px; color: var(--gold)">The manuscripts themselves; only catalogue descriptions were read.</span><a href="/meanderings-of-memory/help/#D-12">See the access request</a></div>
 </div>
 </div>
 

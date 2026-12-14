@@ -80,7 +80,7 @@
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid var(--line)">
 <div class="px" style="flex: 0 0 150px; font-size: 16px; color: var(--muted)">Result</div>
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">[[chip:search.result]]<sc-if value="{{search.unread}}" hint-placeholder-val="{{ false }}"><span style="font-size: 16px; color: var(--gold)">{{search.unread}}</span></sc-if></div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">[[chip:search.result]]<sc-if value="{{search.unread}}" hint-placeholder-val="{{ false }}"><span style="font-size: 16px; color: var(--gold)">{{search.unread}}</span></sc-if><sc-if value="{{search.helpHref}}"><a href="{{search.helpHref}}">See the access request</a></sc-if></div>
 </div>
 </div>
 </sc-if>

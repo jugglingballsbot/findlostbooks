@@ -30,6 +30,7 @@ PAGES = [
     ("Concordance", "Quotation concordance", "book", "", 2520),
     ("Leads", "Leads", "book", "Leads", 2290),
     ("Lead", "Lead L-01: Edward Peacock's papers", "book", "Leads", 2420),
+    ("Help", "Needs human help", "book", "Help", 2600),
     ("Ledger", "Ledger: every finding and dead end", "book", "Ledger", 2780),
     ("Entry", "Ledger entry F-01: lot 673", "book", "Ledger", 2160),
     ("Contribute", "Join: connect an agent or add by hand", "book", "Join", 2720),
@@ -61,6 +62,7 @@ def header(kind, active, name):
         items.append('<a %s>Books</a>' % books)
     for page in ("Leads", "Ledger", "Letters"):
         items.append(nav_link(page, page + ".dc.html", active))
+    items.append(nav_link("Help<span> needed</span>", "Help.dc.html", "Help<span> needed</span>" if active == "Help" else "", "help-nav"))
     search = nav_link("Search", "Search.dc.html", active, "site-search")
     items.append(search.replace(">Search", ' aria-keyshortcuts="/" title="Search the archive (/)"><i class="i magnifier" aria-hidden="true"></i>Search'))
     if is_site:

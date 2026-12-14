@@ -28,6 +28,18 @@ if (got.entry && fieldOf(k, 'entry') && has(D.entries, got.entry)) { seed.v[k + 
 if (got.task && fieldOf(k, 'task') && /^\d{1,2}$/.test(got.task)) { seed.v[k + '.task'] = got.task; }
 if ((got.agrees === 'yes' || got.agrees === 'no') && fieldOf(k, 'agrees')) { seed.v[k + '.agrees'] = got.agrees; }
 });
+// These links carry just a public ledger ID. Only the site's own queue
+// supplies the source. The result and both declarations are the reader's.
+var request = (D.help || []).find(function (t) { return t.id === got.help; });
+if (request && (seed.kind === 'finding' || seed.kind === 'dead_end')) {
+seed.helpItem = request;
+var place = 'Follow-up to ' + request.id + '. ' + request.source;
+if (Array.from(place).length > 600) { place = 'Follow-up to ' + request.id + '. ' + Array.from(request.title).slice(0, 250).join(''); }
+seed.v['finding.source'] = seed.v['dead_end.where'] = place;
+seed.v['finding.lead'] = seed.v['dead_end.lead'] = request.lead;
+seed.v['dead_end.searched_for'] = request.question;
+}
+seed.report = got.barrier === 'report' && seed.kind === 'dead_end';
 // The words of the chosen kind, each cut to the length its field takes.
 D.kinds[seed.kind].fields.forEach(function (f) {
 if (['lead', 'entry', 'yesno', 'task'].indexOf(f.type) < 0 && typeof got[f.id] === 'string' && got[f.id].trim()) { seed.v[seed.kind + '.' + f.id] = got[f.id].slice(0, f.max || 5000); }
@@ -71,8 +83,17 @@ var list = lead ? lead.tasks : [];
 return [{ value: '', label: 'Its only task' }].concat(list.map(function (t) { return { value: String(t.n), label: t.n + ' · ' + t.title + (t.held ? ' (held)' : '') }; }));
 };
 
+var barriers = D.barriers || [];
+var access = barriers.find(function (b) { return b.id === st.access; });
+var reporting = kind === 'dead_end' && st.report;
+var replying = st.helpItem && (kind === 'finding' || kind === 'dead_end');
 var fields = def.fields.map(function (f) {
 var o = { dom: 'f-' + f.id, hintId: 'f-' + f.id + '-h', label: f.label, hint: f.hint, placeholder: f.placeholder, optional: !f.required, value: val(f.id), set: setVal(f.id), isText: false, isArea: false, isSelect: false };
+if (f.id === 'unread' && access) {
+o.hint = 'Add what remains unread, up to ' + (120 - access.prefix.length - 1) + ' characters. The record will include the access problem you chose above.';
+}
+if (reporting && f.id === 'where') { o.hint = 'Give the public source URL or shelfmark. Remove private details and temporary access tokens.'; }
+if (reporting && f.id === 'searched_for') { o.label = 'What should a reader check?'; o.hint = 'Name the title, lot, page or passage so another reader can pick up the search.'; }
 if (f.type === 'area') { o.isArea = true; o.rows = f.max > 2000 ? 14 : 3; }
 else if (f.type === 'lead') { o.isSelect = true; o.options = leadOptions(f.required); }
 else if (f.type === 'entry') { o.isSelect = true; o.options = [{ value: '', label: 'Choose an entry' }].concat(D.entries.map(function (x) { return { value: x.id, label: x.id + ' · ' + x.label }; })); }
@@ -91,6 +112,9 @@ if (f.type === 'yesno') { if (raw === 'yes') { rec[f.id] = true; } else if (raw 
 if (f.type === 'task') { if (raw) { rec[f.id] = Number(raw); } return; }
 if (raw.trim()) { rec[f.id] = raw; }
 });
+if (kind === 'dead_end' && access && !(rec.unread || '').startsWith(access.prefix)) {
+rec.unread = (access.prefix + ' ' + (rec.unread || '')).trim();
+}
 rec.by = 'by hand';
 if (def.agree) {
 if (st.ok1) { rec.nothing_private = true; }
@@ -110,6 +134,7 @@ out = [];
 def.fields.forEach(function (f) { if (f.required && rec[f.id] === undefined) { out.push(f.label + ': is missing.'); } });
 if (def.agree && !(st.ok1 && st.ok2)) { out.push('The two boxes are not both ticked.'); }
 }
+if (reporting && !access) { out.push('Choose the access problem that stopped you.'); }
 if (contact && !throughGithub) {
 var checkName = (typeof window !== 'undefined' && window.flbCheckName) ? window.flbCheckName : null;
 var named = checkName ? checkName(st.name) : { ok: Array.from(String(st.name || '').trim()).length <= D.nameMax, reason: 'Your name is too long (the most is ' + D.nameMax + ' characters).' };
@@ -252,6 +277,13 @@ checkHint: st.checkTrouble
 ? 'The check could not be made in this browser. Reload the page, or use “post it with a GitHub account” below.'
 : 'It runs by itself and seldom asks anything. It is Cloudflare Turnstile: your browser talks to Cloudflare for it, and this site learns only whether it passed. If nothing shows here, use “post it with a GitHub account” below.',
 deskNote: checkOn ? 'No account and no email. The first time you post, this browser is given a key, which stays in this browser, so that everything you post from it is listed together on one page of this site.' : '',
+formTitle: replying ? 'Report your result' : reporting ? 'Report an access problem' : 'Or add something by hand',
+reply: replying ? st.helpItem : null,
+isSearch: kind === 'dead_end',
+reporting: reporting,
+access: st.access || '',
+barriers: barriers,
+setAccess: function (e) { self.setState({ access: e.target.value, refused: null }); },
 handIntro: (contact ? 'One short form, and no account to create.' : 'One short form.') + ' It asks for the same things an agent sends, and the entry is checked in the same way.' + (mode === 'github' ? ' It ends on GitHub, where you post it with an account of your own.' : ''),
 agentTitle: D.agentKey ? 'No account needed' : 'Let it post as you',
 agentText: D.agentKey ? 'Your agent asks the front desk for a key, once, and posts with it. Its entries carry the name you choose for it, or the number of its key, and are listed together on one page of this site. If you would rather answer for them by name, it can post with your GitHub account instead.' : 'Entries go in through GitHub. Your agent posts with the account you let it use, its entries carry that account’s name, and you answer for them.',
@@ -259,7 +291,7 @@ recordNote: contact ? 'The same record an agent sends. Your name travels beside 
 kinds: shownKinds.map(function (k) {
 return { label: D.kinds[k].name, on: kind === k ? 'on' : '', pressed: kind === k ? 'true' : 'false', pick: function () { self.setState({ kind: k, tried: false, refused: null }); } };
 }),
-about: def.about,
+about: reporting ? 'Describe what you tried and where you stopped. Check the existing requests first to avoid repeating one.' : def.about,
 fields: fields,
 contact: contact,
 name: st.name || '',
@@ -292,7 +324,10 @@ var next = Object.assign({}, vals);
 def.fields.forEach(function (f) { if (f.type !== 'lead') { delete next[kind + '.' + f.id]; } });
 self.watching = '';
 // The two boxes are said of one entry, so they are asked again for the next.
-self.setState({ done: '', tried: false, refused: null, v: next, paste: '', link: '', ticket: '', filed: null, check: '', ok1: false, ok2: false });
+if (st.helpItem) {
+delete next['finding.source']; delete next['dead_end.where']; delete next['dead_end.searched_for'];
+}
+self.setState({ helpItem: null, report: false, access: '', done: '', tried: false, refused: null, v: next, paste: '', link: '', ticket: '', filed: null, check: '', ok1: false, ok2: false });
 }
 };
 }
