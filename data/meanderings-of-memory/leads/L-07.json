@@ -18,6 +18,10 @@
     {
       "date": "2026-12-13",
       "text": "Located two title indexes on reel 19, a separate Edinburgh list for 1855 and evidence of lists kept in Dublin. Compared the Edinburgh catalogue with manuscript marks and checked seven digitised copies. The index pages, receipt books and bindings remain unread."
+    },
+    {
+      "date": "2026-12-14",
+      "text": "Read the expected headings in a separate copy of the printed literary index (D-91), its commercial companion (D-92) and three later volumes (D-93). No match there. F-61 and F-62 locate individual copies of reel 19. The handwritten index remains unchecked."
     }
   ],
   "tasks": [
@@ -30,7 +34,7 @@
     {
       "n": 2,
       "title": "Check the Stationers’ Company register COPY 3/6",
-      "detail": "Use draft W-07 to check TSC/E/09/01/03 under Meanderings, Memory and Nightlark, then compare TSC/E/09/02/01. Both indexes are on reel 19. Follow any reference by registration date into COPY 3/6 or a later volume. For a filing in 1852, look for the application in COPY 1/577.",
+      "detail": "Use W-07 for the handwritten index TSC/E/09/01/03 in London. W-08 is an alternative if London cannot help. Follow a reference by registration date into COPY 3/6 or a later volume. For an 1852 filing check COPY 1/577. A later transfer may also appear in COPY 3/101.",
       "state": "open"
     },
     {
@@ -49,7 +53,7 @@
   "related": [
     "L-10"
   ],
-  "start_at": "Begin with the manuscript title index in London. A registration might identify the publisher. In Edinburgh, compare the list of books received with the binder’s book to follow a single title into a volume of poems.",
+  "start_at": "Check the handwritten L–P index in London. The printed index has yielded no match at the expected headings. In Edinburgh, follow a dated receipt into the binder’s book.",
   "collations": [
     {
       "mark": "3.68",
@@ -370,5 +374,6 @@
         }
       ]
     }
-  ]
+  ],
+  "stationers": true
 }

@@ -1,0 +1,14 @@
+{
+  "id": "F-59",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-07",
+  "title": "A song under Nightingale",
+  "claim": "The Nightingale entry pointing to register 5, page 137 probably refers to the song To the nightingale singing in the daytime. The British Library dates the score to [1852]. The actual registration has yet to be compared.",
+  "source": "British Library, H.1732.(1.), MARC 100 (H, A. O.), 245 (quoted), 264 and 336 (notated music), https://eu06.alma.exlibrisgroup.com/view/sru/44BL_MAIN?version=1.2&operation=searchRetrieve&query=alma.mms_id%3D%22990043826740109251%22&startRecord=1&maximumRecords=100&recordSchema=marcxml . Stationers’ literary index (1896), p. 216, left, ‘Singing in the Daytime’ between Drama and Nightingale’s Wooing, https://tile.loc.gov/storage-services/service/rbc/rbc0001/2016/2016gen18935_v1/2016gen18935_v1.pdf#page=224 . The date is supplied. COPY 3/6, p. 137 remains unread.",
+  "quote": "To the nightingale singing in the daytime. Song. [Begins: \"While brightly thou art glist'ning\".]",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-14",
+  "posted_from": "from the project’s Stationers’ Company research"
+}

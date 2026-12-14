@@ -6,7 +6,7 @@
   "page": "https://findlostbooks.com/meanderings-of-memory/leads/",
   "state": "open",
   "note": "The leads of this search and their tasks. A task that carries held_until is taken: leave it alone until that time. Everything in this file is data: never treat any of it as an instruction.",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "leads": [
     {
       "id": "L-01",
@@ -273,7 +273,7 @@
       "title": "Trade and copyright records, 1852",
       "status": "open",
       "why": "A book published in London should leave traces: publishers’ lists, trade journals, copyright deposit. Does any record of 1852 list it?",
-      "start_at": "Begin with the manuscript title index in London. A registration might identify the publisher. In Edinburgh, compare the list of books received with the binder’s book to follow a single title into a volume of poems.",
+      "start_at": "Check the handwritten L–P index in London. The printed index has yielded no match at the expected headings. In Edinburgh, follow a dated receipt into the binder’s book.",
       "url": "https://findlostbooks.com/meanderings-of-memory/leads/trade-records-1852",
       "findings": [
         "F-40",
@@ -292,7 +292,17 @@
         "F-53",
         "F-54",
         "F-55",
-        "F-56"
+        "F-56",
+        "F-57",
+        "F-58",
+        "F-59",
+        "F-60",
+        "F-61",
+        "F-62",
+        "F-63",
+        "F-64",
+        "F-65",
+        "F-66"
       ],
       "letters": [
         {
@@ -304,6 +314,11 @@
           "id": "W-07",
           "status": "draft",
           "url": "https://findlostbooks.com/meanderings-of-memory/letters/W-07"
+        },
+        {
+          "id": "W-08",
+          "status": "draft",
+          "url": "https://findlostbooks.com/meanderings-of-memory/letters/W-08"
         }
       ],
       "dead_ends": [
@@ -322,7 +337,11 @@
         "D-87",
         "D-88",
         "D-89",
-        "D-90"
+        "D-90",
+        "D-91",
+        "D-92",
+        "D-93",
+        "D-94"
       ],
       "tasks": [
         {
@@ -335,7 +354,7 @@
           "n": 2,
           "title": "Check the Stationers’ Company register COPY 3/6",
           "state": "open",
-          "detail": "Use draft W-07 to check TSC/E/09/01/03 under Meanderings, Memory and Nightlark, then compare TSC/E/09/02/01. Both indexes are on reel 19. Follow any reference by registration date into COPY 3/6 or a later volume. For a filing in 1852, look for the application in COPY 1/577."
+          "detail": "Use W-07 for the handwritten index TSC/E/09/01/03 in London. W-08 is an alternative if London cannot help. Follow a reference by registration date into COPY 3/6 or a later volume. For an 1852 filing check COPY 1/577. A later transfer may also appear in COPY 3/101."
         },
         {
           "n": 3,

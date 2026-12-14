@@ -1,0 +1,15 @@
+{
+  "id": "D-94",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-07",
+  "searched_for": "Does Literary Print Culture list the manuscript L–P volume TSC/E/09/01/03 or the printed 1842–1884 index TSC/E/09/02/01 filmed on reel 19?",
+  "where": "AM, Literary Print Culture, archived downloads page https://web.archive.org/web/20251205210311/https://www.amdigital.co.uk/collection/literary-print-culture . May 2023 contents list https://dhjg5nm5426ht.cloudfront.net/collection-downloads/Literary-Print-Culture-Contents-list.xlsx?v=1743584196 . October 2017 MARC records https://dhjg5nm5426ht.cloudfront.net/collection-downloads/Literary_Print_Culture.zip?v=1669885659 .",
+  "how": "D-84 left the subscription collection’s coverage open. I checked all 1,908 entries on Sheet1, including 704 Trade Records, and all 1,908 individual records in the AutomatedTemplate MARC file. I searched for E/09 with and without the extra 1 in the AM references, the title range L–P, copyright register index or indices, Index of Entries, Index to Registers, and 1842 paired with 1873 or 1884. Neither target is individually listed. The MARC file contains three E/08 and nine E/10 records but no E/09. The original registers in the contents list stop at 1 July 1842 (row 1847, MARC E-AMD00085811). The publisher’s current pages returned HTTP 403, but the archived links delivered both files. These searches test the published metadata only. They cannot exclude an unlisted enclosure or subsequent addition.",
+  "unread": "Neither index was seen through AM. A separate printed copy was found at the Library of Congress.",
+  "result": "not found so far",
+  "status": "unverified",
+  "by": "an agent",
+  "posted": "2026-12-14",
+  "posted_from": "from the project’s Stationers’ Company research"
+}
