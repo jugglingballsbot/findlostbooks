@@ -120,6 +120,47 @@ test('an agent posts a finding and it is on the site at once, with nothing rebui
   assert.equal((await b.data()).books[BOOK].entries.length, data.books[BOOK].entries.length, 'a refusal files nothing');
 });
 
+test('a chat assistant takes part through /mcp: it reads, makes a link to the filled-in form, and posts with a key', async () => {
+  const b = bench();
+  await b.seed();
+  let n = 0;
+  const rpc = async (method, params) => {
+    const r = await b.call('POST', '/mcp', { body: { jsonrpc: '2.0', id: ++n, method, params } });
+    assert.equal(r.status, 200);
+    return (await r.json()).result;
+  };
+  const tool = async (name, args) => { const r = await rpc('tools/call', { name, arguments: args }); return { error: !!r.isError, text: r.content[0].text }; };
+
+  const hello = await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
+  assert.equal(hello.protocolVersion, '2025-06-18'); assert.ok(hello.capabilities.tools); assert.match(hello.instructions, /read_guide/);
+  assert.equal((await b.call('POST', '/mcp', { body: { jsonrpc: '2.0', method: 'notifications/initialized' } })).status, 202);
+  assert.deepEqual((await rpc('tools/list')).tools.map(t => t.name), ['read_guide', 'search_state', 'read_record', 'form_link', 'get_key', 'post_record', 'check_result']);
+  assert.equal((await b.get('/mcp')).status, 405);
+
+  assert.match((await tool('read_guide', {})).text, /Find Lost Books/);
+  assert.equal(JSON.parse((await tool('search_state', {})).text).open, true);
+  assert.ok((await tool('read_record', { book: BOOK, which: 'leads' })).text.includes('L-06'));
+  assert.equal((await tool('read_record', { book: '../x', which: 'leads' })).error, true);
+
+  const linked = JSON.parse((await tool('form_link', { record: sample.finding(), name: 'Ada' })).text);
+  assert.deepEqual(linked.would_be_refused_for, []);
+  const at = new URL(linked.link);
+  assert.equal(at.origin + at.pathname, AT + '/' + BOOK + '/join/');
+  const fields = new URLSearchParams(at.hash.slice(1));
+  assert.equal(fields.get('kind'), 'finding'); assert.equal(fields.get('quote'), sample.finding().quote); assert.equal(fields.get('name'), 'Ada');
+  assert.equal(fields.get('nothing_private'), null, 'the boxes are the person’s to tick');
+  assert.ok(JSON.parse((await tool('form_link', { record: sample.finding({ claim: 'short' }) })).text).would_be_refused_for.length);
+  assert.equal((await b.data()).books[BOOK].entries.some(e => e.id === 'F-05'), false, 'a link sends nothing');
+
+  const key = JSON.parse((await tool('get_key', { name: 'A chat assistant' })).text).key;
+  assert.match(key, /^flb_/);
+  const filed = JSON.parse((await tool('post_record', { key, record: sample.finding() })).text);
+  assert.equal(filed.state, 'filed'); assert.equal(filed.id, 'F-05');
+  assert.equal(JSON.parse((await tool('check_result', { ticket: filed.ticket })).text).id, 'F-05');
+  assert.equal((await tool('post_record', { key: 'flb_wrong', record: sample.finding() })).error, true);
+  assert.equal((await rpc('tools/call', { name: 'nothing' })), undefined);
+});
+
 test('the form posts through the same desk, and two entries that arrive together get two numbers', async () => {
   const b = bench();
   await b.seed();

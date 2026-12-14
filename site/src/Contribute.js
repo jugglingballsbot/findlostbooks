@@ -7,11 +7,14 @@ var D = (this.props && this.props.data) || /*SAMPLE*/null/*END*/;
 var has = function (list, id) { return list.some(function (x) { return x.id === id; }); };
 var fieldOf = function (k, id) { return D.kinds[k].fields.filter(function (f) { return f.id === id; })[0]; };
 
-// A link from another page can open the form half filled: ?kind=take&lead=L-03&task=1
+// A link can open the form filled in: ?kind=take&lead=L-03&task=1 from another page, or a whole entry an
+// assistant has drafted, after a # so that its words never reach the server: #kind=finding&claim=…&source=…&quote=…
+// The person reads it, ticks the two boxes and posts it: a link never ticks them, and never posts.
 if (!this.seed) {
 var seed = { kind: 'finding', v: {} };
 var got = {};
-var query = (typeof location !== 'undefined' && location.search) ? location.search.slice(1).split('&') : [];
+var part = function (s) { return s ? s.slice(1).split('&') : []; };
+var query = typeof location !== 'undefined' ? part(location.search).concat(part(location.hash)) : [];
 query.forEach(function (pair) {
 var i = pair.indexOf('=');
 if (i > 0) { try { got[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, ' ')); } catch (e) { /* a broken link fills nothing in */ } }
@@ -23,6 +26,11 @@ if (got.entry && fieldOf(k, 'entry') && has(D.entries, got.entry)) { seed.v[k + 
 if (got.task && fieldOf(k, 'task') && /^\d{1,2}$/.test(got.task)) { seed.v[k + '.task'] = got.task; }
 if ((got.agrees === 'yes' || got.agrees === 'no') && fieldOf(k, 'agrees')) { seed.v[k + '.agrees'] = got.agrees; }
 });
+// The words of the chosen kind, each cut to the length its field takes.
+D.kinds[seed.kind].fields.forEach(function (f) {
+if (['lead', 'entry', 'yesno', 'task'].indexOf(f.type) < 0 && typeof got[f.id] === 'string' && got[f.id].trim()) { seed.v[seed.kind + '.' + f.id] = got[f.id].slice(0, f.max || 5000); }
+});
+if (typeof got.name === 'string') { seed.name = got.name.slice(0, D.nameMax || 60); }
 this.seed = seed;
 }
 

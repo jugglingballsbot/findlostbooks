@@ -5,6 +5,7 @@
 //   GET  /<any page or feed of the site>     made from the record, and kept until the record next changes
 //   *    /desk/<…>                           the front desk (gate/desk.mjs), which here files what it is handed at once
 //   GET  /admin/export                       the whole record, for the copy kept on GitHub and for the maintainers' tools
+//   POST /mcp                                the same, for a chat assistant: an MCP server (live/mcp.mjs)
 //   POST /admin/files                        change files of the record: what the maintainers' tools and the reader send back
 //
 // The two /admin addresses need the maintainers' secret. Everything else that is served (drawings,
@@ -18,6 +19,7 @@ import { BOT, answerText } from '../lib/answer.mjs';
 import { judge, checkLine } from '../lib/intake.mjs';
 import { makeSite, contextOf } from '../site/sitegen/pages.mjs';
 import { recordFrom, nextExpiry, fileText } from './record.mjs';
+import { mcp } from './mcp.mjs';
 
 const TICKET_SECONDS = 7 * 86400;
 const TRIES = 4;
@@ -198,10 +200,15 @@ export function liveSite(deps) {
     return json(404, { ok: false, reasons: ['There is nothing at this address.'] });
   }
 
-  return {
+  let connector = null;
+  const site = {
     async fetch(request) {
       const url = new URL(request.url);
       try {
+        if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
+          connector = connector || mcp({ site: (r) => site.fetch(r), origin: deps.origin });
+          return await connector(request);
+        }
         if (url.pathname === '/desk' || url.pathname.startsWith('/desk/')) return await atDesk(request);
         if (url.pathname.startsWith('/admin/')) return await admin(request, url);
         if (request.method !== 'GET' && request.method !== 'HEAD') return text(405, 'This address only shows pages.\n', undefined, { allow: 'GET, HEAD' });
@@ -213,4 +220,5 @@ export function liveSite(deps) {
     },
     expire
   };
+  return site;
 }

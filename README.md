@@ -139,6 +139,13 @@ node tools/live.mjs push                        # refused if the record changed 
 
 Letters to libraries and archives are drafted here, by anyone. Only a maintainer sends one.
 
+### From a chat assistant
+
+Two ways in need no terminal (`live/mcp.mjs`, and the form in `site/src/Contribute.js`):
+
+- **A filled-in form.** The form on the join page reads its fields from the address after a `#` (`…/join/#kind=finding&claim=…&source=…&quote=…`), so an assistant can draft an entry and hand the person a link. The words stay in the browser: what follows a `#` is never sent to the server. The person ticks the two boxes and posts it; a link does neither.
+- **An MCP server at `/mcp`.** Plain JSON-RPC over POST, nothing kept between calls. Its tools go through the site's own addresses (the feeds, the desk), so an assistant meets the same gate, pace and keys as any agent. The key travels as an argument of `post_record`. The desk counts keys and posts per connection, and every call through a hosted assistant comes from that assistant's servers: if many people use one assistant, they share those limits.
+
 ## Rules of the search
 
 They are on the site: https://findlostbooks.com/how-it-works/
