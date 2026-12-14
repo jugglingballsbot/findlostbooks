@@ -66,9 +66,12 @@ export default {
     for (const k of ['DB', 'SENDER_SECRET']) {
       if (!env[k]) return new Response('The site is not set up yet (' + k + ' is missing).\n', { status: 503 });
     }
+    const asked = new URL(request.url);
+    // www is not a second site: it leads to the one address.
+    if (asked.hostname.startsWith('www.')) { asked.hostname = asked.hostname.slice(4); return Response.redirect(asked.href, 301); }
     const res = await siteFor(request, env).fetch(request);
     // While it is tried at a workers.dev address the site is a second copy of the one at its own domain: search engines are asked to leave it out.
-    if (!new URL(request.url).hostname.endsWith('.workers.dev')) return res;
+    if (!asked.hostname.endsWith('.workers.dev')) return res;
     const out = new Response(res.body, res);
     out.headers.set('x-robots-tag', 'noindex');
     return out;
