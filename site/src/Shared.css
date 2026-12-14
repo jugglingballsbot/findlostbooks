@@ -216,3 +216,30 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 @media(max-width:348px){
   .site-nav .links{font-size:14px;gap:2px;letter-spacing:-.01em}
 }
+/* Keep the directory in the main menu, or in the upper bar inside a book. */
+@media(min-width:941px){
+  .site-nav{width:min(90%,1280px)}
+  .site-nav .links{gap:clamp(10px,calc(4vw - 33px),22px)}
+  .site-nav .links a,.site-nav .brand{white-space:nowrap}
+}
+@media(min-width:941px) and (max-width:1190px){
+  .site-nav .brand{font-size:30px;gap:8px}
+  .site-nav .links{font-size:17px;letter-spacing:.02em;gap:10px}
+  .site-nav .guide{padding-inline:10px}
+}
+@media(min-width:941px) and (max-width:1450px){
+  .site-nav .join span,.site-nav .help-nav span{display:none}
+}
+@media(max-width:630px){
+  .site-nav .links{display:grid;grid-template-columns:repeat(4,auto);gap:0 6px}
+  .site-nav .links a{text-align:center;padding:12px 0}
+  .site-nav .links .site-search{padding:10px 0}
+  .site-nav .links .guide{text-align:right}
+}
+@media(max-width:460px){
+  .top nav{font-size:14px;gap:6px;letter-spacing:0;justify-content:space-between}
+  .top a:first-child{margin-right:0}
+}
+@media(max-width:360px){
+  .top nav{font-size:13px;gap:3px}
+}

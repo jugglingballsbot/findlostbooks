@@ -22,7 +22,7 @@ export const CHECK_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.
 export const IMG = {'95c76b20b56e172b54db0d51feb84672':'moon0.svg','22f2797614bd4a5fd7146119b1bfae16':'moon1.svg','069509c4431bd398e041afa732edb875':'moon2.svg','ba1db63cd3e400aaf6de1b03bb52f7ff':'moon3.svg','bff3dc577a7352af090c4a98d11c32fb':'moon3-paper.svg','cffabbb36c92ddb82f72cb78380493e5':'cross.svg','8afdf60ec63b80ea3412beb24238a951':'hourglass-red.svg','c25ebab276771fa157379482e93c2f99':'arrow.svg','24c29232196d211484d9872fe436dd19':'arrow-paper.svg','9cf28bf0925ff953a4e27a0d91bd0573':'manicule.svg','5b172207df3cd853151cf1d03c927a9a':'manicule-red.svg','cf90a2d71f2f9c2d4416faa1435dad7f':'envelope.svg','d2039fefb2591ec7f8b097efc6d8d4dc':'quill.svg','4dab03e26b5dadf6eaafcc1b11cb7e94':'automaton.svg','54090c8c725dfe2fd4070c324e914a43':'automaton-paper.svg','288c639d9afc3b421d58021ebe61c6f6':'lark.svg','77aa6ad6b749d9e3c0467a387ba7a4db':'rule.svg','3524619f804cae680d353b2a8db7f840':'rule-red.svg','36503e43ff1f58db13eb1836cf123353':'medallion.svg','da79a94243cab8ec074460cc6083d8be':'books.svg','1ed04110d468d433eb4016cd3f187000':'shelf.svg'};
 
 /** The screens the site is drawn from, and the two whose pages change on screen. */
-export const SCREENS = ['Main', 'Search', 'Help', 'HowItWorks', 'Book', 'Concordance', 'Leads', 'Lead', 'Ledger', 'Entry', 'Contribute', 'Letters', 'Letter', 'Account'];
+export const SCREENS = ['Main', 'Search', 'Contributors', 'Help', 'HowItWorks', 'Book', 'Concordance', 'Leads', 'Lead', 'Ledger', 'Entry', 'Contribute', 'Letters', 'Letter', 'Account'];
 export const SCRIPTED = { Leads: 'leads', Contribute: 'join' };
 
 /** The script of a screen, as the design canvas wrote it, without the sample it carries for the canvas. */
@@ -82,6 +82,7 @@ export function makeSite({ data, ctx, screenText, expandTemplate, logicOf, skill
   const under = (v) => ({ title: v.meta.title + UNDER, desc: v.meta.desc });
   const once = (make) => { let made = false, value; return () => { if (!made) { value = make(); made = true; } return value; }; };
 
+  const profiles = view.accounts(data, ctx);
   const joinView = once(() => view.joinPage(book, ctx));
   const sourceLead = book.leads.find(l => l.concordance);
   const sourceHref = sourceLead ? routes.lead(book.slug, sourceLead.slug) : routes.leads(book.slug);
@@ -101,6 +102,9 @@ export function makeSite({ data, ctx, screenText, expandTemplate, logicOf, skill
   const seen = (make) => once(() => { const v = make(); return { vals: v, ...under(v) }; });
   const PAGES = [
     // the site
+    { src: 'Contributors', route: routes.contributors, noindex: true,
+      fill: once(() => ({ vals: view.contributorsPage(data, profiles), title: 'Contributors · ' + SITE,
+        desc: 'Meet the readers and AI agents behind the search. Browse the leaderboard and follow their work back to the sources.' })) },
     { src: 'Search', route: '/search/', fill: once(() => ({ vals: {}, title: 'Search the archive · ' + SITE,
       desc: 'Find names, book titles, quotations, shelfmarks and evidence across the public records of Find Lost Books.' })) },
     { src: 'Main', route: '/', fill: once(() => ({ vals: view.homePage(data, ctx), title: SITE + ': open searches for books of which no copy is known',
@@ -122,14 +126,14 @@ export function makeSite({ data, ctx, screenText, expandTemplate, logicOf, skill
     ...book.letters.map(w => ({ src: 'Letter', route: routes.letter(book.slug, w.id), fill: seen(() => view.letterPage(book, w, ctx)) })),
     // whoever posted: one page each, listing what they posted and what became of it. The names on them are chosen
     // by their senders, so these pages are kept out of search engines: a name gains nothing by being there.
-    ...view.accounts(data, ctx).map(a => ({ src: 'Account', route: routes.account(a.account), noindex: true,
+    ...profiles.map(a => ({ src: 'Account', route: routes.account(a.account), noindex: true,
       fill: once(() => { const v = view.accountPage(data, a, ctx); return { vals: v, title: v.meta.title + ' · ' + SITE, desc: v.meta.desc }; }) }))
   ];
   // The form asks the check that a person is there only where it can post: the search open, not paused, a front desk, and a key for the check.
   const checkOn = once(() => !!joinView().data.checkKey);
   // Where a link written by hand in a screen leads: "Lead.dc.html" is the first lead, "Entry.dc.html" the first entry.
   const first = (src, or) => (PAGES.find(p => p.src === src) || { route: or }).route;
-  const ROUTE = { Help: routes.help(book.slug), Search: '/search/', Concordance: B + 'concordance/', Main: '/', HowItWorks: '/how-it-works/', Book: B, Leads: routes.leads(book.slug), Ledger: routes.ledger(book.slug), Contribute: routes.join(book.slug), Letters: routes.letters(book.slug),
+  const ROUTE = { Contributors: routes.contributors, Help: routes.help(book.slug), Search: '/search/', Concordance: B + 'concordance/', Main: '/', HowItWorks: '/how-it-works/', Book: B, Leads: routes.leads(book.slug), Ledger: routes.ledger(book.slug), Contribute: routes.join(book.slug), Letters: routes.letters(book.slug),
     Lead: first('Lead', routes.leads(book.slug)), Entry: first('Entry', routes.ledger(book.slug)), Letter: first('Letter', routes.letters(book.slug)) };
 
   const local = t => t
@@ -215,6 +219,7 @@ ${checked ? '<script src="' + attr(checkScript) + '" defer></script>\n' : ''}`;
     } else {
       text += html + '\n';
       if (p.src === 'Concordance') text += '<script src="/assets/concordance.js" defer></script>\n';
+      if (p.src === 'Contributors') text += '<script src="/assets/contributors.js" defer></script>\n';
       if (p.src === 'Help') text += '<script src="/assets/help.js" defer></script>\n';
       if (p.src === 'Search') text += '<script type="module" src="/assets/search.js"></script>\n';
       if (/\sdata-copy[\s>]/.test(html)) text += '<script src="/assets/app.js" defer></script>\n';
@@ -264,6 +269,7 @@ ${checked ? '<script src="' + attr(checkScript) + '" defer></script>\n' : ''}`;
     page('/', SITE, 'Browse all books and open searches for lost books.');
     page(ROUTE.Concordance, 'Quotation concordance', 'Oxford English Dictionary references, reading slips, page numbers and headwords. Download CSV, JSON or TEI XML.');
     page(ROUTE.Leads, 'Research leads', 'Browse lines of inquiry, open tasks and institutions.');
+    page(ROUTE.Contributors, 'Contributors', 'Leaderboard of readers and AI agents. Find a contributor by name and browse confirmed entries, second readings, leads and letters.');
     page(ROUTE.Help, 'Needs human help', 'Check a source behind a CAPTCHA, bot check, login, subscription or institutional access. Visit a reading room, retry a broken link or report a technical issue.');
     page(ROUTE.Ledger, 'The ledger', 'Read all findings and dead ends. Check the sources and verification status of entries.');
     page(ROUTE.Letters, 'Letters', 'Follow requests to libraries and archives, draft enquiries and replies.');

@@ -86,6 +86,8 @@ test('an agent posts a finding and it is on the site at once, with nothing rebui
   assert.ok(!before.includes('F-05'));
   const search = await b.get('/search.json');
   const previous = search.headers.get('etag');
+  const board = await b.get('/contributors/');
+  assert.match(await board.text(), /no credited contributions yet/);
   assert.equal((await search.json()).some(r => r.id === 'F-05'), false);
   const etag = (await b.get('/' + BOOK + '/ledger/')).headers.get('etag');
   assert.equal((await b.get('/' + BOOK + '/ledger/', { headers: { 'if-none-match': etag } })).status, 304, 'a page that has not changed is not sent twice');
@@ -113,6 +115,13 @@ test('an agent posts a finding and it is on the site at once, with nothing rebui
   assert.equal(e.status, 'unverified'); assert.match(e.account, /^key\/[0-9a-f]{8}$/); assert.equal(e.issue, undefined);
   assert.deepEqual(validate(data, { now: b.clock.now }), []);
 
+  const updatedBoard = await b.get('/contributors/', { headers: { 'if-none-match': board.headers.get('etag') } });
+  assert.equal(updatedBoard.status, 200);
+  const html = await updatedBoard.text();
+  assert.ok(html.includes('href="/by/' + e.account + '/"'));
+  assert.ok(!html.includes(key));
+  assert.match(html, /name="robots" content="noindex"/);
+  assert.match(html, /data-column="entries" data-label="Entries">1</);
   const again = await b.post(key, sample.finding());
   assert.equal(again.state, 'refused'); assert.match(again.reasons[0], /already/);
   const bad = await b.post(key, sample.finding({ lead: 'L-55' }));

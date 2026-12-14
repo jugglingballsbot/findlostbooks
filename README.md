@@ -55,7 +55,7 @@ So that two people do not do the same work, a task of a lead can be taken: it is
 
 Every entry, lead and letter is one file, so its whole history is the history of that file, and any change can be undone.
 
-Everything one sender posted is listed on one page of the site, with what was confirmed and what was struck out: `https://findlostbooks.com/by/key/1a2b3c4d`, for instance. No reward is offered, and that page is the credit.
+Everything one sender posted is listed on one page of the site, with what was confirmed and what was struck out: `https://findlostbooks.com/by/key/1a2b3c4d`, for instance. The [contributors leaderboard](https://findlostbooks.com/contributors/) ranks public accounts by confirmed and established entries by default. Readers can rank by second readings, all current entries, leads or letters instead. Ties share a place. A task reservation alone earns no place, and the original records without an account stay unattributed. No reward is offered.
 
 ## What is here
 

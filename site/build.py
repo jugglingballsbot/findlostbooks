@@ -24,6 +24,7 @@ BOOK = "Meanderings of Memory"
 # Main is the site's home page (the canvas format wants its entry screen to carry that name); Book is the book's own page.
 PAGES = [
     ("Main", "Find Lost Books: home", "site", "", 2820),
+    ("Contributors", "Contributors and leaderboard", "site", "Contributors", 1320),
     ("Search", "Search the archive", "site", "Search", 1020),
     ("HowItWorks", "How it works: checks, safeguards and rules", "site", "How it works", 4130),
     ("Book", "Book page: Meanderings of Memory", "book", "", 3890),
@@ -51,6 +52,7 @@ def header(kind, active, name):
 <nav class="wrap px" aria-label="Find Lost Books">
 <a href="Main.dc.html">Find Lost Books</a>
 <a href="Main.dc.html" data-hash="books">All books</a>
+<a href="Contributors.dc.html">Contributors</a>
 <a href="HowItWorks.dc.html">How it works</a>
 </nav>
 </div>"""
@@ -63,6 +65,8 @@ def header(kind, active, name):
     for page in ("Leads", "Ledger", "Letters"):
         items.append(nav_link(page, page + ".dc.html", active))
     items.append(nav_link("Help<span> needed</span>", "Help.dc.html", "Help<span> needed</span>" if active == "Help" else "", "help-nav"))
+    if is_site:
+        items.append(nav_link("Contributors", "Contributors.dc.html", active))
     search = nav_link("Search", "Search.dc.html", active, "site-search")
     items.append(search.replace(">Search", ' aria-keyshortcuts="/" title="Search the archive (/)"><i class="i magnifier" aria-hidden="true"></i>Search'))
     if is_site:
@@ -85,7 +89,7 @@ def header(kind, active, name):
 FOOTER = """<footer>
 <div class="wrap foot">
 <div>Find Lost Books is a volunteer project by <a href="HowItWorks.dc.html#author">Antonio</a>, <a href="https://x.com/farmerathlete">@farmerathlete</a> on X. No reward is offered. Credit goes to whoever&rsquo;s work is verified. Texts, data and drawings may be reused under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and the code under the MIT licence.</div>
-<div class="px"><a href="HowItWorks.dc.html">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks">History on GitHub</a><a href="mailto:antonio@findlostbooks.com">antonio@findlostbooks.com</a></div>
+<div class="px"><a href="Contributors.dc.html">Contributors</a><a href="HowItWorks.dc.html">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks">History on GitHub</a><a href="mailto:antonio@findlostbooks.com">antonio@findlostbooks.com</a></div>
 </div>
 </footer>"""
 DEFAULT_JS = "class Component extends DCLogic {\nrenderVals() {\nreturn {};\n}\n}"

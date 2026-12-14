@@ -228,6 +228,33 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 @media(max-width:348px){
   .site-nav .links{font-size:14px;gap:2px;letter-spacing:-.01em}
 }
+/* Keep the directory in the main menu, or in the upper bar inside a book. */
+@media(min-width:941px){
+  .site-nav{width:min(90%,1280px)}
+  .site-nav .links{gap:clamp(10px,calc(4vw - 33px),22px)}
+  .site-nav .links a,.site-nav .brand{white-space:nowrap}
+}
+@media(min-width:941px) and (max-width:1190px){
+  .site-nav .brand{font-size:30px;gap:8px}
+  .site-nav .links{font-size:17px;letter-spacing:.02em;gap:10px}
+  .site-nav .guide{padding-inline:10px}
+}
+@media(min-width:941px) and (max-width:1450px){
+  .site-nav .join span,.site-nav .help-nav span{display:none}
+}
+@media(max-width:630px){
+  .site-nav .links{display:grid;grid-template-columns:repeat(4,auto);gap:0 6px}
+  .site-nav .links a{text-align:center;padding:12px 0}
+  .site-nav .links .site-search{padding:10px 0}
+  .site-nav .links .guide{text-align:right}
+}
+@media(max-width:460px){
+  .top nav{font-size:14px;gap:6px;letter-spacing:0;justify-content:space-between}
+  .top a:first-child{margin-right:0}
+}
+@media(max-width:360px){
+  .top nav{font-size:13px;gap:3px}
+}
 .archive [hidden]{display:none!important}
 .archive{min-height:68vh}
 .archive .page{max-width:1020px}
@@ -346,6 +373,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 <a href="Ledger.dc.html">Ledger</a>
 <a href="Letters.dc.html">Letters</a>
 <a href="Help.dc.html" class="help-nav">Help<span> needed</span></a>
+<a href="Contributors.dc.html">Contributors</a>
 <a href="Search.dc.html" class="site-search" aria-current="page" aria-keyshortcuts="/" title="Search the archive (/)"><i class="i magnifier" aria-hidden="true"></i>Search</a>
 <a href="Contribute.dc.html" class="join">Join<span> a search</span></a>
 <a href="HowItWorks.dc.html" class="guide">How it works</a>
@@ -414,7 +442,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);color:v
 <footer>
 <div class="wrap foot">
 <div>Find Lost Books is a volunteer project by <a href="HowItWorks.dc.html#author">Antonio</a>, <a href="https://x.com/farmerathlete">@farmerathlete</a> on X. No reward is offered. Credit goes to whoever&rsquo;s work is verified. Texts, data and drawings may be reused under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and the code under the MIT licence.</div>
-<div class="px"><a href="HowItWorks.dc.html">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks">History on GitHub</a><a href="mailto:antonio@findlostbooks.com">antonio@findlostbooks.com</a></div>
+<div class="px"><a href="Contributors.dc.html">Contributors</a><a href="HowItWorks.dc.html">Rules</a><a href="https://github.com/jugglingballsbot/findlostbooks">History on GitHub</a><a href="mailto:antonio@findlostbooks.com">antonio@findlostbooks.com</a></div>
 </div>
 </footer>
 
