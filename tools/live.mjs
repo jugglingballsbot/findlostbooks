@@ -71,7 +71,13 @@ export function makeCopy(root = ROOT, place = copyPlace(root)) {
   for (const dir of ['gate', 'lib', 'live']) fs.cpSync(path.join(root, dir), path.join(place, dir), { recursive: true, filter: plain });
   fs.mkdirSync(path.join(place, 'site', 'sitegen'), { recursive: true });
   fs.copyFileSync(path.join(root, 'site', 'sitegen', 'pages.mjs'), path.join(place, 'site', 'sitegen', 'pages.mjs'));
-  fs.writeFileSync(path.join(place, 'live', 'bundle.gen.mjs'), bundleText(root));
+  // Pages are kept between requests until the record changes. The build is named by the code and the
+  // screens it is made of, so that a page kept by an older build is never served by a newer one.
+  const named = crypto.createHash('sha256');
+  const take = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) { const f = path.join(dir, e.name); if (e.isDirectory()) take(f); else named.update(f.slice(place.length) + '\0').update(fs.readFileSync(f)); } };
+  const bundled = bundleText(root);
+  take(place); named.update(bundled);
+  fs.writeFileSync(path.join(place, 'live', 'bundle.gen.mjs'), bundled + 'export const build = ' + JSON.stringify(named.digest('hex').slice(0, 12)) + ';\n');
 
   // The plain files: a static build, less everything that depends on the record.
   const assets = path.join(place, 'live', 'assets');

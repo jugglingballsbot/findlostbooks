@@ -105,10 +105,10 @@ export function liveSite(deps) {
     if (!pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(pathname)) return new Response(null, { status: 301, headers: { location: pathname + '/' + url.search } });
     const name = pathname.endsWith('/') ? pathname.slice(1) + 'index.html' : pathname.slice(1);
 
-    const cacheKey = EDITION + name;
+    const cacheKey = EDITION + (deps.bundle.build ? deps.bundle.build + ':' : '') + name;
     let kept = await deps.record.page(cacheKey);
     if (kept.expires && kept.expires <= now().getTime()) { await expire(); kept = await deps.record.page(cacheKey); }
-    const headers = (type, version) => ({ 'content-type': type, 'cache-control': 'no-cache', etag: '"' + EDITION + version + '"', 'x-content-type-options': 'nosniff' });
+    const headers = (type, version) => ({ 'content-type': type, 'cache-control': 'no-cache', etag: '"' + EDITION + (deps.bundle.build ? deps.bundle.build + '-' : '') + version + '"', 'x-content-type-options': 'nosniff' });
     const send = (status, type, body) => {
       if (status === 200 && request.headers.get('if-none-match') === headers(type, kept.version).etag) return new Response(null, { status: 304, headers: headers(type, kept.version) });
       return new Response(request.method === 'HEAD' ? null : body, { status, headers: headers(type, kept.version) });
