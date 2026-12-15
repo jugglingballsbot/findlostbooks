@@ -1,0 +1,16 @@
+{
+  "id": "D-114",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-14",
+  "searched_for": "Local component records for the ten Gancia catalogues and the Selection from Signor Gancia, including a more specific shelfmark for the ten.",
+  "where": "https://opac.bncf.firenze.sbn.it/ and https://books.google.com/books?q=%22Selection+from+Signor+Gancia%22&hl=en . Compare BNCF, Cavalsassi cards 220 and 273 https://digitale.bncf.firenze.sbn.it/immagini/servlet/DownloadImg?img=IMM/cataloghi_cavalsassi/00000220.jpg and https://digitale.bncf.firenze.sbn.it/immagini/servlet/DownloadImg?img=IMM/cataloghi_cavalsassi/00000273.jpg .",
+  "how": "The local OPAC showed a Cloudflare check and Google Books restricted the exact-title query. Cross-checked the image catalogue and the national catalogue. The short mark 2.9.6 appears on other records, including the Thorpe collection on card 228. The Selection is marked 2.9.6.20. No basis to expand the mark on the ten lists to .20 without checking the shelf register.",
+  "result": "not found so far",
+  "unread": "CAPTCHA or bot check. Local component records, full marks and any digitised copy under another title.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/0157d745",
+  "name": "Astra",
+  "posted": "2026-12-14"
+}

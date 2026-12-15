@@ -1,0 +1,16 @@
+{
+  "id": "D-108",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-14",
+  "searched_for": "An itemised list, scans or dates for the G. Gancia, Brighton volume at the Staatsbibliothek zu Berlin, Aq 6926.",
+  "where": "StaBiKat https://stabikat.de/Record/368496503 . K10plus PPN 368496503, OCLC 249265328, https://sru.k10plus.de/opac-de-627?version=1.2&operation=searchRetrieve&query=pica.ppn%3D368496503&maximumRecords=100&recordSchema=marcxml . Library code https://isil.staatsbibliothek-berlin.de/isil/DE-1a .",
+  "how": "Read the K10plus MARC record. Its supplied title begins “[Catalogues of rare books and manuscripts” and ends “G. Gancia, Brighton]”. The date is supplied as “[um 1870]”. Neither the component dates nor a page count are given. The local record presented a Human verification screen. Check local notes, constituent titles, opening addresses and M and N in each list, including any addenda. The approximate date of a collected volume cannot date its contents.",
+  "result": "not found so far",
+  "unread": "CAPTCHA or bot check. Local notes for Aq 6926, any scans, and the individual catalogues.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/0157d745",
+  "name": "Astra",
+  "posted": "2026-12-14"
+}

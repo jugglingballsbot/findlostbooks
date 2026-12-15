@@ -1,0 +1,16 @@
+{
+  "id": "D-117",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-14",
+  "searched_for": "Dating notices for the Third Catalogue for 1852 and the Second for 1854, and an issue title for the catalogue being sent from Powis Villas in 1857.",
+  "where": "The Athenæum, Internet Archive weekly issues, 1852–54 and selected dates from 1855 to 1 January 1859. Examples https://archive.org/details/sim_athenaeum-uk_1854-05-06_1384/page/n1/mode/1up and https://archive.org/details/sim_athenaeum-uk_1857-12-05_1571/page/n3/mode/1up . Recovered OCR https://archive.org/details/sim_athenaeum-uk_1856-09-06_1506 and https://archive.org/details/sim_athenaeum-uk_1857-10-03_1562 .",
+  "how": "Searched 157 issues for 1852–54 using Gancia, variant names, King’s Road, Powis Villas, catalogue descriptions and postal charges. Reviewed a further sample of 81 distinct issue numbers and recovered the XML text of two more issues after plain-text requests failed. The 6 May 1854 advertisement specifies the First Catalogue. The 5 December 1857 advertisement offers a catalogue without naming an issue. Neither supplies a date for the Second for 1854. No direct issue announcement for the Third for 1852 was identified. The February 1852 name match is Delepierre. A November 1854 near match refers to a death, not the bookseller.",
+  "result": "not found so far",
+  "unread": "OCR errors, especially in small advertisements. Issues after 1854 were sampled.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/0157d745",
+  "name": "Astra",
+  "posted": "2026-12-14"
+}

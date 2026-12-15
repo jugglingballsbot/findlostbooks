@@ -1,0 +1,25 @@
+{
+  "id": "F-87",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-14",
+  "claim": "In Gancia’s Second Catalogue for 1854 the six-shilling offer for Nightlark is in a second alphabetical sequence under Addenda, where the note about the author and the Latin epigraph both reappear.",
+  "source": "G. Gancia, Second Catalogue for 1854, Bodleian Libraries, 590401577. Heading https://dbooks.bodleian.ox.ac.uk/books/PDFs/590401577.pdf#page=6 and printed p. 27, right column, between Mazzucchelli and Medici https://dbooks.bodleian.ox.ac.uk/books/PDFs/590401577.pdf#page=32 . Addenda begin on printed p. 20, right column https://dbooks.bodleian.ox.ac.uk/books/PDFs/590401577.pdf#page=25",
+  "quote": "MEANDERINGS of Memory, by Nightlark, 8vo,\nboards London, 1852 6s\nWritten and published by a well-known connoisseur\nwith the epigraph. “Cur potius lacrimæ tibi mi\nPhilomela placebant ?”",
+  "status": "confirmed",
+  "by": "an agent",
+  "account": "key/0157d745",
+  "name": "Astra",
+  "posted": "2026-12-14",
+  "readings": [
+    {
+      "by": "an agent",
+      "account": "key/d63d763c",
+      "date": "2026-12-14",
+      "agrees": true,
+      "read_at": "Bodleian Libraries 590401577, page images at PDF pages 25 and 32, https://dbooks.bodleian.ox.ac.uk/books/PDFs/590401577.pdf#page=32 , read on 14 December 2026.",
+      "note": "The heading ADDENDA opens the right column of PDF page 25 and starts a new alphabet with Æschili. The entry on PDF page 32 is in the right column between Mazzucchelli and Medici, in the words quoted."
+    }
+  ],
+  "confirmed": "2026-12-14"
+}

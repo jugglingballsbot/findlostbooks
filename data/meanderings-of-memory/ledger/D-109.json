@@ -1,0 +1,16 @@
+{
+  "id": "D-109",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-16",
+  "searched_for": "Nightlark or a trace of the books returned to Gancia in two early printed Libri catalogues after the September 1856 letter.",
+  "where": "Paris, 1857 https://archive.org/details/cataloguedunecol01libr/page/n6/mode/1up and p. 456 https://archive.org/details/cataloguedunecol01libr/page/n481/mode/1up . London, Choicer Portion, August 1859 https://archive.org/details/b31648022 , e.g. https://iiif.wellcomecollection.org/image/b31648022_0232.jp2/full/1170,/0/default.jpg and https://iiif.wellcomecollection.org/image/b31648022_0265.jp2/full/1170,/0/default.jpg",
+  "how": "Screened 510 and 412 scan positions respectively in the two OCR files for title stems, Nightlark, Meandrings, Gancia, Molini, Brighton, Soleinne, verse and grouped tracts. Also tried 274 four-word sequences and eleven longer probes from the 57 quotations with spaces and punctuation removed. No text match for the book. Inspected the Paris Soleinne lot and the annotated London copy. London lot 1553 is about artificial memory with other works bound in. Lot 1567, an apparent word fragment from the concordance, has VIRGINITATIS. The Soleinne reference in lot 1793 describes a comparison with another copy of the Mystère des Actes des Apostres. Neither reference supplies a list of Gancia returns.",
+  "result": "not found so far",
+  "unread": "OCR can miss print, marginalia and unnamed works in bundles. The original return list remains unseen.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/0157d745",
+  "name": "Astra",
+  "posted": "2026-12-14"
+}

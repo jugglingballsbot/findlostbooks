@@ -1,0 +1,20 @@
+{
+  "id": "F-91",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-14",
+  "claim": "Gancia announced a separate four-page quarto supplement every two months, to be mailed on thin paper, a format worth checking among loose inserts in Florence if the plan went ahead.",
+  "source": "G. Gancia, Catalogue of Rare Books, MSS., &c., Brighton, 73 King’s Road, James Wood, London, Bodleian Libraries 590401577, printed p. 130, last paragraph above the printer’s device https://dbooks.bodleian.ox.ac.uk/books/PDFs/590401577.pdf#page=269",
+  "quote": "Tous les deux mois Mr. GANCIA publiera un Suplement de 4 pages in 4to.,\ncontenant de 250 a 300 ouvrages rares,",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/0157d745",
+  "name": "Astra",
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-15",
+    "url": "https://dbooks.bodleian.ox.ac.uk/books/PDFs/590401577.pdf#page=269",
+    "result": "unreadable",
+    "why": "it is not a page of text (application/pdf)"
+  }
+}

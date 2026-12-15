@@ -1,0 +1,14 @@
+{
+  "id": "F-111",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-16",
+  "claim": "A separate August 1856 letter places a parcel for Libri with Molini and announces a further shipment, without identifying the contents or equating the parcel with the September returns.",
+  "source": "Biblioteca Moreniana, Florence, Carte Libri 42, CNMD 0000115249, f. 4r, 23 August 1856, cart1177371. Manus Online https://manus.iccu.sbn.it/cnmd/0000115249 . Quote from the Italian catalogue abstract in the XML record, item 2 https://mol.iccu.sbn.it/rest/schedacatalografica/xmltei/618516 . The manuscript itself has not been read.",
+  "quote": "Gli comunica l'invio di un pacco di libri, che troverà presso [Charles Frederick] Molini. Altri verranno spediti la settimana seguente.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/0157d745",
+  "name": "Astra",
+  "posted": "2026-12-14"
+}

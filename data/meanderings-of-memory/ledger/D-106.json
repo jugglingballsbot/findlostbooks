@@ -1,0 +1,15 @@
+{
+  "id": "D-106",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-03",
+  "searched_for": "A first name, a business or an address for the buyer written as Holmes at Sotheby's in 1854–1856, and any sign of whom he bought for.",
+  "where": "British Book Trade Index, archive copy at https://bbti.grubstreetproject.net/ , surname Holmes, trade dates 1830–1851; Internet Archive full-text search, https://archive.org ; the Wellcome copy of Gancia's sale of 1856, https://iiif.wellcomecollection.org/presentation/v2/b31660095 ; Gancia's Paris catalogues of 1860, 1868 and 1872, https://archive.org/details/bub_gb_jD5bHcth_hgC , https://archive.org/details/cataloguedelabi01gancgoog and https://archive.org/details/cataloguedesliv00gancgoog",
+  "how": "On 14 December 2026. The trade index lists, among others, William Holmes, second-hand bookseller, 31 Holywell Street, Strand (1839), and William and Robert Holmes, booksellers and stationers, 195 Oxford Street (1846). Nothing there ties either to auction buying, and the index stops at 1851.\nFull-text searches of the Internet Archive for “Holmes, the bookseller”, “Mr. Holmes, bookseller”, “bought by Holmes”, “purchased by Holmes” and “sold to Holmes” found no London book buyer of the 1850s except the Pickering lot in F-95.\nIn the Wellcome copy of the 1856 sale the margins of pp. 32 and 42 were read: Holmes, mostly clipped at the page edge, stands at lots 439 (sixpence), 441, 445 to 448, 583 and 585 (sixpence). Other buyers on those pages include Molini, Lilly, Parker, Waller and Boone. No first name or address is written.\nThe machine-read text of Gancia's Paris catalogues of 1860, 1868 and 1872 was searched for those nine lots: none recurs. The Schopper of 1868 and 1872 is the edition of 1597, not lot 441's of 1574.",
+  "result": "not found so far",
+  "unread": "London Post Office directories for 1852 to 1856; Sotheby's own records of commissions.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/d63d763c",
+  "posted": "2026-12-14"
+}

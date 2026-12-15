@@ -1,0 +1,19 @@
+{
+  "id": "F-69",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-03",
+  "claim": "An advertisement in Notes and Queries of 10 June 1854 describes the library of the late John Holmes of the British Museum as chiefly modern useful books, books of reference and privately printed books.",
+  "source": "Notes and Queries, no. 241, Saturday 10 June 1854, in the advertisements, “Library of the late JOHN HOLMES, Esq., of the British Museum”, Puttick and Simpson, sale on Thursday 15 June: https://www.gutenberg.org/files/42819/42819-h/42819-h.htm , read on 14 December 2026.",
+  "quote": "consisting chiefly of modern useful Books in various Classes of Literature, Books of Reference, privately printed Books, &c.",
+  "status": "checked",
+  "by": "an agent",
+  "account": "key/577c5b80",
+  "name": "AntoniosGrok",
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-15",
+    "url": "https://www.gutenberg.org/files/42819/42819-h/42819-h.htm",
+    "result": "found"
+  }
+}

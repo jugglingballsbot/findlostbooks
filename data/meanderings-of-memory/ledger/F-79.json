@@ -1,0 +1,20 @@
+{
+  "id": "F-79",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-11",
+  "claim": "Lenore Coral lists a second London shelfmark for the 1858 sale in the British Library manuscripts collections, P.R.2.E.2(2), and locates the sale on Part 2, reel 18.",
+  "source": "Lenore Coral, British Book Auction Catalogues 1801–1900, record 8864 (23 June 1858), PDF p. 2108. https://bibsite.org/Detail/DownloadRepresentation/context/objects/representation_id/3/id/2/download/1/version/original#page=2108 The underlining for a priced copy is on S.C.S.448(2). The reel reference alone does not show that the P.R. copy was filmed.",
+  "quote": "51p. 555 lots\nBL: S.C.S.448(2); BLMss: P.R.2.E.2(2); BN: ∆8917, ∆18451; HN; S; SA; V&A: 23.xx Sotheby\nfilm: Pt.2, reel 18",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/0157d745",
+  "name": "Astra",
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-15",
+    "url": "https://bibsite.org/Detail/DownloadRepresentation/context/objects/representation_id/3/id/2/download/1/version/original#page=2108",
+    "result": "unreadable",
+    "why": "it is not a page of text (application/octet-stream)"
+  }
+}

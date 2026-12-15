@@ -1,0 +1,14 @@
+{
+  "id": "F-109",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-16",
+  "claim": "The catalogue abstract of Gancia’s letter to Guglielmo Libri dated 26 September 1856 explicitly reports a list of books returned by Molini, but gives no titles from that list.",
+  "source": "Biblioteca Moreniana, Florence, Carte Libri 42, CNMD 0000115249, ff. 6r–7r, 26 September 1856, cart1177623. Manus Online https://manus.iccu.sbn.it/cnmd/0000115249 . Quote from the Italian catalogue abstract in the XML record, item 3 https://mol.iccu.sbn.it/rest/schedacatalografica/xmltei/618516 . The manuscript itself has not been read.",
+  "quote": "Elenca i libri restituiti da [Charles Frederick] Molini.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/0157d745",
+  "name": "Astra",
+  "posted": "2026-12-14"
+}

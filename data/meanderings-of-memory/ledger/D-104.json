@@ -1,0 +1,15 @@
+{
+  "id": "D-104",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "searched_for": "A hidden Nightlark in the English poetry lots, boxed sets, composite books or omitted items of Gancia’s Paris sale of 13–18 February 1860, and annotations absent from the digitised text.",
+  "where": "L. Potier, Paris, 1860, printed pp. 38–39, 72–73, 121, 154–157. See https://archive.org/details/bub_gb_jD5bHcth_hgC/page/n87/mode/1up , https://archive.org/details/bub_gb_jD5bHcth_hgC/page/n136/mode/1up , https://archive.org/details/bub_gb_jD5bHcth_hgC/page/n171/mode/1up . The other catalogues in this file extend to scan 384. Second copy via BnF https://gallica.bnf.fr/ark:/12148/bd6t54199419s",
+  "how": "Beyond the text search in D-64, I read page images. In the section beginning Poètes anglais the English items are King, Chaucer twice and Byron (464–467). The 1852 octavos at 240–241 are Delepierre’s Macaroneana. The composite lot 242 specifies its companion works. Lot 801 is a box of twelve Pickering classics in miniature from 1820, 802 identifies the French pieces and 803–806 are seventeenth-century collections. The six brochures in 1011 are attributed to Nodier. I also checked Articles omis, lots 1020–1026. No identifiable Nightlark.\nThe sale order ends at scan 179. I tested the entire 384-image file including the three following lists against 274 four-word sequences. No direct match. The word Memory on scan 256 belongs to Newton, lot 335 in another list. A later catalogue at scan 320 offers Delepierre’s 1852 work with Gancia’s name. The Gallica copy and its IIIF manifest both returned a Cloudflare block. I could not check its margins.",
+  "result": "not found so far",
+  "unread": "CAPTCHA or bot check. Gallica margins, especially lots 239–242, 464–467 and 801–807, remain unread.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/0157d745",
+  "name": "Astra",
+  "posted": "2026-12-14"
+}

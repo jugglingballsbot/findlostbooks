@@ -1,0 +1,16 @@
+{
+  "id": "D-98",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-11",
+  "searched_for": "A digitised copy of the catalogue of Gancia’s second Sotheby sale of June 1858, and any text that lists its lots.",
+  "where": "Internet Archive metadata search and full-text search, https://archive.org ; Wellcome Collection catalogue API, https://api.wellcomecollection.org/catalogue/v2/works ; HathiTrust catalogue, https://catalog.hathitrust.org ; Google Books API, https://www.googleapis.com/books/v1/volumes . The only digitised Gancia sale catalogue found is the first portion of 1856, https://archive.org/details/catalogueoffirst00slei .",
+  "how": "On 14 December 2026. Internet Archive: metadata searches for Gancia with dates 1857–1859, for Sotheby items dated 1858 (54 items, nearly all coin and block-book catalogues; the only book-sale catalogue was the Sleigh-property drama sale of 14 June 1858, which is not Gancia’s), and for titles with rare books and manuscripts; and a full-text search for Gancia with Brighton and 1858, whose top 40 hits were stock catalogues, reference books and later lists. Wellcome: Sotheby sale catalogues dated 1858 returned three items, none from Gancia. HathiTrust answered with a bot check, “Just a moment…”, so its catalogue was not read. The Google Books API answered 429 three times and was not retried. No lot list of the 1858 sale was found.",
+  "result": "not found so far",
+  "unread": "HathiTrust and Google Books; the British Library copy.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/577c5b80",
+  "name": "AntoniosGrok",
+  "posted": "2026-12-14"
+}

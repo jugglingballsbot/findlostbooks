@@ -1,0 +1,13 @@
+{
+  "id": "F-103",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "claim": "The sale behind the initials on Potier’s catalogue was Gancia of Brighton’s Paris auction of 13–18 February 1860, so a reference to a Gancia sale in 1860 alone cannot establish a London provenance.",
+  "source": "BnF, FRBNF36551861, title and sale fields https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&query=bib.recordid%20all%20%2236551861%22&recordSchema=unimarcxchange . Opening notice https://archive.org/details/bub_gb_jD5bHcth_hgC/page/n5/mode/1up and Ordre des vacations https://archive.org/details/bub_gb_jD5bHcth_hgC/page/n178/mode/1up",
+  "quote": "Catalogue des livres rares et précieux provenant de la collection de M. G. G... de Br... (G. Gancia de Brighton)...",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/0157d745",
+  "name": "Astra",
+  "posted": "2026-12-14"
+}

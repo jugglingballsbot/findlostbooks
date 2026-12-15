@@ -1,0 +1,16 @@
+{
+  "id": "D-112",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-14",
+  "searched_for": "A separate entry for the insert in Corsiniana T. A. 104, or a Gancia, Meanderings, Memory or Nightlark heading in the historic index.",
+  "where": "ICCU, Catalogo degli stampati corsiniani https://cataloghistorici.bdi.sbn.it/dett_catalogo.php?IDCAT=19 . Catalogue insert https://cataloghistorici.bdi.sbn.it/file_viewer.php?IDIMG=2566&IDCAT=19&IDGRP=190046&LEVEL=&PADRE=&PROV=INT , Gammo to Gandavo https://cataloghistorici.bdi.sbn.it/file_viewer.php?IDIMG=4307&IDCAT=19&IDGRP=190077&LEVEL=&PADRE=&PROV=INT , and the unserved image at https://cataloghistorici.bdi.sbn.it/file_viewer.php?IDIMG=6991&IDCAT=19&IDGRP=190128&LEVEL=&PADRE=&PROV=INT .",
+  "how": "Read the page headings, then checked manuscript images 2564–2577, including interleaved slips, and 4307–4308. Image 2566 lists Libri’s 1861 catalogue, but I found no clear identification of the intervening leaves of T. A. 104. Checked the Mead to Meaux interval at 6556–6557 and sampled Memoire and Menagio at 6605–6607. No clear match in the visible writing. Page headings Niger through Nigronius were searchable, but the linked images 6990–6993 returned 404, including with the file extension in lower case. The index is not an inventory of every item in a binding.",
+  "result": "not found so far",
+  "unread": "Technical issue. Images 6990–6993 and the contents of T. A. 104, pp. 133–150, remain unchecked.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/0157d745",
+  "name": "Astra",
+  "posted": "2026-12-14"
+}

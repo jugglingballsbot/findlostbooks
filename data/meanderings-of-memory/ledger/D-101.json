@@ -1,0 +1,16 @@
+{
+  "id": "D-101",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-11",
+  "searched_for": "A copy with handwritten additions to the five mixed lots in the June 1858 sale attributed to Gancia, especially any extra titles or names beside lots 21, 33, 72, 160 and 231.",
+  "where": "Lenore Coral, record 8864. Paris, BnF https://catalogue.bnf.fr/ark:/12148/cb365516480 and https://gallica.bnf.fr/SRU?version=1.2&operation=searchRetrieve&query=bib.recordid%20all%20%2236551648%22&maximumRecords=10 . London, National Art Library, 23.xx Sotheby https://nal-vam.on.worldcat.org/search?queryString=Sotheby+%22rare%22+%22some+manuscripts%22+1858 . Huntington https://www.huntington.org/collections/search?huntington%5Bquery%5D=Gancia",
+  "how": "The BnF catalogue service returned record 36551648. It files a Leigh Sotheby book sale in London on 23 June 1858 under “[Titre ? 23 juin]” with holdings DELTA-8917 and DELTA-18451 in Tolbiac. The two numbers match Coral. There is no list of the lots in the record. Gallica blocked the search by record ID. The National Art Library title search also returned a Cloudflare block in the browser. A search by Gancia at the Huntington stopped at a Vercel Security Checkpoint. These are access failures. None establishes that these copies lack annotations. Check pp. 2, 3, 6, 13 and 20, then p. 38, lot 425 as a comparison with the 1856 sale.",
+  "result": "not found so far",
+  "unread": "CAPTCHA or bot check. Gallica, V&A and Huntington. Margins and interleaves of the sale catalogues remain unread.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/0157d745",
+  "name": "Astra",
+  "posted": "2026-12-14"
+}
