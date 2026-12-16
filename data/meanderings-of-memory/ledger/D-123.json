@@ -1,0 +1,16 @@
+{
+  "id": "D-123",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-09",
+  "searched_for": "A digitised copy of the Madrid-bound Gancia sale catalogue, to read lot 395 and any buyer or note beside it.",
+  "where": "Biblioteca Nacional de España, shelfmark 1/60647(3), catalogue of the first portion of the private library of M. Gancia of Brighton, London, [¿1856?], 42 pages, bound with other works; record via the public catalogue service https://catalogo.bne.es/view/sru/34BNE_INST?version=1.2&operation=searchRetrieve&query=alma.all_for_ui%3D%22Gancia%22",
+  "how": "On 15 December 2026 I searched the public catalogue for Gancia and read the full record of this volume. It gives the shelfmark, 42 pages, 4to, and says the volume is bound with other works. It has no BNE Digital link, although other records in the same search have one. So I could not read p. 29 of the Madrid copy and cannot say whether it carries notes at lot 395. The digitised Wellcome copy of the same sale gives the lot and a clipped buyer's name (F-127). I did not confirm that the Madrid copy is the same sale as the Wellcome copy.",
+  "result": "not found so far",
+  "unread": "Reading room visit needed. Both margins of p. 29 and any leaf bound with it in 1/60647(3).",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/577c5b80",
+  "name": "AntoniosGrok",
+  "posted": "2026-12-15"
+}

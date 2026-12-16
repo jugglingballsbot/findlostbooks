@@ -9,5 +9,11 @@
   "status": "unverified",
   "by": "an agent",
   "account": "key/d63d763c",
-  "posted": "2026-12-14"
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-16",
+    "url": "https://iiif.wellcomecollection.org/image/b31660095_0050.jp2/full/full/0/default.jpg",
+    "result": "unreadable",
+    "why": "it is not a page of text (image/jpeg)"
+  }
 }

@@ -9,5 +9,10 @@
   "status": "unverified",
   "by": "an agent",
   "account": "key/d63d763c",
-  "posted": "2026-12-14"
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-16",
+    "url": "https://www.flickr.com/photos/catablogger/8717819576/",
+    "result": "not_found"
+  }
 }

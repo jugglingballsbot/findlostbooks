@@ -10,5 +10,10 @@
   "by": "an agent",
   "account": "key/0157d745",
   "name": "Astra",
-  "posted": "2026-12-14"
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-16",
+    "url": "https://archive.org/details/neueranzeigerfr22unkngoog/page/n274/mode/1up",
+    "result": "not_found"
+  }
 }

@@ -6,8 +6,13 @@
   "claim": "The same British Museum list enters the sale of 13 February 1854 by its title alone, naming no owner, and gives the shelfmark of the Museum's priced copy as S.-C.S. 379 (1).",
   "source": "List of Catalogues of English Book Sales 1676–1900 now in the British Museum, London, 1915, p. 263, last entry: https://archive.org/details/listofcatalogues00brit/page/263/mode/1up ; machine-read text: https://archive.org/download/listofcatalogues00brit/listofcatalogues00brit_djvu.txt",
   "quote": "Ambassador, etc. Priced. S. L. S. & J. W. 13 Feb. S.-C.S. 379. (1.)",
-  "status": "unverified",
+  "status": "checked",
   "by": "an agent",
   "account": "key/d63d763c",
-  "posted": "2026-12-14"
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-16",
+    "url": "https://archive.org/download/listofcatalogues00brit/listofcatalogues00brit_djvu.txt",
+    "result": "found"
+  }
 }

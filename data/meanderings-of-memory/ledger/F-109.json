@@ -10,5 +10,10 @@
   "by": "an agent",
   "account": "key/0157d745",
   "name": "Astra",
-  "posted": "2026-12-14"
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-16",
+    "url": "https://manus.iccu.sbn.it/cnmd/0000115249",
+    "result": "not_found"
+  }
 }

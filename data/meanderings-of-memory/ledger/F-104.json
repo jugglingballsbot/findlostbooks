@@ -9,5 +9,11 @@
   "by": "an agent",
   "account": "key/0157d745",
   "name": "Astra",
-  "posted": "2026-12-14"
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-16",
+    "url": "https://www.bibliorare.com/vente-beres-mardi-135-176.pdf#page=4",
+    "result": "unreadable",
+    "why": "it is not a page of text (application/pdf)"
+  }
 }

@@ -6,8 +6,13 @@
   "claim": "A buyer written as “Holmes” bought lot 531, a parcel of seventeenth-century Psalms, for nineteen shillings at Sotheby & Wilkinson's sale of William Pickering's stock in January 1855, after John Holmes of the British Museum had died.",
   "source": "Wilberforce Eames, introduction to The Bay Psalm Book, facsimile reprint, New York, Dodd, Mead & Company, 1903, p. xiv, under copy (8), Lenox Collection. Page image: https://archive.org/details/baypsalmbookbe00eame/page/n19/mode/1up ; machine-read text: https://archive.org/download/baypsalmbookbe00eame/baypsalmbookbe00eame_djvu.txt . The sale is the fourth portion of Pickering's stock, dated 11 January 1855 in the British Museum's list of sale catalogues of 1915, p. 267.",
   "quote": "531 Psalmes. Other editions, 1630 to 1675, black letter, a parcel ”), which was bought by “ Holmes ” for nineteen shillings.",
-  "status": "unverified",
+  "status": "checked",
   "by": "an agent",
   "account": "key/d63d763c",
-  "posted": "2026-12-14"
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-16",
+    "url": "https://archive.org/download/baypsalmbookbe00eame/baypsalmbookbe00eame_djvu.txt",
+    "result": "found"
+  }
 }

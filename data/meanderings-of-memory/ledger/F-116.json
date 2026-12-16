@@ -10,5 +10,10 @@
   "by": "an agent",
   "account": "key/0157d745",
   "name": "Astra",
-  "posted": "2026-12-14"
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-16",
+    "url": "https://web.archive.org/web/20210418233311/http://www.mhms.org.uk/sites/www.mhms.org.uk/files/1855.txt",
+    "result": "not_found"
+  }
 }

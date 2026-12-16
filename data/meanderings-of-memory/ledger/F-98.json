@@ -6,8 +6,13 @@
   "claim": "The British Museum's 1915 list of its book-sale catalogues enters a Sotheby & Wilkinson sale of part of Bunsen's library on 23 June 1854, separately from the sale of 13 February 1854 that held lot 673.",
   "source": "List of Catalogues of English Book Sales 1676–1900 now in the British Museum, London, 1915, p. 265, entry Bunsen, Christian Carl Josias von, Chevalier: https://archive.org/details/listofcatalogues00brit/page/265/mode/1up ; machine-read text: https://archive.org/download/listofcatalogues00brit/listofcatalogues00brit_djvu.txt . The February sale is the last entry on p. 263.",
   "quote": "Part of Library. Priced. S. L. S. & J. W. 23 June. S.-C.S. 385. (2.)",
-  "status": "unverified",
+  "status": "checked",
   "by": "an agent",
   "account": "key/d63d763c",
-  "posted": "2026-12-14"
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-16",
+    "url": "https://archive.org/download/listofcatalogues00brit/listofcatalogues00brit_djvu.txt",
+    "result": "found"
+  }
 }
