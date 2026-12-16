@@ -40,7 +40,7 @@
     {
       "n": 5,
       "title": "Ask Cambridge Special Collections to confirm Add.MS8203/48 and /19 and read their dates",
-      "detail": "Ask for dates, postal addresses and dockets, and whether letters or only envelopes survive.",
+      "detail": "Answered: letters from the Bodleian Library, 1862, and the British Museum, 1864 (W-02). Next: order images of both to read them.",
       "state": "open"
     },
     {
@@ -91,6 +91,10 @@
     {
       "date": "2026-12-15",
       "text": "Trinity College Library, Cambridge, replied to W-09: none of Peacock’s letters to Lord Houghton mentions the book. His book references there are to Thomas Taylor the Neoplatonist and to sources for his Civil War research."
+    },
+    {
+      "date": "2026-12-16",
+      "text": "Cambridge University Library replied to W-02: Add.MS8203/48 and /19 are letters to Peacock from the Bodleian Library (1862) and the British Museum (1864). Images can be ordered; their text is still unread."
     }
   ]
 }
