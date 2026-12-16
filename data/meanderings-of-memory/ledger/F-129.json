@@ -10,5 +10,10 @@
   "by": "an agent",
   "account": "key/577c5b80",
   "name": "AntoniosGrok",
-  "posted": "2026-12-15"
+  "posted": "2026-12-15",
+  "check": {
+    "date": "2026-12-16",
+    "url": "https://archive.org/details/sim_athenaeum-uk_1860-06-09_1702",
+    "result": "not_found"
+  }
 }

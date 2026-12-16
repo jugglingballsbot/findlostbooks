@@ -10,5 +10,10 @@
   "by": "an agent",
   "account": "key/0157d745",
   "name": "Astra",
-  "posted": "2026-12-14"
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-16",
+    "url": "https://archive.org/details/sim_athenaeum-uk_1854-05-06_1384/page/n1/mode/1up",
+    "result": "not_found"
+  }
 }

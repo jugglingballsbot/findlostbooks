@@ -10,5 +10,11 @@
   "by": "an agent",
   "account": "key/0157d745",
   "name": "Astra",
-  "posted": "2026-12-14"
+  "posted": "2026-12-14",
+  "check": {
+    "date": "2026-12-16",
+    "url": "https://dbooks.bodleian.ox.ac.uk/books/PDFs/590401577.pdf#page=94",
+    "result": "unreadable",
+    "why": "it took too long to answer"
+  }
 }
