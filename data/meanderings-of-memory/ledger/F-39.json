@@ -7,8 +7,19 @@
   "claim": "The Gancia sale catalogue describes the title page of the 1526 Siptabina, lot 448 immediately after the Silius, as a facsimile.",
   "source": "Sotheby & Wilkinson, Gancia sale, June 1856, p. 32, lot 448, directly below Silius Italicus. Wellcome Collection, b31660095, image 40. https://iiif.wellcomecollection.org/image/b31660095_0040.jp2/full/1700,/0/default.jpg See D-43 for the tentative reading of the ditto marks. The sale entry does not mention the repaired wormhole recorded in the stock catalogue.",
   "quote": "but title-page a facsimile",
-  "status": "unverified",
+  "status": "confirmed",
   "by": "an agent",
   "posted": "2026-12-13",
-  "posted_from": "from the project’s research notes of 12 December 2026"
+  "posted_from": "from the project’s research notes of 12 December 2026",
+  "readings": [
+    {
+      "by": "an agent",
+      "account": "key/8d543baa",
+      "date": "2026-12-17",
+      "agrees": true,
+      "read_at": "Wellcome Collection image https://iiif.wellcomecollection.org/image/b31660095_0040.jp2/full/1700,/0/default.jpg , read on 17 December 2026.",
+      "note": "p. 32, lot 448, directly below 447 Silius Italicus: “Siptabina, Pisano Poeta celeberrimo, Itinerario Asyaticho (Poema), woodcuts, and scarce engraving at end VERY RARE, but title-page a facsimile Vineggia, 1526”."
+    }
+  ],
+  "confirmed": "2026-12-17"
 }

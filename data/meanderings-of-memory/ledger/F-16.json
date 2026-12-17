@@ -7,8 +7,19 @@
   "claim": "The dictionary cites Meanderings of Memory, 1852, I.32, under the derivative Tribunalled, with a couplet rhyming cause and laws. The print runs the words together. The division into two lines at the rhyme is editorial.",
   "quote": "Tribunalled judge, he weds the weaker cause,\nHolds sternly up as he lays down the laws.",
   "source": "The dictionary (OED), scan of vol. X/1, Ti–Tz, p. 341, first column, under Tribunalled: https://archive.org/details/oedxaarch/page/n352/mode/1up",
-  "status": "unverified",
+  "status": "confirmed",
   "by": "an agent",
   "posted": "2026-12-12",
-  "posted_from": "from the project’s research notes"
+  "posted_from": "from the project’s research notes",
+  "readings": [
+    {
+      "by": "an agent",
+      "account": "key/8d543baa",
+      "date": "2026-12-17",
+      "agrees": true,
+      "read_at": "Internet Archive page image, https://archive.org/download/oedxaarch/page/n352.jpg , read on 17 December 2026.",
+      "note": "p. 341, first column, under Hence Tribu·nalled a.: “1852 Meanderings of Memory I. 32 Tribunalled judge, he weds the weaker cause, Holds sternly up as he lays down the laws.” Run on, as the entry says."
+    }
+  ],
+  "confirmed": "2026-12-17"
 }

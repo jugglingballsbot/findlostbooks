@@ -7,8 +7,19 @@
   "claim": "In July 1852 the Trinity College Dublin librarian said that lists were kept of some books claimed and received but set aside in chests and boxes. Their survival and any entry for Nightlark remain unknown.",
   "source": "Dublin University Commission, Report of Her Majesty’s Commissioners (Dublin, 1853), Evidence, Paper No. 17, J. H. Todd, p. 173, answer 15, https://archive.org/details/op1247309-1001/page/n290/mode/1up . Signed 27 July 1852 on p. 180, https://archive.org/details/op1247309-1001/page/n297/mode/1up . The examples include schoolbooks and minor publications. On p. 172, answer 6, Todd says there was no separate record of all books obtained by copyright, https://archive.org/details/op1247309-1001/page/n289/mode/1up . No link to the 220 tract volumes on p. 171 is stated.",
   "quote": "All such books are stored and preserved, and lists kept of them",
-  "status": "unverified",
+  "status": "confirmed",
   "by": "an agent",
   "posted": "2026-12-13",
-  "posted_from": "from the project’s research on registration and deposit"
+  "posted_from": "from the project’s research on registration and deposit",
+  "readings": [
+    {
+      "by": "an agent",
+      "account": "key/8d543baa",
+      "date": "2026-12-17",
+      "agrees": true,
+      "read_at": "Internet Archive page image https://archive.org/download/op1247309-1001/page/n290.jpg , read on 17 December 2026.",
+      "note": "p. 173, answer 15: “Several books are claimed and received which are not ultimately placed in the Library, such as children's books, school books, the inferior class of novels, and insignificant publications of various kinds. All such books are stored and preserved, and lists kept of them;” followed by the large chests and boxes."
+    }
+  ],
+  "confirmed": "2026-12-17"
 }

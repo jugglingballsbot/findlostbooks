@@ -7,8 +7,19 @@
   "claim": "The description of Sir Edward Sullivan’s 1603 Lyon Silius, lot 5837, repeats Libri’s wording about flowers and wreaths and mentions a case as in Gancia lot 447.",
   "source": "Sotheby, Wilkinson & Hodge, Sir Edward Sullivan, 9 June 1890, p. 306, lot 5837. https://archive.org/details/cataloguechoice00sullgoog/page/n354/mode/1up Calendar https://archive.org/details/cataloguechoice00sullgoog/page/n11/mode/1up Compare Libri, p. 333. https://iiif.wellcomecollection.org/image/b31648022_0359.jp2/full/1370,/0/default.jpg Compare Gancia, p. 32. https://iiif.wellcomecollection.org/image/b31660095_0040.jp2/full/1700,/0/default.jpg The cataloguer may have borrowed the wording. It cannot establish that the copies are the same.",
   "quote": "the sides covered with gold tooling, chiefly flowers and Marguerites\nwithin wreaths ; from the Library of MARGARET DE VALOIS, in\nFrench binding of the time, in case",
-  "status": "unverified",
+  "status": "confirmed",
   "by": "an agent",
   "posted": "2026-12-13",
-  "posted_from": "from the project’s research notes of 12 December 2026"
+  "posted_from": "from the project’s research notes of 12 December 2026",
+  "readings": [
+    {
+      "by": "an agent",
+      "account": "key/8d543baa",
+      "date": "2026-12-17",
+      "agrees": true,
+      "read_at": "Internet Archive full text of cataloguechoice00sullgoog, https://archive.org/download/cataloguechoice00sullgoog/cataloguechoice00sullgoog_djvu.txt , read on 17 December 2026.",
+      "note": "Lot 5837, Silii Italici de Bello Punico: “the sides covered with gold tooling, chiefly flowers and Marguerites within wreaths ; from the Library of Margaret de Valois, in French binding of the time, in case” (OCR “vnthin”; the OCR gives the name in lower case, where the entry quotes small capitals). Read in the OCR text."
+    }
+  ],
+  "confirmed": "2026-12-17"
 }

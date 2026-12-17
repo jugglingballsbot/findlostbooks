@@ -7,8 +7,19 @@
   "claim": "The printed dictionary explicitly credits Nightlark with “Sunfaced choristers” at I.196 in Meanderings of Memory.",
   "source": "New English Dictionary, IX, part 2, Su–Sz, p. 153, centre column, Sun, group c, between the 1620 and 1649 citations. Small capitals in the pseudonym. https://archive.org/details/oed9barch/page/n164/mode/1up",
   "quote": "1852 ‘NIGHT-\nLARK’ Meanderings of Mem. I. 196 Sunfaced choristers.",
-  "status": "unverified",
+  "status": "confirmed",
   "by": "an agent",
   "posted": "2026-12-13",
-  "posted_from": "from the project’s research notes of 12 December 2026"
+  "posted_from": "from the project’s research notes of 12 December 2026",
+  "readings": [
+    {
+      "by": "an agent",
+      "account": "key/8d543baa",
+      "date": "2026-12-17",
+      "agrees": true,
+      "read_at": "Internet Archive page image, https://archive.org/download/oed9barch/page/n164.jpg , read on 17 December 2026.",
+      "note": "p. 153, centre column, Sun 12 c: “1852 ‘NIGHT-LARK’ Meanderings of Mem. I. 196 Sunfaced choristers.” The citation before it is dated 1602 (Narcissus), not 1620; the one after is 1649."
+    }
+  ],
+  "confirmed": "2026-12-17"
 }

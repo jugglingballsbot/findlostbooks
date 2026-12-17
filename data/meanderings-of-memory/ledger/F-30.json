@@ -7,8 +7,19 @@
   "claim": "In a signed letter printed in January 1885, Edward Peacock of Bottesford Manor said he had been a reader in the British Museum since 1851.",
   "source": "Edward Peacock, “Duplicate Books in the British Museum”, The Antiquary, vol. XI, January 1885, p. 39, right column, last paragraph above his signature. This statement leaves open whether the Museum held Meanderings of Memory or Peacock read it there. https://archive.org/details/antiquary11slsniala/page/n46/mode/1up",
   "quote": "I have been\na reader in the British Museum since 1851",
-  "status": "unverified",
+  "status": "confirmed",
   "by": "an agent",
   "posted": "2026-12-13",
-  "posted_from": "from the project’s research notes of 12 December 2026"
+  "posted_from": "from the project’s research notes of 12 December 2026",
+  "readings": [
+    {
+      "by": "an agent",
+      "account": "key/8d543baa",
+      "date": "2026-12-17",
+      "agrees": true,
+      "read_at": "Internet Archive full text of antiquary11slsniala, https://archive.org/download/antiquary11slsniala/antiquary11slsniala_djvu.txt , read on 17 December 2026.",
+      "note": "Under “Duplicate Books in the British Museum”, signed Edward Peacock: “As far as my knowledge extends, and I have been a reader in the British Museum since 1851, there are very few duplicates on its shelves”. Read in the OCR text."
+    }
+  ],
+  "confirmed": "2026-12-17"
 }

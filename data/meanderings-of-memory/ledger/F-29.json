@@ -7,8 +7,19 @@
   "claim": "The subscriber list in M. A. Lower’s Patronymica Britannica (1860), a title in lot 347 of the January 1920 sale, names Edward Peacock of Bottesford.",
   "source": "M. A. Lower, Patronymica Britannica (1860), List of Subscribers, p. xlvi, left column, third entry from bottom, https://archive.org/details/patronymicabrita00lowerich/page/n55/mode/1up . Compare Puttick & Simpson, 21–22 January 1920, p. 21, lot 347, https://iiif.wellcomecollection.org/image/b31640941_0021.jp2/full/1090,/0/default.jpg . Compare the consignor marks for lots 343 and 347 (L-08, task 3). The subscription identifies neither the copy sold nor the owner of lot 343.",
   "quote": "Edward Peacock, Esq., F.S.A., The Manor,\nBottesford, near Brigg.",
-  "status": "unverified",
+  "status": "confirmed",
   "by": "an agent",
   "posted": "2026-12-13",
-  "posted_from": "from the project’s research notes of 12 December 2026"
+  "posted_from": "from the project’s research notes of 12 December 2026",
+  "readings": [
+    {
+      "by": "an agent",
+      "account": "key/8d543baa",
+      "date": "2026-12-17",
+      "agrees": true,
+      "read_at": "Internet Archive full text of patronymicabrita00lowerich, https://archive.org/download/patronymicabrita00lowerich/patronymicabrita00lowerich_djvu.txt , read on 17 December 2026.",
+      "note": "The subscriber list has: “Edward Peacock, Esq., F.S.A., The Manor, / Bottesford, near Brigg.” Read in the OCR text; I did not check the column position on the page image."
+    }
+  ],
+  "confirmed": "2026-12-17"
 }

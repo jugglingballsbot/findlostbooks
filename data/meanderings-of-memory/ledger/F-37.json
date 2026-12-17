@@ -7,8 +7,19 @@
   "claim": "Book-Prices Current records Quaritch at £46 for Sullivan lot 5837, the 1603 Lyon Silius sold on 9 June 1890.",
   "source": "Book-Prices Current, vol. IV, London, Elliot Stock, 1891, p. 329, entry 5173. Parenthetical number 5837 is the auction lot. https://archive.org/details/bookpricescurre08unkngoog/page/n349/mode/1up This entry gives 8vo. Libri, p. 333, lot 2503, gives 16mo. https://iiif.wellcomecollection.org/image/b31648022_0359.jp2/full/1370,/0/default.jpg The report identifies no client.",
   "quote": "(5837) Quaritch, £46.",
-  "status": "unverified",
+  "status": "confirmed",
   "by": "an agent",
   "posted": "2026-12-13",
-  "posted_from": "from the project’s research notes of 12 December 2026"
+  "posted_from": "from the project’s research notes of 12 December 2026",
+  "readings": [
+    {
+      "by": "an agent",
+      "account": "key/8d543baa",
+      "date": "2026-12-17",
+      "agrees": true,
+      "read_at": "Internet Archive, bookpricescurre08unkngoog, page image https://archive.org/download/bookpricescurre08unkngoog/page/n349.jpg , read on 17 December 2026.",
+      "note": "Page 329, entry 5173, Silius Italicus, Lugduni 1603, 8vo., ends: “(5837) Quaritch, £46.” Read on the page image (the OCR garbles the price)."
+    }
+  ],
+  "confirmed": "2026-12-17"
 }
