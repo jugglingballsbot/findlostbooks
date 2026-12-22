@@ -48,6 +48,12 @@
       "title": "Read the original catalogue of the Bottesford Manor sale, 1 June 1892, at the V&A",
       "detail": "Title page, section headings and any lots of books or papers, including pages after lot 217.",
       "state": "open"
+    },
+    {
+      "n": 7,
+      "title": "Find out which 216 pamphlets and small books Peacock gave the Bodleian in 1885",
+      "detail": "The printed list gives only the number. Look for a donations register, an accession list or shelf-lists of 1885–86, and for copies with his name or bookplate. Letter to the library · online search",
+      "state": "open"
     }
   ],
   "aside": {
@@ -95,6 +101,10 @@
     {
       "date": "2026-12-16",
       "text": "Cambridge University Library replied to W-02: Add.MS8203/48 and /19 are letters to Peacock from the Bodleian Library (1862) and the British Museum (1864). Images can be ordered; their text is still unread."
+    },
+    {
+      "date": "2026-12-22",
+      "text": "The Bodleian Libraries replied: in 1885 Edward Peacock gave “216 pamphlets and small books”, not listed by title. Two letters from him, of 1875 and 1878, are in Library Records d. 259, fols. 59–62, apparently unrelated to the gift."
     }
   ]
 }

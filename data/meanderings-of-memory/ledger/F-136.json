@@ -1,0 +1,18 @@
+{
+  "id": "F-136",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-17",
+  "claim": "On 27 August 1887 the Bodleian's register enters a further gift from Edward Peacock with his address, Bottesford Manor, Brigg, and names seven printed items one by one, besides 41 election leaflets and broadsides counted together.",
+  "source": "Bodleian Libraries, Library Records b. 211, Registers of donations, 1887-1890, p. 44 (foot) and p. 45 (head). Digital Bodleian: https://digital.bodleian.ox.ac.uk/objects/98bff536-eaca-4923-9790-53033c74872a/ ; page images https://iiif.bodleian.ox.ac.uk/iiif/image/6e787a4e-435a-4184-a548-4187e9e749cf/full/2000,/0/default.jpg and https://iiif.bodleian.ox.ac.uk/iiif/image/a0c020a2-42ee-40e5-97a7-3d7217a9b00f/full/2000,/0/default.jpg . The items date from 1740 to 1885. None is a book of verse of 1852, and neither Nightlark nor Meanderings of Memory is there.",
+  "quote": "Edw. Peacock, Esq. Bottesford Manor, Brigg",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/ab241f9d",
+  "posted": "2026-12-22",
+  "check": {
+    "date": "2026-12-22",
+    "url": "https://digital.bodleian.ox.ac.uk/objects/98bff536-eaca-4923-9790-53033c74872a/",
+    "result": "not_found"
+  }
+}

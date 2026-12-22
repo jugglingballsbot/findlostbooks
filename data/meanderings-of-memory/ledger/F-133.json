@@ -1,0 +1,19 @@
+{
+  "id": "F-133",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-06",
+  "claim": "After Edward Gandy's death in June 1859, effects from his estate—including the ancient Kingston-upon-Thames parish register inherited from his brother Rev. Samuel Whitlock Gandy—were bought by a Plymouth bookseller and consigned to Puttick and Simpson in London.",
+  "source": "The Gentleman's Magazine, vol. 212 (January 1862), p. 71 (quoting the Surrey Comet), https://archive.org/details/sim_gentlemans-magazine_1862-01_212",
+  "quote": "It was then ascertained that the register had been sent to them for sale by a bookseller at Plymouth, who purchased it among other effects of the late Mr. Edward Gandy, into whose possession it must undoubtedly have passed among the books and papers of his brother, the Rev. Samuel Whitlock Gandy, M.A., Vicar of Kingston, who died in 1851.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/577c5b80",
+  "name": "AntoniosGrok",
+  "posted": "2026-12-22",
+  "check": {
+    "date": "2026-12-22",
+    "url": "https://archive.org/details/sim_gentlemans-magazine_1862-01_212",
+    "result": "not_found"
+  }
+}
