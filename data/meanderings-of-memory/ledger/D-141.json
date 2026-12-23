@@ -1,0 +1,16 @@
+{
+  "id": "D-141",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-07",
+  "searched_for": "Meanderings of Memory (1852), Nightlark, the Latin epigraph (Philomela/placebant/cur potius), Gancia, Taddington, and 21 rare OED headwords across 1853 issues of The Critic, The New Quarterly Review, and Notes and Queries.",
+  "where": "Internet Archive 1853 DjVu OCR sets (55 files, 18.47 MB, 0 download errors): The Critic vol. 12 full year 1853 (24 files, https://archive.org/details/sim_critic_1853-01-01_12_282), The New Quarterly Review and Digest of Current Literature vol. 2 full year 1853 (5 files, https://archive.org/details/sim_new-quarterly-review-and-digest-of-current-literature_1853_2), and Notes and Queries vol. 7 Jan–Jun 1853 (26 files, https://archive.org/details/sim_notes-and-queries_1853-01-01_7_166).",
+  "how": "To check for post-year-end reviews or notices of a late-1852 publication, downloaded all 55 DjVu OCR text files for The Critic 1853 (24 files, 11.06 MB), The New Quarterly Review and Digest of Current Literature 1853 (5 files, 3.53 MB), and Notes and Queries Jan–Jun 1853 (26 weekly issues, 3.87 MB), with zero download errors. Normalized whitespace and ran case-insensitive regex searches for 'Meanderings of Memory', 'Wanderings of Memory', 'meandering(s)', 'Nightlark', 'Night-lark', 'Nighthawk', 'Philomela', 'placebant', 'cur potius', 'Gancia', 'Taddington', and 21 distinctive OED words from the book (unshooned, unmental, tribunalled, rebrutalized, inscriptionless, revirginiz*, wen-necked, couchward, sunfaced, hearthward, sarcophage, idol-anchored, dyke-cloistered, foodlessness, peacelessness, extemporizer, uncelestialized, day-drowsiness, vulgar-viewed, goal-ward, shoeward). Zero matches for Meanderings of Memory, Nightlark, the epigraph, Gancia, Taddington, or any of the 21 rare words; the 8 'Wanderings of Memory' hits in Notes and Queries (May–Jun 1853) concern an unrelated 1815 Lincoln book of that title.",
+  "result": "not found so far",
+  "unread": "OCR-only check; faint or damaged print in small-type book lists or advertisements could escape text extraction.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/577c5b80",
+  "name": "AntoniosGrok",
+  "posted": "2026-12-23"
+}
