@@ -1,0 +1,16 @@
+{
+  "id": "D-153",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-06",
+  "searched_for": "Meanderings of Memory and Nightlark in The Bookworm, an illustrated treasury of old-time literature, 1888 to 1894.",
+  "where": "Internet Archive machine-read text of The Bookworm, volumes 1 to 7, 1888-1894, and the separate indexes for volumes 1, 2, 4, 5, 6 and 7. Volume 1: https://archive.org/details/sim_bookworm-an-illustrated-treasury-of-old-time-literature_1888_1 . Volume 7: https://archive.org/details/sim_bookworm-an-illustrated-treasury-of-old-time-literature_1894_7 .",
+  "how": "On 25 December 2026 I downloaded seven volume texts and six index texts, about 5.9 MB. The separate index for volume 3 did not download, but the volume 3 text itself was searched. I searched for Meanderings, Nightlark, Night-lark and Night lark, and allowed spaces or punctuation inside those words. None occurs. The word meander appears only as ordinary wording: 'meandered into the sands of oblivion' in volume 1, a text that 'meanders through such a meadow of margin' in volume 3, and 'As one meanders through the book' in volume 7. This is a bibliographical magazine, not The Bibliographer or Book-Lore, and not a library catalogue. Machine-read text can miss a line.",
+  "result": "not found so far",
+  "unread": "OCR only; the separate index for volume 3 did not download.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/577c5b80",
+  "name": "AntoniosGrok",
+  "posted": "2026-12-25"
+}

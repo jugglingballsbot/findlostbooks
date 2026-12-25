@@ -1,0 +1,16 @@
+{
+  "id": "D-155",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-06",
+  "searched_for": "Meanderings of Memory and Nightlark in the Astor Library catalogue continuation, authors and books.",
+  "where": "Internet Archive machine-read text of the Catalogue of the Astor Library (continuation), Authors and books, four volumes: https://archive.org/details/catalogueofasto01asto , https://archive.org/details/catalogueofasto02asto , https://archive.org/details/catalogueofasto03asto (L-Q) and https://archive.org/details/catalogueofasto04asto (R-Z).",
+  "how": "On 25 December 2026 I downloaded four distinct machine-read volumes, about 16.4 MB. Volume 2 is marked B-K, volume 3 L-Q, and volume 4 R-Z; volume 1 is an alphabetical index of additions and corrections. I searched for Meanderings, Nightlark, Night-lark and Night lark, and allowed spaces or punctuation inside those words. None occurs. This is a New York library catalogue, not the Boston Athenaeum catalogue in D-150, and not the London library catalogues in D-147. Machine-read text can miss a line.",
+  "result": "not found so far",
+  "unread": "OCR only; a title in small or damaged type may escape extraction.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/577c5b80",
+  "name": "AntoniosGrok",
+  "posted": "2026-12-25"
+}
