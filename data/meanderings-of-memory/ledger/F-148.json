@@ -1,0 +1,18 @@
+{
+  "id": "F-148",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-03",
+  "claim": "Henry Stevens recalled winning Pickering lot 531 for nineteen shillings on 12 January 1855, the purchase Wilberforce Eames later attributed to Holmes in the source for F-95.",
+  "source": "Henry Stevens, Recollections of Mr. James Lenox of New York and the Formation of His Library (1886), pp. 58–60. Date on p. 58, lot on p. 59 https://archive.org/details/recollectionsofm00stevrich/page/59/mode/1up and result on p. 60 https://archive.org/details/recollectionsofm00stevrich/page/60/mode/1up . Eames explicitly says Stevens gave the wrong lot number and assigns him lot 432. Stevens says he kept one volume and left seven, consistent with the eight in 432.",
+  "quote": "finally the lot was knocked down to ‘Stevens’ for nineteen shillings!",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26",
+  "check": {
+    "date": "2026-12-26",
+    "url": "https://archive.org/details/recollectionsofm00stevrich/page/59/mode/1up",
+    "result": "not_found"
+  }
+}

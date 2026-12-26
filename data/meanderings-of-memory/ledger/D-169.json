@@ -1,0 +1,14 @@
+{
+  "id": "D-169",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-03",
+  "searched_for": "A separately catalogued copy with a legible buyer name for lot 673 at the Bodleian or Wellcome.",
+  "where": "Bodleian Library, Mus. Bibl. III. 8° 525(43), https://oxford.alma.exlibrisgroup.com/view/sru/44OXF_INST?version=1.2&operation=searchRetrieve&query=alma.PermanentCallNumber%3D%22Mus.+Bibl.+III.+8%C2%B0+525%2A%22&recordSchema=marcxml&maximumRecords=40 . Wellcome https://api.wellcomecollection.org/catalogue/v2/works?query=ambassador%20literary%20character and https://api.wellcomecollection.org/catalogue/v2/works?query=Sotheby&production.dates.from=1854-01-01&production.dates.to=1854-12-31&pageSize=100 .",
+  "how": "Looked for the Oxford shelfmark from Coral record 8013. No record was returned for part 43. The broader search returned five records for parts 12, 19, 20, 31 and 44. Searched Wellcome for ambassador literary character, then Sotheby with a production date in 1854. Both returned zero results. This checks catalogue descriptions only. It cannot exclude the sale being bound into a volume.",
+  "result": "not found",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26"
+}

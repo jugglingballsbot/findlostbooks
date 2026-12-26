@@ -1,0 +1,15 @@
+{
+  "id": "D-165",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-03",
+  "searched_for": "The London addresses and occupations of booksellers called Holmes in 1852, for comparison with the 1855 directory in F-146.",
+  "where": "The Small Edition of the Post Office London Directory, 1852. University of Leicester, Historical Directories, https://specialcollections.le.ac.uk/cdm/ref/collection/p16445coll4/id/180681 and https://leicester.contentdm.oclc.org/cdm/ref/collection/p16445coll4/id/180681 . UK Data Service study 5124, item IHR11005, https://doc.ukdataservice.ac.uk/doc/5124/mrdoc/pdf/guide.pdf .",
+  "how": "Tried the volume link, collection search and item metadata. The Leicester site displayed a Cloudflare browser check. Web searches for indexed pages did not yield the entries. The UK Data Service guide lists an OCR file, IHR11005_ocr.txt, and 941 image files. The commercial and professional section remains to be read.",
+  "result": "not found so far",
+  "unread": "CAPTCHA or bot check. Holmes entries in the 1852 Post Office London Directory, small edition.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26"
+}

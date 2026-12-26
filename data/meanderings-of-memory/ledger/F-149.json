@@ -1,0 +1,18 @@
+{
+  "id": "F-149",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-03",
+  "claim": "Puttick & Simpson advertised framed engravings alongside John Holmes’s books for 15 June 1854, a possible explanation for some of the lots beyond 348 in F-145.",
+  "source": "The Athenæum, no. 1388, 3 June 1854, p. 670, foot of right column, Puttick & Simpson notice for Thursday, June 15. https://archive.org/details/sim_athenaeum-uk_1854-06-03_1388/page/n1/mode/1up . The advertisement gives no lot numbers. It cannot tell us whether the two unnumbered pages contain books.",
+  "quote": "also several Framed Engravings, including the popular Works of Sir D. Wilkie, engraved by Raimbach and Burnet",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26",
+  "check": {
+    "date": "2026-12-26",
+    "url": "https://archive.org/details/sim_athenaeum-uk_1854-06-03_1388/page/n1/mode/1up",
+    "result": "not_found"
+  }
+}

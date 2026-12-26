@@ -1,0 +1,14 @@
+{
+  "id": "D-163",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-03",
+  "searched_for": "An account placing John Holmes of the British Museum at the Sotheby sale in February 1854, ruling out his attendance, or identifying a different Holmes there.",
+  "where": "Internet Archive, The Athenæum nos. 1380–1391, Literary Gazette nos. 1942–1953 (both 8 April–24 June 1854), The Critic nos. 313–317, Notes and Queries nos. 232–239 and bound vols. 9–12 and second series 1–2 (1854–56). Key notices at https://archive.org/details/sim_athenaeum-uk_1854-04-15_1381 and https://archive.org/details/sim_literary-gazette_1854-04-22_1944/page/n17/mode/1up and https://archive.org/details/sim_critic_1854-05-01_13_314 .",
+  "how": "Searched the OCR for Holmes with common letter substitutions, Nightlark, Meanderings of Mem-, 31 Newcastle and 31 Holywell. Read the contexts including the obituaries on 15 and 22 April and 1 May. The Athenæum describes Holmes revising a catalogue when he died. None of these notices establishes his whereabouts in February. The sale notices concern the later dispersal of his own library. The Athenæum of 27 May, p. 665, also advertises W. Holmes as a bookbinder at 195 Oxford Street, the address in F-146, without linking him to a bid. These are text searches with some image checks. OCR misses are possible.",
+  "result": "not found",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26"
+}

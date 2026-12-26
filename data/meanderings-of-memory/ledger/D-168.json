@@ -1,0 +1,15 @@
+{
+  "id": "D-168",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-03",
+  "searched_for": "An initial, account name or address for Holmes on p. 43 of the February 1854 sale and a comparison with lots 432 and 531 in January 1855.",
+  "where": "Widener Library, B 1512.42, Book and library sales catalogues. https://hollis.harvard.edu/primaws/rest/pub/pnxs/L/alma990083181570203941?vid=01HVD_INST:HVD2 and https://catalog.hathitrust.org/api/volumes/full/oclc/80524161.json . https://babel.hathitrust.org/cgi/pt?id=hvd.hnmrq9 (1854) and https://babel.hathitrust.org/cgi/pt?id=hvd.hnmrqa (1855). Google Books https://books.google.com/books?id=JLARAAAAYAAJ and https://books.google.com/books?id=9aoRAAAAYAAJ .",
+  "how": "Coral 8013 points to Harvard B1512.42. A Harvard catalogue search on B 1512.42 returned 33 records, including the incomplete series, without a separate description of this sale. HathiTrust record 009716064 labels both yearly volumes Full view. A Cloudflare check stopped the 1854 viewer. Google Books resolved the Harvard volume codes but flagged the searches within them as unusual traffic. Tried Nightlark, Meanderings and ambassador in 1854 and Psalmes in 1855. The Internet Archive catalogue returned no match for the series title limited to Sotheby or 1796–1856. Neither the inclusion of the sales in these digital volumes nor any marginal names could be checked.",
+  "result": "not found so far",
+  "unread": "CAPTCHA or bot check. Inspect the Harvard scans for lot 673 in 1854 and Pickering lots 432 and 531 in 1855.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26"
+}

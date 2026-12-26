@@ -1,0 +1,18 @@
+{
+  "id": "F-147",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-03",
+  "claim": "The Literary Gazette’s obituary of John Holmes of the British Museum says he trained in the book trade at Lepard and Harding.",
+  "source": "The Literary Gazette, no. 1944, 22 April 1854, p. 378, Topics of the Week. The paragraph naming John Holmes begins at the foot of column 2 and continues at the head of column 3. https://archive.org/details/sim_literary-gazette_1854-04-22_1944/page/n17/mode/1up . This documents his bookselling background only.",
+  "quote": "Mr. Holmes was originally a bookseller, having been brought up in the respectable house of Lepard and Harding,",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26",
+  "check": {
+    "date": "2026-12-26",
+    "url": "https://archive.org/details/sim_literary-gazette_1854-04-22_1944/page/n17/mode/1up",
+    "result": "not_found"
+  }
+}

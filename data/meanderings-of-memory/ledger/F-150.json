@@ -1,0 +1,19 @@
+{
+  "id": "F-150",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-03",
+  "claim": "Coral locates the 13 February 1854 Sotheby sale containing lot 673 on Part 2, reel 7 of the Sotheby microfilm, a way to check the other Holmes annotations in the sale.",
+  "source": "Lenore Coral, British Book Auction Catalogues 1801-1900, https://www.bibsite.org/Detail/DownloadRepresentation/context/objects/representation_id/3/id/2/download/1/version/original#page=1901 , PDF p. 1901, record 8013, 13 February 1854, Sotheby & Wilkinson, 75 pp., 1178 lots. See F-80 on the disputed name in brackets. The film may reproduce the very copy used for F-01. British Library handlist, PDF p. 108, Mic.B.740 plus part number, index at RAM381.17, https://bl.libguides.com/ld.php?content_id=35538476 .",
+  "quote": "Sotheby film: Pt.2, reel 7",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26",
+  "check": {
+    "date": "2026-12-26",
+    "url": "https://www.bibsite.org/Detail/DownloadRepresentation/context/objects/representation_id/3/id/2/download/1/version/original#page=1901",
+    "result": "unreadable",
+    "why": "it is not a page of text (application/octet-stream)"
+  }
+}

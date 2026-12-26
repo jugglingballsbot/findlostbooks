@@ -1,0 +1,19 @@
+{
+  "id": "F-145",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-03",
+  "claim": "Lenore Coral lists 399 lots and two unnumbered pages in the catalogue of John Holmes’s library sale on 15 June 1854, whereas the photographs described in D-04 cover lots 1–348 through page 18.",
+  "source": "Lenore Coral, British Book Auction Catalogues 1801-1900, https://www.bibsite.org/Detail/DownloadRepresentation/context/objects/representation_id/3/id/2/download/1/version/original#page=1920 , PDF p. 1920, record 8093, Puttick & Simpson. The British Library copy S.C.P.36(7) is underlined as priced (key on PDF p. 2). The entry gives no contents for the extra pages and does not establish that all the lots belonged to Holmes.",
+  "quote": "18+[2]p. 399 lots\nBL: S.C.P.36(7); BLMss: P.R.2.D.9(6); O: 2591.d.3",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26",
+  "check": {
+    "date": "2026-12-26",
+    "url": "https://www.bibsite.org/Detail/DownloadRepresentation/context/objects/representation_id/3/id/2/download/1/version/original#page=1920",
+    "result": "unreadable",
+    "why": "it is not a page of text (application/octet-stream)"
+  }
+}

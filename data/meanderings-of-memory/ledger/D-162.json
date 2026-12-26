@@ -1,0 +1,15 @@
+{
+  "id": "D-162",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-07",
+  "searched_for": "Page images for Meanderings of Memory and Nightlark in Trinity College Dublin’s 1872 Printed Catalogue, including the Addenda et Corrigenda.",
+  "where": "https://1872catalogue.scss.tcd.ie/ and https://www.scss.tcd.ie/misc/1872catalogueB/ . Archived introduction https://web.archive.org/web/20251010005050/https://1872catalogue.scss.tcd.ie/ . National Library of Ireland, Dublin, https://catalogue.nli.ie/Record/vtls000390945 , Main Reading Room D264, D265 and D268. Alternative searches https://catalog.hathitrust.org/Search/Home?lookfor=catalogus%20librorum%20impressorum%20dublin&searchtype=all&ft=ft and https://books.google.com/books?q=Catalogus%20librorum%20impressorum%20qui%20in%20bibliotheca%20collegii%20sacrosanctae",
+  "how": "Followed Trinity’s current and older catalogue links. Both failed at the TLS connection. The Wayback Machine supplied the introduction and search form, but its availability service showed no snapshots of the basic author searches for meadows or nightingale. Internet Archive metadata searches for Catalogus librorum impressorum and catalogues by Trinity College Dublin did not locate these volumes. Google Books and HathiTrust presented bot checks. The indexed text of the National Library of Ireland holdings table lists D264 for volume 5 (L and M), D265 for volume 6 (N to Q) and D268 for volume 9 (supplement and corrections). These are locations for a physical check, not evidence of a copy of Nightlark. Check M500–M502, N076–N078 and volume IX, pp. 219–290. The M and N ranges are estimates. No conclusion about the contents of these pages.",
+  "result": "not found so far",
+  "unread": "CAPTCHA or bot check. Google Books and HathiTrust results. Trinity’s own page images also remain unread.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "D-166",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-03",
+  "searched_for": "The contents of the last two pages of the catalogue for the John Holmes sale on 15 June 1854, especially any books beyond lot 348.",
+  "where": "Bodleian Library, Puttick & Simpson, Auction catalogues of books, https://solo.bodleian.ox.ac.uk/primaws/rest/pub/pnxs/L/alma990141129040107026?vid=44OXF_INST:SOLO holding 221930847330007026 . https://digital.bodleian.ox.ac.uk/search/?q=2591.d.3 and https://catalog.hathitrust.org/Search/Home?lookfor=catalogue%20of%20the%20library%20of%20the%20late%20John%20Holmes&type=all .",
+  "how": "Searched Oxford SOLO, Digital Bodleian and HathiTrust for 2591.d.3, the catalogue title and Puttick and Simpson 1854. SOLO lists “2951 d.3 (cat.364-376:24 Apr.1854-28 Jun.1854)” in offsite storage. Note 2951 in that record, whereas the preceding volume uses 2591, as does Coral in F-145. The date range includes 15 June. The record does not give the contents by lot. No scan was retrieved from Digital Bodleian. HathiTrust showed a Cloudflare check on the searches.",
+  "result": "not found so far",
+  "unread": "CAPTCHA or bot check. HathiTrust catalogue results for the 1854 Puttick sale and any images after page 18.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26"
+}
