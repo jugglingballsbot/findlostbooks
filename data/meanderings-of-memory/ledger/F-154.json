@@ -1,0 +1,18 @@
+{
+  "id": "F-154",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-06",
+  "claim": "The other exact 1819 Google Books result for “he lays down the laws” is the Deutsches Museum copy of Rees, volume 27, with “wherein” divided across two lines before the five words.",
+  "source": "Abraham Rees, The Cyclopaedia, vol. 27 (Longman, 1819), Google Books image PP529, signature 3 X, left column above PLAGIAULUS. https://books.google.com/books?id=wpq7vjkM3CcC&pg=PP529 . The word breaks at the right edge of the left column. The result is a Google Books search match. Membership of the 2019 British English Ngram sample is unknown.",
+  "quote": "where-\nin he lays down the laws and measures of the right which",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26",
+  "check": {
+    "date": "2026-12-26",
+    "url": "https://books.google.com/books?id=wpq7vjkM3CcC&pg=PP529",
+    "result": "not_found"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "D-178",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-06",
+  "searched_for": "An 1819 Google Books page with all six words “as he lays down the laws” together and the volume behind the first five words in the British English Ngram chart.",
+  "where": "Google Books search from 1 January to 31 December 1819. https://www.google.com/search?tbm=bks&tbs=cdr:1,cd_min:1/1/1819,cd_max:12/31/1819&q=%22as+he+lays+down+the%22 and https://www.google.com/search?tbm=bks&tbs=cdr:1,cd_min:1/1/1819,cd_max:12/31/1819&q=%22as+he+lays+down+the+laws%22 . Method note https://books.google.com/ngrams/info under Google Books searches.",
+  "how": "On 26 December 2026, used the Books results with the same date range for three quoted searches. Both “as he lays down the” and “as he lays down the laws” explicitly returned no exact results and offered unquoted substitutes. “he lays down the laws” returned two titles. Read the highlighted passages in Pantologia IX, PP438, and Rees XXVII, PP529. Both have “wherein”. For comparison, read Combe, Second Tour (1820), p. 113, Google Books abdcAAAAcAAJ. The two 1819 encyclopaedias could account for some of the shorter matches. Google explains that current Books results can differ from a historical Ngram corpus. The volume behind the first five words remains unidentified.",
+  "result": "not found",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26"
+}

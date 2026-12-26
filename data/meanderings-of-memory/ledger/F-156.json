@@ -1,0 +1,18 @@
+{
+  "id": "F-156",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-06",
+  "claim": "In the British English 2019 Ngram data for 1819, “as he lays down the” has the same frequency as two more phrases on Combe’s page 113, “The worse appear the better” and “who are worse than they”.",
+  "source": "Google Books Ngram Viewer, no smoothing. Compare the first value of each series (1819). https://books.google.com/ngrams/json?content=as+he+lays+down+the%2Che+lays+down+the+laws%2Clays+down+the+laws+and%2CThe+worse+appear+the+better%2Cwho+are+worse+than+they&year_start=1819&year_end=1821&corpus=en-GB-2019&smoothing=0 . The three printed phrases are in Dick Razor’s speech, https://books.google.com/books?id=abdcAAAAcAAJ&pg=PA113 . The figures are relative frequencies across the corpus. Equal frequencies cannot establish a common source or an 1819 edition.",
+  "quote": "{\"ngram\": \"The worse appear the better\", \"parent\": \"\", \"type\": \"NGRAM\", \"timeseries\": [2.077964467162019e-09, 1.3962734968231416e-08, 1.977674246589345e-09]}, {\"ngram\": \"who are worse than they\", \"parent\": \"\", \"type\": \"NGRAM\", \"timeseries\": [2.077964467162019e-09, 1.3962734968231416e-08, 1.977674246589345e-09]}",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26",
+  "check": {
+    "date": "2026-12-26",
+    "url": "https://books.google.com/books?id=abdcAAAAcAAJ&pg=PA113",
+    "result": "not_found"
+  }
+}

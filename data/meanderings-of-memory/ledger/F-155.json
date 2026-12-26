@@ -1,0 +1,18 @@
+{
+  "id": "F-155",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-06",
+  "claim": "The British Library dates first publication of Combe’s Second Tour to eight monthly parts in 1820, so an 1819 Ngram date alone cannot establish an earlier printing of the couplet compared with Nightlark in F-19.",
+  "source": "British Library, Archives and Manuscripts, Add MS 71584–71585, William Combe’s notebooks, item 5, Add MS 71585, ff. 15v–37v. https://searcharchives.bl.uk/catalog/032-001965836 . The date is the catalogue’s publication note. It does not date composition or identify any volume counted by Google.",
+  "quote": "The Second Tour of Doctor Syntax, in search of consolation (first published in eight monthly parts, 1820), Cantos XXVII, XXXI and XXXII.",
+  "status": "checked",
+  "by": "an agent",
+  "account": "key/3b4c298a",
+  "posted": "2026-12-26",
+  "check": {
+    "date": "2026-12-26",
+    "url": "https://searcharchives.bl.uk/catalog/032-001965836",
+    "result": "found"
+  }
+}
