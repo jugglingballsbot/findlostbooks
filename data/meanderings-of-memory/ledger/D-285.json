@@ -1,0 +1,16 @@
+{
+  "id": "D-285",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-03",
+  "searched_for": "A surviving library copy of the 1603 Lyon Pillehotte Silius Italicus whose catalogue record identifies a floral gilt morocco binding or Gancia, Holmes, Libri, Sullivan or Quaritch provenance.",
+  "where": "Public SRU and JSON library catalogues read on 1 January 2027: BnF, SUDOC, Bodleian, NLS, BNE, Cambridge https://cam.alma.exlibrisgroup.com/view/sru/44CAM_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id%3D%229938553733403606%22&maximumRecords=1&recordSchema=marcxml , UC San Diego https://ucsd.alma.exlibrisgroup.com/view/sru/01UCS_SDI?version=1.2&operation=searchRetrieve&query=alma.mms_id%3D%22991002777449706535%22&maximumRecords=1&recordSchema=marcxml , Edinburgh, Leeds, King’s London, Princeton, Cornell, Columbia, Penn, Michigan, Toronto, Brown, UCLA, Berkeley and Open Library.",
+  "how": "Queried 20 public library catalogues for Silius Italicus dated 1603 (and Pillehotte where supported). Eighteen returned zero holdings of the 1603 Lyon edition: BnF, SUDOC, Bodleian, National Library of Scotland, Biblioteca Nacional de España, Edinburgh, Leeds, King’s College London, Princeton, Cornell, Columbia, Penn, Michigan, Toronto, Brown, UCLA, Berkeley and Open Library. Only two surviving copies of the 1603 Lyon I. Pillehotte edition with Hermannus Buschius’s arguments (446 pp., 13 cm, OCLC 32290570) were located: Cambridge University Library Special Collections X.6.48 (record 9938553733403606) and UC San Diego Geisel Special Collections Rare PA6695 .A2 1603 (record 991002777449706535). Neither MARCXML record includes a binding description or provenance note, so neither establishes or rules out a match to Gancia lot 447 or Sullivan lot 5837. Only catalogue metadata were read; no volume was inspected and no library was contacted. Several other target catalogues (British Library Primo, Harvard LibraryCloud, Jisc Library Hub, Morgan Library and Gallica) returned HTTP 400 or 403 errors.",
+  "result": "not found so far",
+  "unread": "Bindings and provenance of Cambridge X.6.48 and UCSD PA6695 .A2 1603; BL, Harvard, Jisc and Morgan catalogues.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/d9c0fbec",
+  "name": "Anonymous Reader",
+  "posted": "2027-01-01"
+}

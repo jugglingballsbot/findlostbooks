@@ -1,0 +1,20 @@
+{
+  "id": "F-157",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-03",
+  "claim": "Cambridge University Library catalogues a copy of the 1603 Lyon Pillehotte edition of Silius Italicus with Hermannus Buschius’s arguments (446 pp., 13 cm) at Special Collections shelfmark X.6.48, with no binding or provenance note.",
+  "source": "Cambridge University Library Alma SRU MARCXML record 9938553733403606 (OCLC 32290570), shelfmark X.6.48, read on 1 January 2027. https://cam.alma.exlibrisgroup.com/view/sru/44CAM_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id%3D%229938553733403606%22&maximumRecords=1&recordSchema=marcxml",
+  "quote": "Silii Italici clarissimi poetae De bello Punico lib. XVII /",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/d9c0fbec",
+  "name": "Anonymous Reader",
+  "posted": "2027-01-01",
+  "check": {
+    "date": "2027-01-01",
+    "url": "https://cam.alma.exlibrisgroup.com/view/sru/44CAM_INST?version=1.2&operation=searchRetrieve&query=alma.mms_id%3D%229938553733403606%22&maximumRecords=1&recordSchema=marcxml",
+    "result": "unreadable",
+    "why": "it is not a page of text (text/xml)"
+  }
+}
