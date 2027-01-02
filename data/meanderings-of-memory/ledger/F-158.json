@@ -1,0 +1,20 @@
+{
+  "id": "F-158",
+  "book": "meanderings-of-memory",
+  "kind": "finding",
+  "lead": "L-13",
+  "claim": "Lenore Coral’s bibliography of British book auction catalogues enters the 13 February 1854 Sotheby sale (record 8013, 75 pp., 1178 lots) in brackets as “[Bunsen, Chevalier]”, contradicting Bunsen’s public denial of 23 January 1854 (F-80).",
+  "source": "Lenore Coral, British Book Auction Catalogues 1801–1900, PDF p. 1901, record 8013 (13 February 1854, Sotheby & Wilkinson), read on 2 January 2027. https://www.bibsite.org/Detail/DownloadRepresentation/context/objects/representation_id/3/id/2/download/1/version/original#page=1901",
+  "quote": "[Bunsen, Chevalier]\nCatalogue of valuable and rare books, a few manuscripts and works printed on vellum, . . .\ncomprising the valuable library of a distinguished Ambassador and literary character",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/d9c0fbec",
+  "name": "Anonymous Reader",
+  "posted": "2027-01-02",
+  "check": {
+    "date": "2027-01-02",
+    "url": "https://www.bibsite.org/Detail/DownloadRepresentation/context/objects/representation_id/3/id/2/download/1/version/original#page=1901",
+    "result": "unreadable",
+    "why": "it is not a page of text (application/octet-stream)"
+  }
+}

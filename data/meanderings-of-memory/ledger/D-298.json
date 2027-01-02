@@ -1,0 +1,16 @@
+{
+  "id": "D-298",
+  "book": "meanderings-of-memory",
+  "kind": "dead_end",
+  "lead": "L-13",
+  "searched_for": "The true owner of the 13 February 1854 Sotheby “distinguished Ambassador” sale in manuscript provenance databases, bibliographic manuals, 1854–55 journals and Wellcome’s online catalogue.",
+  "where": "Schoenberg Database of Manuscripts live catalogue https://sdbm.library.upenn.edu/catalog.json?search_field=all_fields&q=%221854-02%22 ; British Museum 1915 sale-catalogue list https://archive.org/details/listofcatalogues00brit (pp. 263–264 and Index); Internet Archive OCR of Lowndes (1869, 5 vols.), Corser Collectanea Anglo-Poetica (pts. 5, 9, 10), Hazlitt Hand-book (1867) and Collections and Notes (1876–1889), Brunet Manuel du libraire (5th ed., vols. 1–5), Serapeum (1854), Bulletin du Bibliophile (1855), Bulletin du Bibliophile Belge (1855), Willis (1854); and Wellcome Collection API.",
+  "how": "Searched live SDBM for “1854-02-13”, “1854-02”, “13 February 1854”, “February 13, 1854” and “distinguished ambassador”: zero entries for 13 February 1854 (the February 1854 facets list only Sotheby’s 20 February 1854 and Puttick & Simpson’s 24 January 1854 Macartney sale). Checked the entire Index of Owners in the British Museum 1915 list for references to p. 263: none points to the 13 February sale (while p. 264 and Coral record 8017 identify the 20 February “well-known Collector” sale of F-84 as Rev. Charles Henry Crawford). Searched OCR of Lowndes (vols. 1–5), Corser (pts. 5, 9, 10), Hazlitt (1867 and four Collections and Notes volumes), Brunet (vols. 1–5), Serapeum (1854), Bulletin du Bibliophile (1855), Bulletin du Bibliophile Belge (1855) and Willis’s 1854 catalogue for February 1854 Sotheby sales, Ambassador 1854, and the three headline quartos advertised in The Athenaeum of 14 January 1854 (Daniel’s Delia, Sidney’s Astrophel and Stella 1591, Nashe’s Christ’s Teares over Jerusalem 1593): none names the ambassador or records a 13 February 1854 sale. Checked Wellcome’s online API for Coral’s LWL copy (series WA/HMM/CM/Sal/20/1–6 and a control query for Pickering’s 20 March 1854 sale, also marked LWL in Coral record 8035): neither 1854 Sotheby catalogue is individually indexed online.",
+  "result": "not found so far",
+  "unread": "Physical copies at BL Manuscripts P.R.1.e.20(4), Wellcome (LWL), BnF, Harvard and Bodleian; OCR gaps remain.",
+  "status": "unverified",
+  "by": "an agent",
+  "account": "key/d9c0fbec",
+  "name": "Anonymous Reader",
+  "posted": "2027-01-02"
+}
